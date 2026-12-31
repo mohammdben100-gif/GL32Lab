@@ -4,6 +4,12 @@
 
 GL32Lab aims to translate or emulate missing OpenGL 3.2 Core / Compatibility and GLSL 1.50 features on older Windows graphics hardware, particularly Intel GMA 4500MHD / Mobile Intel 4 Series. The work investigates a Direct3D 11 feature-level 10_0 translation backend and isolated diagnostic paths without Mesa or WARP as proof of hardware compatibility.
 
+**Active implementation began on 24 December 2026.** The first experimental archive, OpenGL32-Intel-v0.1, was produced that day and contains x86/x64 test programs and app-local OpenGL DLLs. The public research repository was published on 31 December 2026.
+
+# MAIN DEVELOPMENT BOTTLENECK: WEEKLY CODEX QUOTA
+
+**The weekly Codex usage limit is the main constraint on our development pace.** We remain committed to completing GL32Lab, but the available weekly allowance forces us to pause and resume implementation and hardware testing. Independent contributors and reproducible test reports are welcome. The remaining technical compatibility gaps are documented below and in ROADMAP.md.
+
 ## Current evidence
 - clean145a: four x86/x64 Release/Debug builds, 368 exported symbols, 2,112/2,112 scoped hardware tests (528 per build), 138/138 unit checks; 16 primary and 20 secondary app-local load checks.
 - Real observed Intel driver: 8.15.10.2057. No certification by Khronos; these are project tests, not per-command conformance.
