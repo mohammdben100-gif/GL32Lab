@@ -37,6 +37,10 @@ Project-owned source contributions: GNU GPL v3 only (GPL-3.0-only). Copyright (c
 ## Historical performance
 See [PERFORMANCE.md](PERFORMANCE.md) for the separate function lookup, shader and synchronization measurements, including the estimated reductions and limitations.
 
+## Support this project
+
+I am Mohamed, an independent developer from Morocco. I want to give older graphics hardware a second life, and I welcome help from the global open-source community. If you can review code, contribute fixes, test on older GPUs, or share the project, your help is valuable. Even the equivalent of a cup of coffee can help cover development and testing costs once our sponsorship option is ready. Financial support is entirely optional; GL32Lab remains open source. A verified sponsorship link will be added here after setup.
+
 ## Contact
 For collaboration, open a GitHub issue or pull request. Maintainer email: mohammdben358@gmail.com.
 
