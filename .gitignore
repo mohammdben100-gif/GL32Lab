@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.o
+*.obj
+*.dll
+*.exe
+*.log
+*.pdb
+work/r3u/lab/build/
+work/r3u/test/
+work/r3u/runs/
+.env*

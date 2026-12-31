@@ -1,0 +1,17 @@
+profile,step,result,evidence
+Core,app-local loader,observed,applications.csv
+Core,command coverage,incomplete,command-matrix.csv
+Core,GLSL semantics,partial,hardware-cases.csv
+Core,public profile contract,blocked,clients-stages.csv
+Core,extension discovery,rejections,application-paths.csv
+Core,WGL 3.2,failed,wgl-paths.csv
+Core,GLFW 3.2,failed,application-paths.csv
+Core,public drawing and swap,unreached,clients-stages.csv
+Compatibility,app-local loader,observed,applications.csv
+Compatibility,command coverage,incomplete,command-matrix.csv
+Compatibility,GLSL semantics,partial,hardware-cases.csv
+Compatibility,public profile contract,blocked,clients-stages.csv
+Compatibility,extension discovery,rejections,application-paths.csv
+Compatibility,WGL 3.2,failed,wgl-paths.csv
+Compatibility,GLFW 3.2,failed,application-paths.csv
+Compatibility,public drawing and swap,unreached,clients-stages.csv

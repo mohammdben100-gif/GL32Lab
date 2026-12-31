@@ -1,0 +1,667 @@
+﻿command,first_gl,core32,compat32,x86_legacy,x86_modern,x64_legacy,x64_modern,intel_status,alternative,extension,suffix_exercised_in_smoke_test,group,proposed_path,signature
+glCullFace,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glCullFace(GLenum mode)
+glFrontFace,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glFrontFace(GLenum mode)
+glHint,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glHint(GLenum target, GLenum mode)"
+glLineWidth,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glLineWidth(GLfloat width)
+glPointSize,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPointSize(GLfloat size)
+glPolygonMode,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPolygonMode(GLenum face, GLenum mode)"
+glScissor,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glScissor(GLint x, GLint y, GLsizei width, GLsizei height)"
+glTexParameterf,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexParameterf(GLenum target, GLenum pname, GLfloat param)"
+glTexParameterfv,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexParameterfv(GLenum target, GLenum pname, const GLfloat *params)"
+glTexParameteri,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexParameteri(GLenum target, GLenum pname, GLint param)"
+glTexParameteriv,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexParameteriv(GLenum target, GLenum pname, const GLint *params)"
+glTexImage1D,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, const void *pixels)"
+glTexImage2D,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void *pixels)"
+glDrawBuffer,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glDrawBuffer(GLenum buf)
+glClear,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glClear(GLbitfield mask)
+glClearColor,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glClearColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha)"
+glClearStencil,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glClearStencil(GLint s)
+glClearDepth,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glClearDepth(GLdouble depth)
+glStencilMask,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glStencilMask(GLuint mask)
+glColorMask,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColorMask(GLboolean red, GLboolean green, GLboolean blue, GLboolean alpha)"
+glDepthMask,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glDepthMask(GLboolean flag)
+glDisable,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glDisable(GLenum cap)
+glEnable,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEnable(GLenum cap)
+glFinish,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glFinish(void)
+glFlush,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glFlush(void)
+glBlendFunc,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBlendFunc(GLenum sfactor, GLenum dfactor)"
+glLogicOp,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glLogicOp(GLenum opcode)
+glStencilFunc,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glStencilFunc(GLenum func, GLint ref, GLuint mask)"
+glStencilOp,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glStencilOp(GLenum fail, GLenum zfail, GLenum zpass)"
+glDepthFunc,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glDepthFunc(GLenum func)
+glPixelStoref,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPixelStoref(GLenum pname, GLfloat param)"
+glPixelStorei,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPixelStorei(GLenum pname, GLint param)"
+glReadBuffer,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glReadBuffer(GLenum src)
+glReadPixels,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels)"
+glGetBooleanv,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetBooleanv(GLenum pname, GLboolean *data)"
+glGetDoublev,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetDoublev(GLenum pname, GLdouble *data)"
+glGetError,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,GLenum APIENTRY glGetError(void)
+glGetFloatv,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetFloatv(GLenum pname, GLfloat *data)"
+glGetIntegerv,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetIntegerv(GLenum pname, GLint *data)"
+glGetString,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,const GLubyte *APIENTRY glGetString(GLenum name)
+glGetTexImage,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexImage(GLenum target, GLint level, GLenum format, GLenum type, void *pixels)"
+glGetTexParameterfv,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexParameterfv(GLenum target, GLenum pname, GLfloat *params)"
+glGetTexParameteriv,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexParameteriv(GLenum target, GLenum pname, GLint *params)"
+glGetTexLevelParameterfv,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexLevelParameterfv(GLenum target, GLint level, GLenum pname, GLfloat *params)"
+glGetTexLevelParameteriv,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexLevelParameteriv(GLenum target, GLint level, GLenum pname, GLint *params)"
+glIsEnabled,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,GLboolean APIENTRY glIsEnabled(GLenum cap)
+glDepthRange,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDepthRange(GLdouble n, GLdouble f)"
+glViewport,1.0,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glViewport(GLint x, GLint y, GLsizei width, GLsizei height)"
+glNewList,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glNewList(GLuint list, GLenum mode)"
+glEndList,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEndList(void)
+glCallList,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glCallList(GLuint list)
+glCallLists,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCallLists(GLsizei n, GLenum type, const void *lists)"
+glDeleteLists,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDeleteLists(GLuint list, GLsizei range)"
+glGenLists,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,GLuint APIENTRY glGenLists(GLsizei range)
+glListBase,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glListBase(GLuint base)
+glBegin,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glBegin(GLenum mode)
+glBitmap,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBitmap(GLsizei width, GLsizei height, GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat ymove, const GLubyte *bitmap)"
+glColor3b,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor3b(GLbyte red, GLbyte green, GLbyte blue)"
+glColor3bv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor3bv(const GLbyte *v)
+glColor3d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor3d(GLdouble red, GLdouble green, GLdouble blue)"
+glColor3dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor3dv(const GLdouble *v)
+glColor3f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor3f(GLfloat red, GLfloat green, GLfloat blue)"
+glColor3fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor3fv(const GLfloat *v)
+glColor3i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor3i(GLint red, GLint green, GLint blue)"
+glColor3iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor3iv(const GLint *v)
+glColor3s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor3s(GLshort red, GLshort green, GLshort blue)"
+glColor3sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor3sv(const GLshort *v)
+glColor3ub,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor3ub(GLubyte red, GLubyte green, GLubyte blue)"
+glColor3ubv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor3ubv(const GLubyte *v)
+glColor3ui,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor3ui(GLuint red, GLuint green, GLuint blue)"
+glColor3uiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor3uiv(const GLuint *v)
+glColor3us,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor3us(GLushort red, GLushort green, GLushort blue)"
+glColor3usv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor3usv(const GLushort *v)
+glColor4b,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor4b(GLbyte red, GLbyte green, GLbyte blue, GLbyte alpha)"
+glColor4bv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor4bv(const GLbyte *v)
+glColor4d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor4d(GLdouble red, GLdouble green, GLdouble blue, GLdouble alpha)"
+glColor4dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor4dv(const GLdouble *v)
+glColor4f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor4f(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha)"
+glColor4fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor4fv(const GLfloat *v)
+glColor4i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor4i(GLint red, GLint green, GLint blue, GLint alpha)"
+glColor4iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor4iv(const GLint *v)
+glColor4s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor4s(GLshort red, GLshort green, GLshort blue, GLshort alpha)"
+glColor4sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor4sv(const GLshort *v)
+glColor4ub,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor4ub(GLubyte red, GLubyte green, GLubyte blue, GLubyte alpha)"
+glColor4ubv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor4ubv(const GLubyte *v)
+glColor4ui,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor4ui(GLuint red, GLuint green, GLuint blue, GLuint alpha)"
+glColor4uiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor4uiv(const GLuint *v)
+glColor4us,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColor4us(GLushort red, GLushort green, GLushort blue, GLushort alpha)"
+glColor4usv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glColor4usv(const GLushort *v)
+glEdgeFlag,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEdgeFlag(GLboolean flag)
+glEdgeFlagv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEdgeFlagv(const GLboolean *flag)
+glEnd,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEnd(void)
+glIndexd,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexd(GLdouble c)
+glIndexdv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexdv(const GLdouble *c)
+glIndexf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexf(GLfloat c)
+glIndexfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexfv(const GLfloat *c)
+glIndexi,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexi(GLint c)
+glIndexiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexiv(const GLint *c)
+glIndexs,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexs(GLshort c)
+glIndexsv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexsv(const GLshort *c)
+glNormal3b,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glNormal3b(GLbyte nx, GLbyte ny, GLbyte nz)"
+glNormal3bv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glNormal3bv(const GLbyte *v)
+glNormal3d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glNormal3d(GLdouble nx, GLdouble ny, GLdouble nz)"
+glNormal3dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glNormal3dv(const GLdouble *v)
+glNormal3f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glNormal3f(GLfloat nx, GLfloat ny, GLfloat nz)"
+glNormal3fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glNormal3fv(const GLfloat *v)
+glNormal3i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glNormal3i(GLint nx, GLint ny, GLint nz)"
+glNormal3iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glNormal3iv(const GLint *v)
+glNormal3s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glNormal3s(GLshort nx, GLshort ny, GLshort nz)"
+glNormal3sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glNormal3sv(const GLshort *v)
+glRasterPos2d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos2d(GLdouble x, GLdouble y)"
+glRasterPos2dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos2dv(const GLdouble *v)
+glRasterPos2f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos2f(GLfloat x, GLfloat y)"
+glRasterPos2fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos2fv(const GLfloat *v)
+glRasterPos2i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos2i(GLint x, GLint y)"
+glRasterPos2iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos2iv(const GLint *v)
+glRasterPos2s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos2s(GLshort x, GLshort y)"
+glRasterPos2sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos2sv(const GLshort *v)
+glRasterPos3d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos3d(GLdouble x, GLdouble y, GLdouble z)"
+glRasterPos3dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos3dv(const GLdouble *v)
+glRasterPos3f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos3f(GLfloat x, GLfloat y, GLfloat z)"
+glRasterPos3fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos3fv(const GLfloat *v)
+glRasterPos3i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos3i(GLint x, GLint y, GLint z)"
+glRasterPos3iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos3iv(const GLint *v)
+glRasterPos3s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos3s(GLshort x, GLshort y, GLshort z)"
+glRasterPos3sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos3sv(const GLshort *v)
+glRasterPos4d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos4d(GLdouble x, GLdouble y, GLdouble z, GLdouble w)"
+glRasterPos4dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos4dv(const GLdouble *v)
+glRasterPos4f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos4f(GLfloat x, GLfloat y, GLfloat z, GLfloat w)"
+glRasterPos4fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos4fv(const GLfloat *v)
+glRasterPos4i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos4i(GLint x, GLint y, GLint z, GLint w)"
+glRasterPos4iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos4iv(const GLint *v)
+glRasterPos4s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRasterPos4s(GLshort x, GLshort y, GLshort z, GLshort w)"
+glRasterPos4sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glRasterPos4sv(const GLshort *v)
+glRectd,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRectd(GLdouble x1, GLdouble y1, GLdouble x2, GLdouble y2)"
+glRectdv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRectdv(const GLdouble *v1, const GLdouble *v2)"
+glRectf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRectf(GLfloat x1, GLfloat y1, GLfloat x2, GLfloat y2)"
+glRectfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRectfv(const GLfloat *v1, const GLfloat *v2)"
+glRecti,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRecti(GLint x1, GLint y1, GLint x2, GLint y2)"
+glRectiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRectiv(const GLint *v1, const GLint *v2)"
+glRects,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRects(GLshort x1, GLshort y1, GLshort x2, GLshort y2)"
+glRectsv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRectsv(const GLshort *v1, const GLshort *v2)"
+glTexCoord1d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord1d(GLdouble s)
+glTexCoord1dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord1dv(const GLdouble *v)
+glTexCoord1f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord1f(GLfloat s)
+glTexCoord1fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord1fv(const GLfloat *v)
+glTexCoord1i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord1i(GLint s)
+glTexCoord1iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord1iv(const GLint *v)
+glTexCoord1s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord1s(GLshort s)
+glTexCoord1sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord1sv(const GLshort *v)
+glTexCoord2d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord2d(GLdouble s, GLdouble t)"
+glTexCoord2dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord2dv(const GLdouble *v)
+glTexCoord2f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord2f(GLfloat s, GLfloat t)"
+glTexCoord2fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord2fv(const GLfloat *v)
+glTexCoord2i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord2i(GLint s, GLint t)"
+glTexCoord2iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord2iv(const GLint *v)
+glTexCoord2s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord2s(GLshort s, GLshort t)"
+glTexCoord2sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord2sv(const GLshort *v)
+glTexCoord3d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord3d(GLdouble s, GLdouble t, GLdouble r)"
+glTexCoord3dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord3dv(const GLdouble *v)
+glTexCoord3f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord3f(GLfloat s, GLfloat t, GLfloat r)"
+glTexCoord3fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord3fv(const GLfloat *v)
+glTexCoord3i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord3i(GLint s, GLint t, GLint r)"
+glTexCoord3iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord3iv(const GLint *v)
+glTexCoord3s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord3s(GLshort s, GLshort t, GLshort r)"
+glTexCoord3sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord3sv(const GLshort *v)
+glTexCoord4d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord4d(GLdouble s, GLdouble t, GLdouble r, GLdouble q)"
+glTexCoord4dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord4dv(const GLdouble *v)
+glTexCoord4f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord4f(GLfloat s, GLfloat t, GLfloat r, GLfloat q)"
+glTexCoord4fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord4fv(const GLfloat *v)
+glTexCoord4i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord4i(GLint s, GLint t, GLint r, GLint q)"
+glTexCoord4iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord4iv(const GLint *v)
+glTexCoord4s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoord4s(GLshort s, GLshort t, GLshort r, GLshort q)"
+glTexCoord4sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glTexCoord4sv(const GLshort *v)
+glVertex2d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex2d(GLdouble x, GLdouble y)"
+glVertex2dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex2dv(const GLdouble *v)
+glVertex2f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex2f(GLfloat x, GLfloat y)"
+glVertex2fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex2fv(const GLfloat *v)
+glVertex2i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex2i(GLint x, GLint y)"
+glVertex2iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex2iv(const GLint *v)
+glVertex2s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex2s(GLshort x, GLshort y)"
+glVertex2sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex2sv(const GLshort *v)
+glVertex3d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex3d(GLdouble x, GLdouble y, GLdouble z)"
+glVertex3dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex3dv(const GLdouble *v)
+glVertex3f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex3f(GLfloat x, GLfloat y, GLfloat z)"
+glVertex3fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex3fv(const GLfloat *v)
+glVertex3i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex3i(GLint x, GLint y, GLint z)"
+glVertex3iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex3iv(const GLint *v)
+glVertex3s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex3s(GLshort x, GLshort y, GLshort z)"
+glVertex3sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex3sv(const GLshort *v)
+glVertex4d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex4d(GLdouble x, GLdouble y, GLdouble z, GLdouble w)"
+glVertex4dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex4dv(const GLdouble *v)
+glVertex4f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex4f(GLfloat x, GLfloat y, GLfloat z, GLfloat w)"
+glVertex4fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex4fv(const GLfloat *v)
+glVertex4i,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex4i(GLint x, GLint y, GLint z, GLint w)"
+glVertex4iv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex4iv(const GLint *v)
+glVertex4s,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertex4s(GLshort x, GLshort y, GLshort z, GLshort w)"
+glVertex4sv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glVertex4sv(const GLshort *v)
+glClipPlane,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glClipPlane(GLenum plane, const GLdouble *equation)"
+glColorMaterial,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColorMaterial(GLenum face, GLenum mode)"
+glFogf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glFogf(GLenum pname, GLfloat param)"
+glFogfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glFogfv(GLenum pname, const GLfloat *params)"
+glFogi,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glFogi(GLenum pname, GLint param)"
+glFogiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glFogiv(GLenum pname, const GLint *params)"
+glLightf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glLightf(GLenum light, GLenum pname, GLfloat param)"
+glLightfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glLightfv(GLenum light, GLenum pname, const GLfloat *params)"
+glLighti,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glLighti(GLenum light, GLenum pname, GLint param)"
+glLightiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glLightiv(GLenum light, GLenum pname, const GLint *params)"
+glLightModelf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glLightModelf(GLenum pname, GLfloat param)"
+glLightModelfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glLightModelfv(GLenum pname, const GLfloat *params)"
+glLightModeli,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glLightModeli(GLenum pname, GLint param)"
+glLightModeliv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glLightModeliv(GLenum pname, const GLint *params)"
+glLineStipple,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glLineStipple(GLint factor, GLushort pattern)"
+glMaterialf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMaterialf(GLenum face, GLenum pname, GLfloat param)"
+glMaterialfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMaterialfv(GLenum face, GLenum pname, const GLfloat *params)"
+glMateriali,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMateriali(GLenum face, GLenum pname, GLint param)"
+glMaterialiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMaterialiv(GLenum face, GLenum pname, const GLint *params)"
+glPolygonStipple,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPolygonStipple(const GLubyte *mask)
+glShadeModel,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glShadeModel(GLenum mode)
+glTexEnvf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexEnvf(GLenum target, GLenum pname, GLfloat param)"
+glTexEnvfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexEnvfv(GLenum target, GLenum pname, const GLfloat *params)"
+glTexEnvi,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexEnvi(GLenum target, GLenum pname, GLint param)"
+glTexEnviv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexEnviv(GLenum target, GLenum pname, const GLint *params)"
+glTexGend,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexGend(GLenum coord, GLenum pname, GLdouble param)"
+glTexGendv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexGendv(GLenum coord, GLenum pname, const GLdouble *params)"
+glTexGenf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexGenf(GLenum coord, GLenum pname, GLfloat param)"
+glTexGenfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexGenfv(GLenum coord, GLenum pname, const GLfloat *params)"
+glTexGeni,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexGeni(GLenum coord, GLenum pname, GLint param)"
+glTexGeniv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexGeniv(GLenum coord, GLenum pname, const GLint *params)"
+glFeedbackBuffer,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glFeedbackBuffer(GLsizei size, GLenum type, GLfloat *buffer)"
+glSelectBuffer,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSelectBuffer(GLsizei size, GLuint *buffer)"
+glRenderMode,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,GLint APIENTRY glRenderMode(GLenum mode)
+glInitNames,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glInitNames(void)
+glLoadName,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glLoadName(GLuint name)
+glPassThrough,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPassThrough(GLfloat token)
+glPopName,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPopName(void)
+glPushName,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPushName(GLuint name)
+glClearAccum,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glClearAccum(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha)"
+glClearIndex,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glClearIndex(GLfloat c)
+glIndexMask,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexMask(GLuint mask)
+glAccum,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glAccum(GLenum op, GLfloat value)"
+glPopAttrib,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPopAttrib(void)
+glPushAttrib,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPushAttrib(GLbitfield mask)
+glMap1d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMap1d(GLenum target, GLdouble u1, GLdouble u2, GLint stride, GLint order, const GLdouble *points)"
+glMap1f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMap1f(GLenum target, GLfloat u1, GLfloat u2, GLint stride, GLint order, const GLfloat *points)"
+glMap2d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMap2d(GLenum target, GLdouble u1, GLdouble u2, GLint ustride, GLint uorder, GLdouble v1, GLdouble v2, GLint vstride, GLint vorder, const GLdouble *points)"
+glMap2f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMap2f(GLenum target, GLfloat u1, GLfloat u2, GLint ustride, GLint uorder, GLfloat v1, GLfloat v2, GLint vstride, GLint vorder, const GLfloat *points)"
+glMapGrid1d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMapGrid1d(GLint un, GLdouble u1, GLdouble u2)"
+glMapGrid1f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMapGrid1f(GLint un, GLfloat u1, GLfloat u2)"
+glMapGrid2d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMapGrid2d(GLint un, GLdouble u1, GLdouble u2, GLint vn, GLdouble v1, GLdouble v2)"
+glMapGrid2f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMapGrid2f(GLint un, GLfloat u1, GLfloat u2, GLint vn, GLfloat v1, GLfloat v2)"
+glEvalCoord1d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEvalCoord1d(GLdouble u)
+glEvalCoord1dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEvalCoord1dv(const GLdouble *u)
+glEvalCoord1f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEvalCoord1f(GLfloat u)
+glEvalCoord1fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEvalCoord1fv(const GLfloat *u)
+glEvalCoord2d,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glEvalCoord2d(GLdouble u, GLdouble v)"
+glEvalCoord2dv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEvalCoord2dv(const GLdouble *u)
+glEvalCoord2f,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glEvalCoord2f(GLfloat u, GLfloat v)"
+glEvalCoord2fv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEvalCoord2fv(const GLfloat *u)
+glEvalMesh1,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glEvalMesh1(GLenum mode, GLint i1, GLint i2)"
+glEvalPoint1,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEvalPoint1(GLint i)
+glEvalMesh2,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glEvalMesh2(GLenum mode, GLint i1, GLint i2, GLint j1, GLint j2)"
+glEvalPoint2,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glEvalPoint2(GLint i, GLint j)"
+glAlphaFunc,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glAlphaFunc(GLenum func, GLfloat ref)"
+glPixelZoom,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPixelZoom(GLfloat xfactor, GLfloat yfactor)"
+glPixelTransferf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPixelTransferf(GLenum pname, GLfloat param)"
+glPixelTransferi,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPixelTransferi(GLenum pname, GLint param)"
+glPixelMapfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPixelMapfv(GLenum map, GLsizei mapsize, const GLfloat *values)"
+glPixelMapuiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPixelMapuiv(GLenum map, GLsizei mapsize, const GLuint *values)"
+glPixelMapusv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPixelMapusv(GLenum map, GLsizei mapsize, const GLushort *values)"
+glCopyPixels,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCopyPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum type)"
+glDrawPixels,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDrawPixels(GLsizei width, GLsizei height, GLenum format, GLenum type, const void *pixels)"
+glGetClipPlane,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetClipPlane(GLenum plane, GLdouble *equation)"
+glGetLightfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetLightfv(GLenum light, GLenum pname, GLfloat *params)"
+glGetLightiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetLightiv(GLenum light, GLenum pname, GLint *params)"
+glGetMapdv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetMapdv(GLenum target, GLenum query, GLdouble *v)"
+glGetMapfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetMapfv(GLenum target, GLenum query, GLfloat *v)"
+glGetMapiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetMapiv(GLenum target, GLenum query, GLint *v)"
+glGetMaterialfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetMaterialfv(GLenum face, GLenum pname, GLfloat *params)"
+glGetMaterialiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetMaterialiv(GLenum face, GLenum pname, GLint *params)"
+glGetPixelMapfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetPixelMapfv(GLenum map, GLfloat *values)"
+glGetPixelMapuiv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetPixelMapuiv(GLenum map, GLuint *values)"
+glGetPixelMapusv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetPixelMapusv(GLenum map, GLushort *values)"
+glGetPolygonStipple,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glGetPolygonStipple(GLubyte *mask)
+glGetTexEnvfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexEnvfv(GLenum target, GLenum pname, GLfloat *params)"
+glGetTexEnviv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexEnviv(GLenum target, GLenum pname, GLint *params)"
+glGetTexGendv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexGendv(GLenum coord, GLenum pname, GLdouble *params)"
+glGetTexGenfv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexGenfv(GLenum coord, GLenum pname, GLfloat *params)"
+glGetTexGeniv,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetTexGeniv(GLenum coord, GLenum pname, GLint *params)"
+glIsList,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,GLboolean APIENTRY glIsList(GLuint list)
+glFrustum,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glFrustum(GLdouble left, GLdouble right, GLdouble bottom, GLdouble top, GLdouble zNear, GLdouble zFar)"
+glLoadIdentity,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glLoadIdentity(void)
+glLoadMatrixf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glLoadMatrixf(const GLfloat *m)
+glLoadMatrixd,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glLoadMatrixd(const GLdouble *m)
+glMatrixMode,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glMatrixMode(GLenum mode)
+glMultMatrixf,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glMultMatrixf(const GLfloat *m)
+glMultMatrixd,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glMultMatrixd(const GLdouble *m)
+glOrtho,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glOrtho(GLdouble left, GLdouble right, GLdouble bottom, GLdouble top, GLdouble zNear, GLdouble zFar)"
+glPopMatrix,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPopMatrix(void)
+glPushMatrix,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPushMatrix(void)
+glRotated,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRotated(GLdouble angle, GLdouble x, GLdouble y, GLdouble z)"
+glRotatef,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glRotatef(GLfloat angle, GLfloat x, GLfloat y, GLfloat z)"
+glScaled,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glScaled(GLdouble x, GLdouble y, GLdouble z)"
+glScalef,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glScalef(GLfloat x, GLfloat y, GLfloat z)"
+glTranslated,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTranslated(GLdouble x, GLdouble y, GLdouble z)"
+glTranslatef,1.0,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTranslatef(GLfloat x, GLfloat y, GLfloat z)"
+glDrawArrays,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDrawArrays(GLenum mode, GLint first, GLsizei count)"
+glDrawElements,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDrawElements(GLenum mode, GLsizei count, GLenum type, const void *indices)"
+glGetPointerv,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetPointerv(GLenum pname, void **params)"
+glPolygonOffset,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPolygonOffset(GLfloat factor, GLfloat units)"
+glCopyTexImage1D,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCopyTexImage1D(GLenum target, GLint level, GLenum internalformat, GLint x, GLint y, GLsizei width, GLint border)"
+glCopyTexImage2D,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCopyTexImage2D(GLenum target, GLint level, GLenum internalformat, GLint x, GLint y, GLsizei width, GLsizei height, GLint border)"
+glCopyTexSubImage1D,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCopyTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLint x, GLint y, GLsizei width)"
+glCopyTexSubImage2D,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCopyTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint x, GLint y, GLsizei width, GLsizei height)"
+glTexSubImage1D,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, const void *pixels)"
+glTexSubImage2D,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, const void *pixels)"
+glBindTexture,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBindTexture(GLenum target, GLuint texture)"
+glDeleteTextures,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDeleteTextures(GLsizei n, const GLuint *textures)"
+glGenTextures,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGenTextures(GLsizei n, GLuint *textures)"
+glIsTexture,1.1,1,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,GLboolean APIENTRY glIsTexture(GLuint texture)
+glArrayElement,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glArrayElement(GLint i)
+glColorPointer,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glColorPointer(GLint size, GLenum type, GLsizei stride, const void *pointer)"
+glDisableClientState,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glDisableClientState(GLenum array)
+glEdgeFlagPointer,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glEdgeFlagPointer(GLsizei stride, const void *pointer)"
+glEnableClientState,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glEnableClientState(GLenum array)
+glIndexPointer,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glIndexPointer(GLenum type, GLsizei stride, const void *pointer)"
+glInterleavedArrays,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glInterleavedArrays(GLenum format, GLsizei stride, const void *pointer)"
+glNormalPointer,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glNormalPointer(GLenum type, GLsizei stride, const void *pointer)"
+glTexCoordPointer,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexCoordPointer(GLint size, GLenum type, GLsizei stride, const void *pointer)"
+glVertexPointer,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexPointer(GLint size, GLenum type, GLsizei stride, const void *pointer)"
+glAreTexturesResident,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"GLboolean APIENTRY glAreTexturesResident(GLsizei n, const GLuint *textures, GLboolean *residences)"
+glPrioritizeTextures,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPrioritizeTextures(GLsizei n, const GLuint *textures, const GLfloat *priorities)"
+glIndexub,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexub(GLubyte c)
+glIndexubv,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glIndexubv(const GLubyte *c)
+glPopClientAttrib,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPopClientAttrib(void)
+glPushClientAttrib,1.1,0,1,export,export,export,export,native_21,,,0,baseline,forward_if_available,void APIENTRY glPushClientAttrib(GLbitfield mask)
+glDrawRangeElements,1.2,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDrawRangeElements(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const void *indices)"
+glTexImage3D,1.2,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexImage3D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLenum format, GLenum type, const void *pixels)"
+glTexSubImage3D,1.2,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, const void *pixels)"
+glCopyTexSubImage3D,1.2,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCopyTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLint x, GLint y, GLsizei width, GLsizei height)"
+glActiveTexture,1.3,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glActiveTexture(GLenum texture)
+glSampleCoverage,1.3,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSampleCoverage(GLfloat value, GLboolean invert)"
+glCompressedTexImage3D,1.3,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCompressedTexImage3D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, const void *data)"
+glCompressedTexImage2D,1.3,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCompressedTexImage2D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, const void *data)"
+glCompressedTexImage1D,1.3,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCompressedTexImage1D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLint border, GLsizei imageSize, const void *data)"
+glCompressedTexSubImage3D,1.3,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCompressedTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLsizei imageSize, const void *data)"
+glCompressedTexSubImage2D,1.3,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCompressedTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLsizei imageSize, const void *data)"
+glCompressedTexSubImage1D,1.3,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glCompressedTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLsizei imageSize, const void *data)"
+glGetCompressedTexImage,1.3,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetCompressedTexImage(GLenum target, GLint level, void *img)"
+glClientActiveTexture,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glClientActiveTexture(GLenum texture)
+glMultiTexCoord1d,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord1d(GLenum target, GLdouble s)"
+glMultiTexCoord1dv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord1dv(GLenum target, const GLdouble *v)"
+glMultiTexCoord1f,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord1f(GLenum target, GLfloat s)"
+glMultiTexCoord1fv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord1fv(GLenum target, const GLfloat *v)"
+glMultiTexCoord1i,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord1i(GLenum target, GLint s)"
+glMultiTexCoord1iv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord1iv(GLenum target, const GLint *v)"
+glMultiTexCoord1s,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord1s(GLenum target, GLshort s)"
+glMultiTexCoord1sv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord1sv(GLenum target, const GLshort *v)"
+glMultiTexCoord2d,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord2d(GLenum target, GLdouble s, GLdouble t)"
+glMultiTexCoord2dv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord2dv(GLenum target, const GLdouble *v)"
+glMultiTexCoord2f,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord2f(GLenum target, GLfloat s, GLfloat t)"
+glMultiTexCoord2fv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord2fv(GLenum target, const GLfloat *v)"
+glMultiTexCoord2i,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord2i(GLenum target, GLint s, GLint t)"
+glMultiTexCoord2iv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord2iv(GLenum target, const GLint *v)"
+glMultiTexCoord2s,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord2s(GLenum target, GLshort s, GLshort t)"
+glMultiTexCoord2sv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord2sv(GLenum target, const GLshort *v)"
+glMultiTexCoord3d,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord3d(GLenum target, GLdouble s, GLdouble t, GLdouble r)"
+glMultiTexCoord3dv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord3dv(GLenum target, const GLdouble *v)"
+glMultiTexCoord3f,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord3f(GLenum target, GLfloat s, GLfloat t, GLfloat r)"
+glMultiTexCoord3fv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord3fv(GLenum target, const GLfloat *v)"
+glMultiTexCoord3i,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord3i(GLenum target, GLint s, GLint t, GLint r)"
+glMultiTexCoord3iv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord3iv(GLenum target, const GLint *v)"
+glMultiTexCoord3s,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord3s(GLenum target, GLshort s, GLshort t, GLshort r)"
+glMultiTexCoord3sv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord3sv(GLenum target, const GLshort *v)"
+glMultiTexCoord4d,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord4d(GLenum target, GLdouble s, GLdouble t, GLdouble r, GLdouble q)"
+glMultiTexCoord4dv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord4dv(GLenum target, const GLdouble *v)"
+glMultiTexCoord4f,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord4f(GLenum target, GLfloat s, GLfloat t, GLfloat r, GLfloat q)"
+glMultiTexCoord4fv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord4fv(GLenum target, const GLfloat *v)"
+glMultiTexCoord4i,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord4i(GLenum target, GLint s, GLint t, GLint r, GLint q)"
+glMultiTexCoord4iv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord4iv(GLenum target, const GLint *v)"
+glMultiTexCoord4s,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord4s(GLenum target, GLshort s, GLshort t, GLshort r, GLshort q)"
+glMultiTexCoord4sv,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiTexCoord4sv(GLenum target, const GLshort *v)"
+glLoadTransposeMatrixf,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glLoadTransposeMatrixf(const GLfloat *m)
+glLoadTransposeMatrixd,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glLoadTransposeMatrixd(const GLdouble *m)
+glMultTransposeMatrixf,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glMultTransposeMatrixf(const GLfloat *m)
+glMultTransposeMatrixd,1.3,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glMultTransposeMatrixd(const GLdouble *m)
+glBlendFuncSeparate,1.4,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBlendFuncSeparate(GLenum sfactorRGB, GLenum dfactorRGB, GLenum sfactorAlpha, GLenum dfactorAlpha)"
+glMultiDrawArrays,1.4,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiDrawArrays(GLenum mode, const GLint *first, const GLsizei *count, GLsizei drawcount)"
+glMultiDrawElements,1.4,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glMultiDrawElements(GLenum mode, const GLsizei *count, GLenum type, const void *const*indices, GLsizei drawcount)"
+glPointParameterf,1.4,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPointParameterf(GLenum pname, GLfloat param)"
+glPointParameterfv,1.4,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPointParameterfv(GLenum pname, const GLfloat *params)"
+glPointParameteri,1.4,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPointParameteri(GLenum pname, GLint param)"
+glPointParameteriv,1.4,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glPointParameteriv(GLenum pname, const GLint *params)"
+glFogCoordf,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glFogCoordf(GLfloat coord)
+glFogCoordfv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glFogCoordfv(const GLfloat *coord)
+glFogCoordd,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glFogCoordd(GLdouble coord)
+glFogCoorddv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glFogCoorddv(const GLdouble *coord)
+glFogCoordPointer,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glFogCoordPointer(GLenum type, GLsizei stride, const void *pointer)"
+glSecondaryColor3b,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSecondaryColor3b(GLbyte red, GLbyte green, GLbyte blue)"
+glSecondaryColor3bv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glSecondaryColor3bv(const GLbyte *v)
+glSecondaryColor3d,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSecondaryColor3d(GLdouble red, GLdouble green, GLdouble blue)"
+glSecondaryColor3dv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glSecondaryColor3dv(const GLdouble *v)
+glSecondaryColor3f,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSecondaryColor3f(GLfloat red, GLfloat green, GLfloat blue)"
+glSecondaryColor3fv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glSecondaryColor3fv(const GLfloat *v)
+glSecondaryColor3i,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSecondaryColor3i(GLint red, GLint green, GLint blue)"
+glSecondaryColor3iv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glSecondaryColor3iv(const GLint *v)
+glSecondaryColor3s,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSecondaryColor3s(GLshort red, GLshort green, GLshort blue)"
+glSecondaryColor3sv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glSecondaryColor3sv(const GLshort *v)
+glSecondaryColor3ub,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSecondaryColor3ub(GLubyte red, GLubyte green, GLubyte blue)"
+glSecondaryColor3ubv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glSecondaryColor3ubv(const GLubyte *v)
+glSecondaryColor3ui,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSecondaryColor3ui(GLuint red, GLuint green, GLuint blue)"
+glSecondaryColor3uiv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glSecondaryColor3uiv(const GLuint *v)
+glSecondaryColor3us,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSecondaryColor3us(GLushort red, GLushort green, GLushort blue)"
+glSecondaryColor3usv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glSecondaryColor3usv(const GLushort *v)
+glSecondaryColorPointer,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glSecondaryColorPointer(GLint size, GLenum type, GLsizei stride, const void *pointer)"
+glWindowPos2d,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glWindowPos2d(GLdouble x, GLdouble y)"
+glWindowPos2dv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glWindowPos2dv(const GLdouble *v)
+glWindowPos2f,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glWindowPos2f(GLfloat x, GLfloat y)"
+glWindowPos2fv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glWindowPos2fv(const GLfloat *v)
+glWindowPos2i,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glWindowPos2i(GLint x, GLint y)"
+glWindowPos2iv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glWindowPos2iv(const GLint *v)
+glWindowPos2s,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glWindowPos2s(GLshort x, GLshort y)"
+glWindowPos2sv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glWindowPos2sv(const GLshort *v)
+glWindowPos3d,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glWindowPos3d(GLdouble x, GLdouble y, GLdouble z)"
+glWindowPos3dv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glWindowPos3dv(const GLdouble *v)
+glWindowPos3f,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glWindowPos3f(GLfloat x, GLfloat y, GLfloat z)"
+glWindowPos3fv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glWindowPos3fv(const GLfloat *v)
+glWindowPos3i,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glWindowPos3i(GLint x, GLint y, GLint z)"
+glWindowPos3iv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glWindowPos3iv(const GLint *v)
+glWindowPos3s,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glWindowPos3s(GLshort x, GLshort y, GLshort z)"
+glWindowPos3sv,1.4,0,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glWindowPos3sv(const GLshort *v)
+glBlendColor,1.4,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBlendColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha)"
+glBlendEquation,1.4,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glBlendEquation(GLenum mode)
+glGenQueries,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGenQueries(GLsizei n, GLuint *ids)"
+glDeleteQueries,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDeleteQueries(GLsizei n, const GLuint *ids)"
+glIsQuery,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,GLboolean APIENTRY glIsQuery(GLuint id)
+glBeginQuery,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBeginQuery(GLenum target, GLuint id)"
+glEndQuery,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glEndQuery(GLenum target)
+glGetQueryiv,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetQueryiv(GLenum target, GLenum pname, GLint *params)"
+glGetQueryObjectiv,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetQueryObjectiv(GLuint id, GLenum pname, GLint *params)"
+glGetQueryObjectuiv,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetQueryObjectuiv(GLuint id, GLenum pname, GLuint *params)"
+glBindBuffer,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBindBuffer(GLenum target, GLuint buffer)"
+glDeleteBuffers,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDeleteBuffers(GLsizei n, const GLuint *buffers)"
+glGenBuffers,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGenBuffers(GLsizei n, GLuint *buffers)"
+glIsBuffer,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,GLboolean APIENTRY glIsBuffer(GLuint buffer)
+glBufferData,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBufferData(GLenum target, GLsizeiptr size, const void *data, GLenum usage)"
+glBufferSubData,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, const void *data)"
+glGetBufferSubData,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void *data)"
+glMapBuffer,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void *APIENTRY glMapBuffer(GLenum target, GLenum access)"
+glUnmapBuffer,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,GLboolean APIENTRY glUnmapBuffer(GLenum target)
+glGetBufferParameteriv,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetBufferParameteriv(GLenum target, GLenum pname, GLint *params)"
+glGetBufferPointerv,1.5,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetBufferPointerv(GLenum target, GLenum pname, void **params)"
+glBlendEquationSeparate,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBlendEquationSeparate(GLenum modeRGB, GLenum modeAlpha)"
+glDrawBuffers,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDrawBuffers(GLsizei n, const GLenum *bufs)"
+glStencilOpSeparate,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glStencilOpSeparate(GLenum face, GLenum sfail, GLenum dpfail, GLenum dppass)"
+glStencilFuncSeparate,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glStencilFuncSeparate(GLenum face, GLenum func, GLint ref, GLuint mask)"
+glStencilMaskSeparate,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glStencilMaskSeparate(GLenum face, GLuint mask)"
+glAttachShader,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glAttachShader(GLuint program, GLuint shader)"
+glBindAttribLocation,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glBindAttribLocation(GLuint program, GLuint index, const GLchar *name)"
+glCompileShader,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glCompileShader(GLuint shader)
+glCreateProgram,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,GLuint APIENTRY glCreateProgram(void)
+glCreateShader,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,GLuint APIENTRY glCreateShader(GLenum type)
+glDeleteProgram,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glDeleteProgram(GLuint program)
+glDeleteShader,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glDeleteShader(GLuint shader)
+glDetachShader,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glDetachShader(GLuint program, GLuint shader)"
+glDisableVertexAttribArray,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glDisableVertexAttribArray(GLuint index)
+glEnableVertexAttribArray,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glEnableVertexAttribArray(GLuint index)
+glGetActiveAttrib,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetActiveAttrib(GLuint program, GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum *type, GLchar *name)"
+glGetActiveUniform,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetActiveUniform(GLuint program, GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum *type, GLchar *name)"
+glGetAttachedShaders,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetAttachedShaders(GLuint program, GLsizei maxCount, GLsizei *count, GLuint *shaders)"
+glGetAttribLocation,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"GLint APIENTRY glGetAttribLocation(GLuint program, const GLchar *name)"
+glGetProgramiv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetProgramiv(GLuint program, GLenum pname, GLint *params)"
+glGetProgramInfoLog,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetProgramInfoLog(GLuint program, GLsizei bufSize, GLsizei *length, GLchar *infoLog)"
+glGetShaderiv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetShaderiv(GLuint shader, GLenum pname, GLint *params)"
+glGetShaderInfoLog,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetShaderInfoLog(GLuint shader, GLsizei bufSize, GLsizei *length, GLchar *infoLog)"
+glGetShaderSource,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetShaderSource(GLuint shader, GLsizei bufSize, GLsizei *length, GLchar *source)"
+glGetUniformLocation,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"GLint APIENTRY glGetUniformLocation(GLuint program, const GLchar *name)"
+glGetUniformfv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetUniformfv(GLuint program, GLint location, GLfloat *params)"
+glGetUniformiv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetUniformiv(GLuint program, GLint location, GLint *params)"
+glGetVertexAttribdv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetVertexAttribdv(GLuint index, GLenum pname, GLdouble *params)"
+glGetVertexAttribfv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetVertexAttribfv(GLuint index, GLenum pname, GLfloat *params)"
+glGetVertexAttribiv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetVertexAttribiv(GLuint index, GLenum pname, GLint *params)"
+glGetVertexAttribPointerv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glGetVertexAttribPointerv(GLuint index, GLenum pname, void **pointer)"
+glIsProgram,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,GLboolean APIENTRY glIsProgram(GLuint program)
+glIsShader,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,GLboolean APIENTRY glIsShader(GLuint shader)
+glLinkProgram,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glLinkProgram(GLuint program)
+glShaderSource,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glShaderSource(GLuint shader, GLsizei count, const GLchar *const*string, const GLint *length)"
+glUseProgram,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glUseProgram(GLuint program)
+glUniform1f,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform1f(GLint location, GLfloat v0)"
+glUniform2f,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform2f(GLint location, GLfloat v0, GLfloat v1)"
+glUniform3f,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform3f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2)"
+glUniform4f,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform4f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2, GLfloat v3)"
+glUniform1i,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform1i(GLint location, GLint v0)"
+glUniform2i,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform2i(GLint location, GLint v0, GLint v1)"
+glUniform3i,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform3i(GLint location, GLint v0, GLint v1, GLint v2)"
+glUniform4i,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform4i(GLint location, GLint v0, GLint v1, GLint v2, GLint v3)"
+glUniform1fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform1fv(GLint location, GLsizei count, const GLfloat *value)"
+glUniform2fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform2fv(GLint location, GLsizei count, const GLfloat *value)"
+glUniform3fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform3fv(GLint location, GLsizei count, const GLfloat *value)"
+glUniform4fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform4fv(GLint location, GLsizei count, const GLfloat *value)"
+glUniform1iv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform1iv(GLint location, GLsizei count, const GLint *value)"
+glUniform2iv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform2iv(GLint location, GLsizei count, const GLint *value)"
+glUniform3iv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform3iv(GLint location, GLsizei count, const GLint *value)"
+glUniform4iv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniform4iv(GLint location, GLsizei count, const GLint *value)"
+glUniformMatrix2fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniformMatrix2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)"
+glUniformMatrix3fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniformMatrix3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)"
+glUniformMatrix4fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniformMatrix4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)"
+glValidateProgram,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,void APIENTRY glValidateProgram(GLuint program)
+glVertexAttrib1d,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib1d(GLuint index, GLdouble x)"
+glVertexAttrib1dv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib1dv(GLuint index, const GLdouble *v)"
+glVertexAttrib1f,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib1f(GLuint index, GLfloat x)"
+glVertexAttrib1fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib1fv(GLuint index, const GLfloat *v)"
+glVertexAttrib1s,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib1s(GLuint index, GLshort x)"
+glVertexAttrib1sv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib1sv(GLuint index, const GLshort *v)"
+glVertexAttrib2d,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib2d(GLuint index, GLdouble x, GLdouble y)"
+glVertexAttrib2dv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib2dv(GLuint index, const GLdouble *v)"
+glVertexAttrib2f,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib2f(GLuint index, GLfloat x, GLfloat y)"
+glVertexAttrib2fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib2fv(GLuint index, const GLfloat *v)"
+glVertexAttrib2s,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib2s(GLuint index, GLshort x, GLshort y)"
+glVertexAttrib2sv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib2sv(GLuint index, const GLshort *v)"
+glVertexAttrib3d,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib3d(GLuint index, GLdouble x, GLdouble y, GLdouble z)"
+glVertexAttrib3dv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib3dv(GLuint index, const GLdouble *v)"
+glVertexAttrib3f,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib3f(GLuint index, GLfloat x, GLfloat y, GLfloat z)"
+glVertexAttrib3fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib3fv(GLuint index, const GLfloat *v)"
+glVertexAttrib3s,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib3s(GLuint index, GLshort x, GLshort y, GLshort z)"
+glVertexAttrib3sv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib3sv(GLuint index, const GLshort *v)"
+glVertexAttrib4Nbv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4Nbv(GLuint index, const GLbyte *v)"
+glVertexAttrib4Niv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4Niv(GLuint index, const GLint *v)"
+glVertexAttrib4Nsv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4Nsv(GLuint index, const GLshort *v)"
+glVertexAttrib4Nub,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4Nub(GLuint index, GLubyte x, GLubyte y, GLubyte z, GLubyte w)"
+glVertexAttrib4Nubv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4Nubv(GLuint index, const GLubyte *v)"
+glVertexAttrib4Nuiv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4Nuiv(GLuint index, const GLuint *v)"
+glVertexAttrib4Nusv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4Nusv(GLuint index, const GLushort *v)"
+glVertexAttrib4bv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4bv(GLuint index, const GLbyte *v)"
+glVertexAttrib4d,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4d(GLuint index, GLdouble x, GLdouble y, GLdouble z, GLdouble w)"
+glVertexAttrib4dv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4dv(GLuint index, const GLdouble *v)"
+glVertexAttrib4f,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4f(GLuint index, GLfloat x, GLfloat y, GLfloat z, GLfloat w)"
+glVertexAttrib4fv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4fv(GLuint index, const GLfloat *v)"
+glVertexAttrib4iv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4iv(GLuint index, const GLint *v)"
+glVertexAttrib4s,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4s(GLuint index, GLshort x, GLshort y, GLshort z, GLshort w)"
+glVertexAttrib4sv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4sv(GLuint index, const GLshort *v)"
+glVertexAttrib4ubv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4ubv(GLuint index, const GLubyte *v)"
+glVertexAttrib4uiv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4uiv(GLuint index, const GLuint *v)"
+glVertexAttrib4usv,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttrib4usv(GLuint index, const GLushort *v)"
+glVertexAttribPointer,2.0,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glVertexAttribPointer(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const void *pointer)"
+glUniformMatrix2x3fv,2.1,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniformMatrix2x3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)"
+glUniformMatrix3x2fv,2.1,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniformMatrix3x2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)"
+glUniformMatrix2x4fv,2.1,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniformMatrix2x4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)"
+glUniformMatrix4x2fv,2.1,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniformMatrix4x2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)"
+glUniformMatrix3x4fv,2.1,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniformMatrix3x4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)"
+glUniformMatrix4x3fv,2.1,1,1,wgl,absent,wgl,absent,native_21,,,0,baseline,forward_if_available,"void APIENTRY glUniformMatrix4x3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)"
+glColorMaski,3.0,1,1,absent,absent,absent,absent,missing,,,0,indexed_state,check_global_equivalence_per_target,"void APIENTRY glColorMaski(GLuint index, GLboolean r, GLboolean g, GLboolean b, GLboolean a)"
+glGetBooleani_v,3.0,1,1,absent,absent,absent,absent,missing,,,0,indexed_state,check_global_equivalence_per_target,"void APIENTRY glGetBooleani_v(GLenum target, GLuint index, GLboolean *data)"
+glGetIntegeri_v,3.0,1,1,absent,absent,absent,absent,missing,,,0,indexed_state,check_global_equivalence_per_target,"void APIENTRY glGetIntegeri_v(GLenum target, GLuint index, GLint *data)"
+glEnablei,3.0,1,1,absent,absent,absent,absent,missing,,,0,indexed_state,check_global_equivalence_per_target,"void APIENTRY glEnablei(GLenum target, GLuint index)"
+glDisablei,3.0,1,1,absent,absent,absent,absent,missing,,,0,indexed_state,check_global_equivalence_per_target,"void APIENTRY glDisablei(GLenum target, GLuint index)"
+glIsEnabledi,3.0,1,1,absent,absent,absent,absent,missing,,,0,indexed_state,check_global_equivalence_per_target,"GLboolean APIENTRY glIsEnabledi(GLenum target, GLuint index)"
+glBeginTransformFeedback,3.0,1,1,absent,absent,absent,absent,missing,,,0,transform_feedback,defer_stream_output_backend,void APIENTRY glBeginTransformFeedback(GLenum primitiveMode)
+glEndTransformFeedback,3.0,1,1,absent,absent,absent,absent,missing,,,0,transform_feedback,defer_stream_output_backend,void APIENTRY glEndTransformFeedback(void)
+glBindBufferRange,3.0,1,1,absent,absent,absent,absent,missing,,,0,indexed_binding,track_by_target_UBO_and_feedback,"void APIENTRY glBindBufferRange(GLenum target, GLuint index, GLuint buffer, GLintptr offset, GLsizeiptr size)"
+glBindBufferBase,3.0,1,1,absent,absent,absent,absent,missing,,,0,indexed_binding,track_by_target_UBO_and_feedback,"void APIENTRY glBindBufferBase(GLenum target, GLuint index, GLuint buffer)"
+glTransformFeedbackVaryings,3.0,1,1,absent,absent,absent,absent,missing,,,0,transform_feedback,defer_stream_output_backend,"void APIENTRY glTransformFeedbackVaryings(GLuint program, GLsizei count, const GLchar *const*varyings, GLenum bufferMode)"
+glGetTransformFeedbackVarying,3.0,1,1,absent,absent,absent,absent,missing,,,0,transform_feedback,defer_stream_output_backend,"void APIENTRY glGetTransformFeedbackVarying(GLuint program, GLuint index, GLsizei bufSize, GLsizei *length, GLsizei *size, GLenum *type, GLchar *name)"
+glClampColor,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glClampColorARB,GL_ARB_color_buffer_float,0,color_clamp,ARB_check_target_and_format,"void APIENTRY glClampColor(GLenum target, GLenum clamp)"
+glBeginConditionalRender,3.0,1,1,wgl,absent,wgl,absent,advertised_suffix,glBeginConditionalRenderNV,GL_NV_conditional_render,0,conditional_render,NV_query_modes_test,"void APIENTRY glBeginConditionalRender(GLuint id, GLenum mode)"
+glEndConditionalRender,3.0,1,1,wgl,absent,wgl,absent,advertised_suffix,glEndConditionalRenderNV,GL_NV_conditional_render,0,conditional_render,NV_query_modes_test,void APIENTRY glEndConditionalRender(void)
+glVertexAttribIPointer,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribIPointer(GLuint index, GLint size, GLenum type, GLsizei stride, const void *pointer)"
+glGetVertexAttribIiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glGetVertexAttribIiv(GLuint index, GLenum pname, GLint *params)"
+glGetVertexAttribIuiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glGetVertexAttribIuiv(GLuint index, GLenum pname, GLuint *params)"
+glVertexAttribI1i,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI1i(GLuint index, GLint x)"
+glVertexAttribI2i,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI2i(GLuint index, GLint x, GLint y)"
+glVertexAttribI3i,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI3i(GLuint index, GLint x, GLint y, GLint z)"
+glVertexAttribI4i,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI4i(GLuint index, GLint x, GLint y, GLint z, GLint w)"
+glVertexAttribI1ui,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI1ui(GLuint index, GLuint x)"
+glVertexAttribI2ui,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI2ui(GLuint index, GLuint x, GLuint y)"
+glVertexAttribI3ui,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI3ui(GLuint index, GLuint x, GLuint y, GLuint z)"
+glVertexAttribI4ui,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI4ui(GLuint index, GLuint x, GLuint y, GLuint z, GLuint w)"
+glVertexAttribI1iv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI1iv(GLuint index, const GLint *v)"
+glVertexAttribI2iv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI2iv(GLuint index, const GLint *v)"
+glVertexAttribI3iv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI3iv(GLuint index, const GLint *v)"
+glVertexAttribI4iv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI4iv(GLuint index, const GLint *v)"
+glVertexAttribI1uiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI1uiv(GLuint index, const GLuint *v)"
+glVertexAttribI2uiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI2uiv(GLuint index, const GLuint *v)"
+glVertexAttribI3uiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI3uiv(GLuint index, const GLuint *v)"
+glVertexAttribI4uiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI4uiv(GLuint index, const GLuint *v)"
+glVertexAttribI4bv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI4bv(GLuint index, const GLbyte *v)"
+glVertexAttribI4sv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI4sv(GLuint index, const GLshort *v)"
+glVertexAttribI4ubv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI4ubv(GLuint index, const GLubyte *v)"
+glVertexAttribI4usv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glVertexAttribI4usv(GLuint index, const GLushort *v)"
+glGetUniformuiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glGetUniformuiv(GLuint program, GLint location, GLuint *params)"
+glBindFragDataLocation,3.0,1,1,absent,absent,absent,absent,missing,,,0,fragment_outputs,map_outputs_at_link_time,"void APIENTRY glBindFragDataLocation(GLuint program, GLuint color, const GLchar *name)"
+glGetFragDataLocation,3.0,1,1,absent,absent,absent,absent,missing,,,0,fragment_outputs,map_outputs_at_link_time,"GLint APIENTRY glGetFragDataLocation(GLuint program, const GLchar *name)"
+glUniform1ui,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glUniform1ui(GLint location, GLuint v0)"
+glUniform2ui,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glUniform2ui(GLint location, GLuint v0, GLuint v1)"
+glUniform3ui,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glUniform3ui(GLint location, GLuint v0, GLuint v1, GLuint v2)"
+glUniform4ui,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glUniform4ui(GLint location, GLuint v0, GLuint v1, GLuint v2, GLuint v3)"
+glUniform1uiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glUniform1uiv(GLint location, GLsizei count, const GLuint *value)"
+glUniform2uiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glUniform2uiv(GLint location, GLsizei count, const GLuint *value)"
+glUniform3uiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glUniform3uiv(GLint location, GLsizei count, const GLuint *value)"
+glUniform4uiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_interface,defer_exact_integer_semantics,"void APIENTRY glUniform4uiv(GLint location, GLsizei count, const GLuint *value)"
+glTexParameterIiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_textures,defer_exact_integer_semantics,"void APIENTRY glTexParameterIiv(GLenum target, GLenum pname, const GLint *params)"
+glTexParameterIuiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_textures,defer_exact_integer_semantics,"void APIENTRY glTexParameterIuiv(GLenum target, GLenum pname, const GLuint *params)"
+glGetTexParameterIiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_textures,defer_exact_integer_semantics,"void APIENTRY glGetTexParameterIiv(GLenum target, GLenum pname, GLint *params)"
+glGetTexParameterIuiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,integer_textures,defer_exact_integer_semantics,"void APIENTRY glGetTexParameterIuiv(GLenum target, GLenum pname, GLuint *params)"
+glClearBufferiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,clear,restricted_clear_restore_state,"void APIENTRY glClearBufferiv(GLenum buffer, GLint drawbuffer, const GLint *value)"
+glClearBufferuiv,3.0,1,1,absent,absent,absent,absent,missing,,,0,clear,restricted_clear_restore_state,"void APIENTRY glClearBufferuiv(GLenum buffer, GLint drawbuffer, const GLuint *value)"
+glClearBufferfv,3.0,1,1,absent,absent,absent,absent,missing,,,0,clear,restricted_clear_restore_state,"void APIENTRY glClearBufferfv(GLenum buffer, GLint drawbuffer, const GLfloat *value)"
+glClearBufferfi,3.0,1,1,absent,absent,absent,absent,missing,,,0,clear,restricted_clear_restore_state,"void APIENTRY glClearBufferfi(GLenum buffer, GLint drawbuffer, GLfloat depth, GLint stencil)"
+glGetStringi,3.0,1,1,absent,absent,absent,absent,missing,,,0,discovery,only_report_verified_capabilities,"const GLubyte *APIENTRY glGetStringi(GLenum name, GLuint index)"
+glIsRenderbuffer,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glIsRenderbufferEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,GLboolean APIENTRY glIsRenderbuffer(GLuint renderbuffer)
+glBindRenderbuffer,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glBindRenderbufferEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,"void APIENTRY glBindRenderbuffer(GLenum target, GLuint renderbuffer)"
+glDeleteRenderbuffers,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glDeleteRenderbuffersEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,"void APIENTRY glDeleteRenderbuffers(GLsizei n, const GLuint *renderbuffers)"
+glGenRenderbuffers,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glGenRenderbuffersEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,"void APIENTRY glGenRenderbuffers(GLsizei n, GLuint *renderbuffers)"
+glRenderbufferStorage,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glRenderbufferStorageEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,"void APIENTRY glRenderbufferStorage(GLenum target, GLenum internalformat, GLsizei width, GLsizei height)"
+glGetRenderbufferParameteriv,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glGetRenderbufferParameterivEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,"void APIENTRY glGetRenderbufferParameteriv(GLenum target, GLenum pname, GLint *params)"
+glIsFramebuffer,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glIsFramebufferEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,GLboolean APIENTRY glIsFramebuffer(GLuint framebuffer)
+glBindFramebuffer,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glBindFramebufferEXT,GL_EXT_framebuffer_object,1,fbo,EXT_single_target_check_semantics,"void APIENTRY glBindFramebuffer(GLenum target, GLuint framebuffer)"
+glDeleteFramebuffers,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glDeleteFramebuffersEXT,GL_EXT_framebuffer_object,1,fbo,EXT_single_target_check_semantics,"void APIENTRY glDeleteFramebuffers(GLsizei n, const GLuint *framebuffers)"
+glGenFramebuffers,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glGenFramebuffersEXT,GL_EXT_framebuffer_object,1,fbo,EXT_single_target_check_semantics,"void APIENTRY glGenFramebuffers(GLsizei n, GLuint *framebuffers)"
+glCheckFramebufferStatus,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glCheckFramebufferStatusEXT,GL_EXT_framebuffer_object,1,fbo,EXT_single_target_check_semantics,GLenum APIENTRY glCheckFramebufferStatus(GLenum target)
+glFramebufferTexture1D,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glFramebufferTexture1DEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,"void APIENTRY glFramebufferTexture1D(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level)"
+glFramebufferTexture2D,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glFramebufferTexture2DEXT,GL_EXT_framebuffer_object,1,fbo,EXT_single_target_check_semantics,"void APIENTRY glFramebufferTexture2D(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level)"
+glFramebufferTexture3D,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glFramebufferTexture3DEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,"void APIENTRY glFramebufferTexture3D(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level, GLint zoffset)"
+glFramebufferRenderbuffer,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glFramebufferRenderbufferEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,"void APIENTRY glFramebufferRenderbuffer(GLenum target, GLenum attachment, GLenum renderbuffertarget, GLuint renderbuffer)"
+glGetFramebufferAttachmentParameteriv,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glGetFramebufferAttachmentParameterivEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,"void APIENTRY glGetFramebufferAttachmentParameteriv(GLenum target, GLenum attachment, GLenum pname, GLint *params)"
+glGenerateMipmap,3.0,1,1,absent,absent,absent,absent,advertised_suffix,glGenerateMipmapEXT,GL_EXT_framebuffer_object,0,fbo,EXT_single_target_check_semantics,void APIENTRY glGenerateMipmap(GLenum target)
+glBlitFramebuffer,3.0,1,1,wgl,absent,wgl,absent,address_only,,,0,blit,reject_raw_address_test_color_quad_subset_later,"void APIENTRY glBlitFramebuffer(GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter)"
+glRenderbufferStorageMultisample,3.0,1,1,absent,absent,absent,absent,missing,,,0,msaa_storage,defer,"void APIENTRY glRenderbufferStorageMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height)"
+glFramebufferTextureLayer,3.0,1,1,absent,absent,absent,absent,missing,,,0,layered_fbo,defer_layered_attachments,"void APIENTRY glFramebufferTextureLayer(GLenum target, GLenum attachment, GLuint texture, GLint level, GLint layer)"
+glMapBufferRange,3.0,1,1,absent,absent,absent,absent,missing,,,0,map_range,defer_mapping_contract,"void *APIENTRY glMapBufferRange(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access)"
+glFlushMappedBufferRange,3.0,1,1,absent,absent,absent,absent,missing,,,0,map_range,defer_mapping_contract,"void APIENTRY glFlushMappedBufferRange(GLenum target, GLintptr offset, GLsizeiptr length)"
+glBindVertexArray,3.0,1,1,absent,absent,absent,absent,missing,,,0,vao,shadow_VBO_EBO_state_per_context,void APIENTRY glBindVertexArray(GLuint array)
+glDeleteVertexArrays,3.0,1,1,absent,absent,absent,absent,missing,,,0,vao,shadow_VBO_EBO_state_per_context,"void APIENTRY glDeleteVertexArrays(GLsizei n, const GLuint *arrays)"
+glGenVertexArrays,3.0,1,1,absent,absent,absent,absent,missing,,,0,vao,shadow_VBO_EBO_state_per_context,"void APIENTRY glGenVertexArrays(GLsizei n, GLuint *arrays)"
+glIsVertexArray,3.0,1,1,absent,absent,absent,absent,missing,,,0,vao,shadow_VBO_EBO_state_per_context,GLboolean APIENTRY glIsVertexArray(GLuint array)
+glDrawArraysInstanced,3.1,1,1,wgl,absent,wgl,absent,advertised_suffix,glDrawArraysInstancedARB,GL_ARB_draw_instanced,1,instancing,ARB_with_gl_InstanceIDARB,"void APIENTRY glDrawArraysInstanced(GLenum mode, GLint first, GLsizei count, GLsizei instancecount)"
+glDrawElementsInstanced,3.1,1,1,wgl,absent,wgl,absent,advertised_suffix,glDrawElementsInstancedARB,GL_ARB_draw_instanced,1,instancing,ARB_with_gl_InstanceIDARB,"void APIENTRY glDrawElementsInstanced(GLenum mode, GLsizei count, GLenum type, const void *indices, GLsizei instancecount)"
+glTexBuffer,3.1,1,1,absent,absent,absent,absent,missing,,,0,texture_buffer,defer_texel_fetch,"void APIENTRY glTexBuffer(GLenum target, GLenum internalformat, GLuint buffer)"
+glPrimitiveRestartIndex,3.1,1,1,absent,absent,absent,absent,missing,,,0,primitive_restart,defer_no_CPU_index_rewrite,void APIENTRY glPrimitiveRestartIndex(GLuint index)
+glCopyBufferSubData,3.1,1,1,absent,absent,absent,absent,missing,,,0,buffer_copy,defer_no_CPU_copy,"void APIENTRY glCopyBufferSubData(GLenum readTarget, GLenum writeTarget, GLintptr readOffset, GLintptr writeOffset, GLsizeiptr size)"
+glGetUniformIndices,3.1,1,1,absent,absent,absent,absent,missing,,,0,uniform_blocks,restricted_lowering_only_after_layout_tests,"void APIENTRY glGetUniformIndices(GLuint program, GLsizei uniformCount, const GLchar *const*uniformNames, GLuint *uniformIndices)"
+glGetActiveUniformsiv,3.1,1,1,absent,absent,absent,absent,missing,,,0,uniform_blocks,restricted_lowering_only_after_layout_tests,"void APIENTRY glGetActiveUniformsiv(GLuint program, GLsizei uniformCount, const GLuint *uniformIndices, GLenum pname, GLint *params)"
+glGetActiveUniformName,3.1,1,1,absent,absent,absent,absent,missing,,,0,uniform_blocks,restricted_lowering_only_after_layout_tests,"void APIENTRY glGetActiveUniformName(GLuint program, GLuint uniformIndex, GLsizei bufSize, GLsizei *length, GLchar *uniformName)"
+glGetUniformBlockIndex,3.1,1,1,absent,absent,absent,absent,missing,,,0,uniform_blocks,restricted_lowering_only_after_layout_tests,"GLuint APIENTRY glGetUniformBlockIndex(GLuint program, const GLchar *uniformBlockName)"
+glGetActiveUniformBlockiv,3.1,1,1,absent,absent,absent,absent,missing,,,0,uniform_blocks,restricted_lowering_only_after_layout_tests,"void APIENTRY glGetActiveUniformBlockiv(GLuint program, GLuint uniformBlockIndex, GLenum pname, GLint *params)"
+glGetActiveUniformBlockName,3.1,1,1,absent,absent,absent,absent,missing,,,0,uniform_blocks,restricted_lowering_only_after_layout_tests,"void APIENTRY glGetActiveUniformBlockName(GLuint program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei *length, GLchar *uniformBlockName)"
+glUniformBlockBinding,3.1,1,1,absent,absent,absent,absent,missing,,,0,uniform_blocks,restricted_lowering_only_after_layout_tests,"void APIENTRY glUniformBlockBinding(GLuint program, GLuint uniformBlockIndex, GLuint uniformBlockBinding)"
+glDrawElementsBaseVertex,3.2,1,1,absent,absent,absent,absent,missing,,,0,base_vertex,validate_vertex_fetch_offsets_and_vertex_id,"void APIENTRY glDrawElementsBaseVertex(GLenum mode, GLsizei count, GLenum type, const void *indices, GLint basevertex)"
+glDrawRangeElementsBaseVertex,3.2,1,1,absent,absent,absent,absent,missing,,,0,base_vertex,validate_vertex_fetch_offsets_and_vertex_id,"void APIENTRY glDrawRangeElementsBaseVertex(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const void *indices, GLint basevertex)"
+glDrawElementsInstancedBaseVertex,3.2,1,1,absent,absent,absent,absent,missing,,,0,base_vertex,validate_vertex_fetch_offsets_and_vertex_id,"void APIENTRY glDrawElementsInstancedBaseVertex(GLenum mode, GLsizei count, GLenum type, const void *indices, GLsizei instancecount, GLint basevertex)"
+glMultiDrawElementsBaseVertex,3.2,1,1,absent,absent,absent,absent,missing,,,0,base_vertex,validate_vertex_fetch_offsets_and_vertex_id,"void APIENTRY glMultiDrawElementsBaseVertex(GLenum mode, const GLsizei *count, GLenum type, const void *const*indices, GLsizei drawcount, const GLint *basevertex)"
+glProvokingVertex,3.2,1,1,absent,absent,absent,absent,missing,,,0,provoking_vertex,defer_flat_interpolation,void APIENTRY glProvokingVertex(GLenum mode)
+glFenceSync,3.2,1,1,absent,absent,absent,absent,missing,,,0,sync,defer_no_fake_fences,"GLsync APIENTRY glFenceSync(GLenum condition, GLbitfield flags)"
+glIsSync,3.2,1,1,absent,absent,absent,absent,missing,,,0,sync,defer_no_fake_fences,GLboolean APIENTRY glIsSync(GLsync sync)
+glDeleteSync,3.2,1,1,absent,absent,absent,absent,missing,,,0,sync,defer_no_fake_fences,void APIENTRY glDeleteSync(GLsync sync)
+glClientWaitSync,3.2,1,1,absent,absent,absent,absent,missing,,,0,sync,defer_no_fake_fences,"GLenum APIENTRY glClientWaitSync(GLsync sync, GLbitfield flags, GLuint64 timeout)"
+glWaitSync,3.2,1,1,absent,absent,absent,absent,missing,,,0,sync,defer_no_fake_fences,"void APIENTRY glWaitSync(GLsync sync, GLbitfield flags, GLuint64 timeout)"
+glGetInteger64v,3.2,1,1,absent,absent,absent,absent,missing,,,0,int64_query,validate_pname_and_width,"void APIENTRY glGetInteger64v(GLenum pname, GLint64 *data)"
+glGetSynciv,3.2,1,1,absent,absent,absent,absent,missing,,,0,sync,defer_no_fake_fences,"void APIENTRY glGetSynciv(GLsync sync, GLenum pname, GLsizei count, GLsizei *length, GLint *values)"
+glGetInteger64i_v,3.2,1,1,absent,absent,absent,absent,missing,,,0,int64_query,validate_pname_and_width,"void APIENTRY glGetInteger64i_v(GLenum target, GLuint index, GLint64 *data)"
+glGetBufferParameteri64v,3.2,1,1,absent,absent,absent,absent,missing,,,0,int64_query,validate_pname_and_width,"void APIENTRY glGetBufferParameteri64v(GLenum target, GLenum pname, GLint64 *params)"
+glFramebufferTexture,3.2,1,1,absent,absent,absent,absent,missing,,,0,layered_fbo,defer_layered_attachments,"void APIENTRY glFramebufferTexture(GLenum target, GLenum attachment, GLuint texture, GLint level)"
+glTexImage2DMultisample,3.2,1,1,absent,absent,absent,absent,missing,,,0,multisampling,defer,"void APIENTRY glTexImage2DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLboolean fixedsamplelocations)"
+glTexImage3DMultisample,3.2,1,1,absent,absent,absent,absent,missing,,,0,multisampling,defer,"void APIENTRY glTexImage3DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedsamplelocations)"
+glGetMultisamplefv,3.2,1,1,absent,absent,absent,absent,missing,,,0,multisampling,defer,"void APIENTRY glGetMultisamplefv(GLenum pname, GLuint index, GLfloat *val)"
+glSampleMaski,3.2,1,1,absent,absent,absent,absent,missing,,,0,multisampling,defer,"void APIENTRY glSampleMaski(GLuint maskNumber, GLbitfield mask)"

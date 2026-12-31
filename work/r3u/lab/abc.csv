@@ -1,0 +1,667 @@
+command,group,version,legacy,prototype
+glUniformMatrix2x3fv,A,2.1,0,"void APIENTRY glUniformMatrix2x3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);"
+glUniformMatrix3x2fv,A,2.1,0,"void APIENTRY glUniformMatrix3x2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);"
+glUniformMatrix2x4fv,A,2.1,0,"void APIENTRY glUniformMatrix2x4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);"
+glUniformMatrix4x2fv,A,2.1,0,"void APIENTRY glUniformMatrix4x2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);"
+glUniformMatrix3x4fv,A,2.1,0,"void APIENTRY glUniformMatrix3x4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);"
+glUniformMatrix4x3fv,A,2.1,0,"void APIENTRY glUniformMatrix4x3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);"
+glColorMaski,A,3.0,0,"void APIENTRY glColorMaski(GLuint index, GLboolean r, GLboolean g, GLboolean b, GLboolean a);"
+glGetBooleani_v,A,3.0,0,"void APIENTRY glGetBooleani_v(GLenum target, GLuint index, GLboolean *data);"
+glGetIntegeri_v,A,3.0,0,"void APIENTRY glGetIntegeri_v(GLenum target, GLuint index, GLint *data);"
+glEnablei,A,3.0,0,"void APIENTRY glEnablei(GLenum target, GLuint index);"
+glDisablei,A,3.0,0,"void APIENTRY glDisablei(GLenum target, GLuint index);"
+glIsEnabledi,A,3.0,0,"GLboolean APIENTRY glIsEnabledi(GLenum target, GLuint index);"
+glBeginTransformFeedback,A,3.0,0,void APIENTRY glBeginTransformFeedback(GLenum primitiveMode);
+glEndTransformFeedback,A,3.0,0,void APIENTRY glEndTransformFeedback(void);
+glBindBufferRange,A,3.0,0,"void APIENTRY glBindBufferRange(GLenum target, GLuint index, GLuint buffer, GLintptr offset, GLsizeiptr size);"
+glBindBufferBase,A,3.0,0,"void APIENTRY glBindBufferBase(GLenum target, GLuint index, GLuint buffer);"
+glTransformFeedbackVaryings,A,3.0,0,"void APIENTRY glTransformFeedbackVaryings(GLuint program, GLsizei count, const GLchar *const*varyings, GLenum bufferMode);"
+glGetTransformFeedbackVarying,A,3.0,0,"void APIENTRY glGetTransformFeedbackVarying(GLuint program, GLuint index, GLsizei bufSize, GLsizei *length, GLsizei *size, GLenum *type, GLchar *name);"
+glClampColor,A,3.0,0,"void APIENTRY glClampColor(GLenum target, GLenum clamp);"
+glBeginConditionalRender,A,3.0,0,"void APIENTRY glBeginConditionalRender(GLuint id, GLenum mode);"
+glEndConditionalRender,A,3.0,0,void APIENTRY glEndConditionalRender(void);
+glVertexAttribIPointer,A,3.0,0,"void APIENTRY glVertexAttribIPointer(GLuint index, GLint size, GLenum type, GLsizei stride, const void *pointer);"
+glGetVertexAttribIiv,A,3.0,0,"void APIENTRY glGetVertexAttribIiv(GLuint index, GLenum pname, GLint *params);"
+glGetVertexAttribIuiv,A,3.0,0,"void APIENTRY glGetVertexAttribIuiv(GLuint index, GLenum pname, GLuint *params);"
+glVertexAttribI1i,A,3.0,0,"void APIENTRY glVertexAttribI1i(GLuint index, GLint x);"
+glVertexAttribI2i,A,3.0,0,"void APIENTRY glVertexAttribI2i(GLuint index, GLint x, GLint y);"
+glVertexAttribI3i,A,3.0,0,"void APIENTRY glVertexAttribI3i(GLuint index, GLint x, GLint y, GLint z);"
+glVertexAttribI4i,A,3.0,0,"void APIENTRY glVertexAttribI4i(GLuint index, GLint x, GLint y, GLint z, GLint w);"
+glVertexAttribI1ui,A,3.0,0,"void APIENTRY glVertexAttribI1ui(GLuint index, GLuint x);"
+glVertexAttribI2ui,A,3.0,0,"void APIENTRY glVertexAttribI2ui(GLuint index, GLuint x, GLuint y);"
+glVertexAttribI3ui,A,3.0,0,"void APIENTRY glVertexAttribI3ui(GLuint index, GLuint x, GLuint y, GLuint z);"
+glVertexAttribI4ui,A,3.0,0,"void APIENTRY glVertexAttribI4ui(GLuint index, GLuint x, GLuint y, GLuint z, GLuint w);"
+glVertexAttribI1iv,A,3.0,0,"void APIENTRY glVertexAttribI1iv(GLuint index, const GLint *v);"
+glVertexAttribI2iv,A,3.0,0,"void APIENTRY glVertexAttribI2iv(GLuint index, const GLint *v);"
+glVertexAttribI3iv,A,3.0,0,"void APIENTRY glVertexAttribI3iv(GLuint index, const GLint *v);"
+glVertexAttribI4iv,A,3.0,0,"void APIENTRY glVertexAttribI4iv(GLuint index, const GLint *v);"
+glVertexAttribI1uiv,A,3.0,0,"void APIENTRY glVertexAttribI1uiv(GLuint index, const GLuint *v);"
+glVertexAttribI2uiv,A,3.0,0,"void APIENTRY glVertexAttribI2uiv(GLuint index, const GLuint *v);"
+glVertexAttribI3uiv,A,3.0,0,"void APIENTRY glVertexAttribI3uiv(GLuint index, const GLuint *v);"
+glVertexAttribI4uiv,A,3.0,0,"void APIENTRY glVertexAttribI4uiv(GLuint index, const GLuint *v);"
+glVertexAttribI4bv,A,3.0,0,"void APIENTRY glVertexAttribI4bv(GLuint index, const GLbyte *v);"
+glVertexAttribI4sv,A,3.0,0,"void APIENTRY glVertexAttribI4sv(GLuint index, const GLshort *v);"
+glVertexAttribI4ubv,A,3.0,0,"void APIENTRY glVertexAttribI4ubv(GLuint index, const GLubyte *v);"
+glVertexAttribI4usv,A,3.0,0,"void APIENTRY glVertexAttribI4usv(GLuint index, const GLushort *v);"
+glGetUniformuiv,A,3.0,0,"void APIENTRY glGetUniformuiv(GLuint program, GLint location, GLuint *params);"
+glBindFragDataLocation,A,3.0,0,"void APIENTRY glBindFragDataLocation(GLuint program, GLuint color, const GLchar *name);"
+glGetFragDataLocation,A,3.0,0,"GLint APIENTRY glGetFragDataLocation(GLuint program, const GLchar *name);"
+glUniform1ui,A,3.0,0,"void APIENTRY glUniform1ui(GLint location, GLuint v0);"
+glUniform2ui,A,3.0,0,"void APIENTRY glUniform2ui(GLint location, GLuint v0, GLuint v1);"
+glUniform3ui,A,3.0,0,"void APIENTRY glUniform3ui(GLint location, GLuint v0, GLuint v1, GLuint v2);"
+glUniform4ui,A,3.0,0,"void APIENTRY glUniform4ui(GLint location, GLuint v0, GLuint v1, GLuint v2, GLuint v3);"
+glUniform1uiv,A,3.0,0,"void APIENTRY glUniform1uiv(GLint location, GLsizei count, const GLuint *value);"
+glUniform2uiv,A,3.0,0,"void APIENTRY glUniform2uiv(GLint location, GLsizei count, const GLuint *value);"
+glUniform3uiv,A,3.0,0,"void APIENTRY glUniform3uiv(GLint location, GLsizei count, const GLuint *value);"
+glUniform4uiv,A,3.0,0,"void APIENTRY glUniform4uiv(GLint location, GLsizei count, const GLuint *value);"
+glTexParameterIiv,A,3.0,0,"void APIENTRY glTexParameterIiv(GLenum target, GLenum pname, const GLint *params);"
+glTexParameterIuiv,A,3.0,0,"void APIENTRY glTexParameterIuiv(GLenum target, GLenum pname, const GLuint *params);"
+glGetTexParameterIiv,A,3.0,0,"void APIENTRY glGetTexParameterIiv(GLenum target, GLenum pname, GLint *params);"
+glGetTexParameterIuiv,A,3.0,0,"void APIENTRY glGetTexParameterIuiv(GLenum target, GLenum pname, GLuint *params);"
+glClearBufferiv,A,3.0,0,"void APIENTRY glClearBufferiv(GLenum buffer, GLint drawbuffer, const GLint *value);"
+glClearBufferuiv,A,3.0,0,"void APIENTRY glClearBufferuiv(GLenum buffer, GLint drawbuffer, const GLuint *value);"
+glClearBufferfv,A,3.0,0,"void APIENTRY glClearBufferfv(GLenum buffer, GLint drawbuffer, const GLfloat *value);"
+glClearBufferfi,A,3.0,0,"void APIENTRY glClearBufferfi(GLenum buffer, GLint drawbuffer, GLfloat depth, GLint stencil);"
+glGetStringi,A,3.0,0,"const GLubyte * APIENTRY glGetStringi(GLenum name, GLuint index);"
+glIsRenderbuffer,A,3.0,0,GLboolean APIENTRY glIsRenderbuffer(GLuint renderbuffer);
+glBindRenderbuffer,A,3.0,0,"void APIENTRY glBindRenderbuffer(GLenum target, GLuint renderbuffer);"
+glDeleteRenderbuffers,A,3.0,0,"void APIENTRY glDeleteRenderbuffers(GLsizei n, const GLuint *renderbuffers);"
+glGenRenderbuffers,A,3.0,0,"void APIENTRY glGenRenderbuffers(GLsizei n, GLuint *renderbuffers);"
+glRenderbufferStorage,A,3.0,0,"void APIENTRY glRenderbufferStorage(GLenum target, GLenum internalformat, GLsizei width, GLsizei height);"
+glGetRenderbufferParameteriv,A,3.0,0,"void APIENTRY glGetRenderbufferParameteriv(GLenum target, GLenum pname, GLint *params);"
+glIsFramebuffer,A,3.0,0,GLboolean APIENTRY glIsFramebuffer(GLuint framebuffer);
+glBindFramebuffer,A,3.0,0,"void APIENTRY glBindFramebuffer(GLenum target, GLuint framebuffer);"
+glDeleteFramebuffers,A,3.0,0,"void APIENTRY glDeleteFramebuffers(GLsizei n, const GLuint *framebuffers);"
+glGenFramebuffers,A,3.0,0,"void APIENTRY glGenFramebuffers(GLsizei n, GLuint *framebuffers);"
+glCheckFramebufferStatus,A,3.0,0,GLenum APIENTRY glCheckFramebufferStatus(GLenum target);
+glFramebufferTexture1D,A,3.0,0,"void APIENTRY glFramebufferTexture1D(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level);"
+glFramebufferTexture2D,A,3.0,0,"void APIENTRY glFramebufferTexture2D(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level);"
+glFramebufferTexture3D,A,3.0,0,"void APIENTRY glFramebufferTexture3D(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level, GLint zoffset);"
+glFramebufferRenderbuffer,A,3.0,0,"void APIENTRY glFramebufferRenderbuffer(GLenum target, GLenum attachment, GLenum renderbuffertarget, GLuint renderbuffer);"
+glGetFramebufferAttachmentParameteriv,A,3.0,0,"void APIENTRY glGetFramebufferAttachmentParameteriv(GLenum target, GLenum attachment, GLenum pname, GLint *params);"
+glGenerateMipmap,A,3.0,0,void APIENTRY glGenerateMipmap(GLenum target);
+glBlitFramebuffer,A,3.0,0,"void APIENTRY glBlitFramebuffer(GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter);"
+glRenderbufferStorageMultisample,A,3.0,0,"void APIENTRY glRenderbufferStorageMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height);"
+glFramebufferTextureLayer,A,3.0,0,"void APIENTRY glFramebufferTextureLayer(GLenum target, GLenum attachment, GLuint texture, GLint level, GLint layer);"
+glMapBufferRange,A,3.0,0,"void * APIENTRY glMapBufferRange(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access);"
+glFlushMappedBufferRange,A,3.0,0,"void APIENTRY glFlushMappedBufferRange(GLenum target, GLintptr offset, GLsizeiptr length);"
+glBindVertexArray,A,3.0,0,void APIENTRY glBindVertexArray(GLuint array);
+glDeleteVertexArrays,A,3.0,0,"void APIENTRY glDeleteVertexArrays(GLsizei n, const GLuint *arrays);"
+glGenVertexArrays,A,3.0,0,"void APIENTRY glGenVertexArrays(GLsizei n, GLuint *arrays);"
+glIsVertexArray,A,3.0,0,GLboolean APIENTRY glIsVertexArray(GLuint array);
+glDrawArraysInstanced,A,3.1,0,"void APIENTRY glDrawArraysInstanced(GLenum mode, GLint first, GLsizei count, GLsizei instancecount);"
+glDrawElementsInstanced,A,3.1,0,"void APIENTRY glDrawElementsInstanced(GLenum mode, GLsizei count, GLenum type, const void *indices, GLsizei instancecount);"
+glTexBuffer,A,3.1,0,"void APIENTRY glTexBuffer(GLenum target, GLenum internalformat, GLuint buffer);"
+glPrimitiveRestartIndex,A,3.1,0,void APIENTRY glPrimitiveRestartIndex(GLuint index);
+glCopyBufferSubData,A,3.1,0,"void APIENTRY glCopyBufferSubData(GLenum readTarget, GLenum writeTarget, GLintptr readOffset, GLintptr writeOffset, GLsizeiptr size);"
+glGetUniformIndices,A,3.1,0,"void APIENTRY glGetUniformIndices(GLuint program, GLsizei uniformCount, const GLchar *const*uniformNames, GLuint *uniformIndices);"
+glGetActiveUniformsiv,A,3.1,0,"void APIENTRY glGetActiveUniformsiv(GLuint program, GLsizei uniformCount, const GLuint *uniformIndices, GLenum pname, GLint *params);"
+glGetActiveUniformName,A,3.1,0,"void APIENTRY glGetActiveUniformName(GLuint program, GLuint uniformIndex, GLsizei bufSize, GLsizei *length, GLchar *uniformName);"
+glGetUniformBlockIndex,A,3.1,0,"GLuint APIENTRY glGetUniformBlockIndex(GLuint program, const GLchar *uniformBlockName);"
+glGetActiveUniformBlockiv,A,3.1,0,"void APIENTRY glGetActiveUniformBlockiv(GLuint program, GLuint uniformBlockIndex, GLenum pname, GLint *params);"
+glGetActiveUniformBlockName,A,3.1,0,"void APIENTRY glGetActiveUniformBlockName(GLuint program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei *length, GLchar *uniformBlockName);"
+glUniformBlockBinding,A,3.1,0,"void APIENTRY glUniformBlockBinding(GLuint program, GLuint uniformBlockIndex, GLuint uniformBlockBinding);"
+glDrawElementsBaseVertex,A,3.2,0,"void APIENTRY glDrawElementsBaseVertex(GLenum mode, GLsizei count, GLenum type, const void *indices, GLint basevertex);"
+glDrawRangeElementsBaseVertex,A,3.2,0,"void APIENTRY glDrawRangeElementsBaseVertex(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const void *indices, GLint basevertex);"
+glDrawElementsInstancedBaseVertex,A,3.2,0,"void APIENTRY glDrawElementsInstancedBaseVertex(GLenum mode, GLsizei count, GLenum type, const void *indices, GLsizei instancecount, GLint basevertex);"
+glMultiDrawElementsBaseVertex,A,3.2,0,"void APIENTRY glMultiDrawElementsBaseVertex(GLenum mode, const GLsizei *count, GLenum type, const void *const*indices, GLsizei drawcount, const GLint *basevertex);"
+glProvokingVertex,A,3.2,0,void APIENTRY glProvokingVertex(GLenum mode);
+glFenceSync,A,3.2,0,"GLsync APIENTRY glFenceSync(GLenum condition, GLbitfield flags);"
+glIsSync,A,3.2,0,GLboolean APIENTRY glIsSync(GLsync sync);
+glDeleteSync,A,3.2,0,void APIENTRY glDeleteSync(GLsync sync);
+glClientWaitSync,A,3.2,0,"GLenum APIENTRY glClientWaitSync(GLsync sync, GLbitfield flags, GLuint64 timeout);"
+glWaitSync,A,3.2,0,"void APIENTRY glWaitSync(GLsync sync, GLbitfield flags, GLuint64 timeout);"
+glGetInteger64v,A,3.2,0,"void APIENTRY glGetInteger64v(GLenum pname, GLint64 *data);"
+glGetSynciv,A,3.2,0,"void APIENTRY glGetSynciv(GLsync sync, GLenum pname, GLsizei count, GLsizei *length, GLint *values);"
+glGetInteger64i_v,A,3.2,0,"void APIENTRY glGetInteger64i_v(GLenum target, GLuint index, GLint64 *data);"
+glGetBufferParameteri64v,A,3.2,0,"void APIENTRY glGetBufferParameteri64v(GLenum target, GLenum pname, GLint64 *params);"
+glFramebufferTexture,A,3.2,0,"void APIENTRY glFramebufferTexture(GLenum target, GLenum attachment, GLuint texture, GLint level);"
+glTexImage2DMultisample,A,3.2,0,"void APIENTRY glTexImage2DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLboolean fixedsamplelocations);"
+glTexImage3DMultisample,A,3.2,0,"void APIENTRY glTexImage3DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedsamplelocations);"
+glGetMultisamplefv,A,3.2,0,"void APIENTRY glGetMultisamplefv(GLenum pname, GLuint index, GLfloat *val);"
+glSampleMaski,A,3.2,0,"void APIENTRY glSampleMaski(GLuint maskNumber, GLbitfield mask);"
+glBlendFunc,B,1.0,1,"void APIENTRY glBlendFunc(GLenum sfactor, GLenum dfactor);"
+glClear,B,1.0,1,void APIENTRY glClear(GLbitfield mask);
+glClearColor,B,1.0,1,"void APIENTRY glClearColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha);"
+glClearDepth,B,1.0,1,void APIENTRY glClearDepth(GLdouble depth);
+glClearStencil,B,1.0,1,void APIENTRY glClearStencil(GLint s);
+glColorMask,B,1.0,1,"void APIENTRY glColorMask(GLboolean red, GLboolean green, GLboolean blue, GLboolean alpha);"
+glCullFace,B,1.0,1,void APIENTRY glCullFace(GLenum mode);
+glDepthFunc,B,1.0,1,void APIENTRY glDepthFunc(GLenum func);
+glDepthMask,B,1.0,1,void APIENTRY glDepthMask(GLboolean flag);
+glDepthRange,B,1.0,1,"void APIENTRY glDepthRange(GLdouble n, GLdouble f);"
+glDisable,B,1.0,1,void APIENTRY glDisable(GLenum cap);
+glDrawBuffer,B,1.0,1,void APIENTRY glDrawBuffer(GLenum buf);
+glEnable,B,1.0,1,void APIENTRY glEnable(GLenum cap);
+glFinish,B,1.0,1,void APIENTRY glFinish(void);
+glFlush,B,1.0,1,void APIENTRY glFlush(void);
+glFrontFace,B,1.0,1,void APIENTRY glFrontFace(GLenum mode);
+glGetBooleanv,B,1.0,1,"void APIENTRY glGetBooleanv(GLenum pname, GLboolean *data);"
+glGetDoublev,B,1.0,1,"void APIENTRY glGetDoublev(GLenum pname, GLdouble *data);"
+glGetError,B,1.0,1,GLenum APIENTRY glGetError(void);
+glGetFloatv,B,1.0,1,"void APIENTRY glGetFloatv(GLenum pname, GLfloat *data);"
+glGetIntegerv,B,1.0,1,"void APIENTRY glGetIntegerv(GLenum pname, GLint *data);"
+glGetString,B,1.0,1,const GLubyte *APIENTRY glGetString(GLenum name);
+glGetTexImage,B,1.0,1,"void APIENTRY glGetTexImage(GLenum target, GLint level, GLenum format, GLenum type, void *pixels);"
+glGetTexLevelParameterfv,B,1.0,1,"void APIENTRY glGetTexLevelParameterfv(GLenum target, GLint level, GLenum pname, GLfloat *params);"
+glGetTexLevelParameteriv,B,1.0,1,"void APIENTRY glGetTexLevelParameteriv(GLenum target, GLint level, GLenum pname, GLint *params);"
+glGetTexParameterfv,B,1.0,1,"void APIENTRY glGetTexParameterfv(GLenum target, GLenum pname, GLfloat *params);"
+glGetTexParameteriv,B,1.0,1,"void APIENTRY glGetTexParameteriv(GLenum target, GLenum pname, GLint *params);"
+glHint,B,1.0,1,"void APIENTRY glHint(GLenum target, GLenum mode);"
+glIsEnabled,B,1.0,1,GLboolean APIENTRY glIsEnabled(GLenum cap);
+glLineWidth,B,1.0,1,void APIENTRY glLineWidth(GLfloat width);
+glLogicOp,B,1.0,1,void APIENTRY glLogicOp(GLenum opcode);
+glPixelStoref,B,1.0,1,"void APIENTRY glPixelStoref(GLenum pname, GLfloat param);"
+glPixelStorei,B,1.0,1,"void APIENTRY glPixelStorei(GLenum pname, GLint param);"
+glPointSize,B,1.0,1,void APIENTRY glPointSize(GLfloat size);
+glPolygonMode,B,1.0,1,"void APIENTRY glPolygonMode(GLenum face, GLenum mode);"
+glReadBuffer,B,1.0,1,void APIENTRY glReadBuffer(GLenum src);
+glReadPixels,B,1.0,1,"void APIENTRY glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels);"
+glScissor,B,1.0,1,"void APIENTRY glScissor(GLint x, GLint y, GLsizei width, GLsizei height);"
+glStencilFunc,B,1.0,1,"void APIENTRY glStencilFunc(GLenum func, GLint ref, GLuint mask);"
+glStencilMask,B,1.0,1,void APIENTRY glStencilMask(GLuint mask);
+glStencilOp,B,1.0,1,"void APIENTRY glStencilOp(GLenum fail, GLenum zfail, GLenum zpass);"
+glTexImage1D,B,1.0,1,"void APIENTRY glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, const void *pixels);"
+glTexImage2D,B,1.0,1,"void APIENTRY glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void *pixels);"
+glTexParameterf,B,1.0,1,"void APIENTRY glTexParameterf(GLenum target, GLenum pname, GLfloat param);"
+glTexParameterfv,B,1.0,1,"void APIENTRY glTexParameterfv(GLenum target, GLenum pname, const GLfloat *params);"
+glTexParameteri,B,1.0,1,"void APIENTRY glTexParameteri(GLenum target, GLenum pname, GLint param);"
+glTexParameteriv,B,1.0,1,"void APIENTRY glTexParameteriv(GLenum target, GLenum pname, const GLint *params);"
+glViewport,B,1.0,1,"void APIENTRY glViewport(GLint x, GLint y, GLsizei width, GLsizei height);"
+glBindTexture,B,1.1,1,"void APIENTRY glBindTexture(GLenum target, GLuint texture);"
+glCopyTexImage1D,B,1.1,1,"void APIENTRY glCopyTexImage1D(GLenum target, GLint level, GLenum internalformat, GLint x, GLint y, GLsizei width, GLint border);"
+glCopyTexImage2D,B,1.1,1,"void APIENTRY glCopyTexImage2D(GLenum target, GLint level, GLenum internalformat, GLint x, GLint y, GLsizei width, GLsizei height, GLint border);"
+glCopyTexSubImage1D,B,1.1,1,"void APIENTRY glCopyTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLint x, GLint y, GLsizei width);"
+glCopyTexSubImage2D,B,1.1,1,"void APIENTRY glCopyTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint x, GLint y, GLsizei width, GLsizei height);"
+glDeleteTextures,B,1.1,1,"void APIENTRY glDeleteTextures(GLsizei n, const GLuint *textures);"
+glDrawArrays,B,1.1,1,"void APIENTRY glDrawArrays(GLenum mode, GLint first, GLsizei count);"
+glDrawElements,B,1.1,1,"void APIENTRY glDrawElements(GLenum mode, GLsizei count, GLenum type, const void *indices);"
+glGenTextures,B,1.1,1,"void APIENTRY glGenTextures(GLsizei n, GLuint *textures);"
+glIsTexture,B,1.1,1,GLboolean APIENTRY glIsTexture(GLuint texture);
+glPolygonOffset,B,1.1,1,"void APIENTRY glPolygonOffset(GLfloat factor, GLfloat units);"
+glTexSubImage1D,B,1.1,1,"void APIENTRY glTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, const void *pixels);"
+glTexSubImage2D,B,1.1,1,"void APIENTRY glTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, const void *pixels);"
+glCopyTexSubImage3D,B,1.2,0,"void APIENTRY glCopyTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLint x, GLint y, GLsizei width, GLsizei height);"
+glDrawRangeElements,B,1.2,0,"void APIENTRY glDrawRangeElements(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const void *indices);"
+glTexImage3D,B,1.2,0,"void APIENTRY glTexImage3D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLenum format, GLenum type, const void *pixels);"
+glTexSubImage3D,B,1.2,0,"void APIENTRY glTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, const void *pixels);"
+glActiveTexture,B,1.3,0,void APIENTRY glActiveTexture(GLenum texture);
+glCompressedTexImage1D,B,1.3,0,"void APIENTRY glCompressedTexImage1D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLint border, GLsizei imageSize, const void *data);"
+glCompressedTexImage2D,B,1.3,0,"void APIENTRY glCompressedTexImage2D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, const void *data);"
+glCompressedTexImage3D,B,1.3,0,"void APIENTRY glCompressedTexImage3D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, const void *data);"
+glCompressedTexSubImage1D,B,1.3,0,"void APIENTRY glCompressedTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLsizei imageSize, const void *data);"
+glCompressedTexSubImage2D,B,1.3,0,"void APIENTRY glCompressedTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLsizei imageSize, const void *data);"
+glCompressedTexSubImage3D,B,1.3,0,"void APIENTRY glCompressedTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLsizei imageSize, const void *data);"
+glGetCompressedTexImage,B,1.3,0,"void APIENTRY glGetCompressedTexImage(GLenum target, GLint level, void *img);"
+glSampleCoverage,B,1.3,0,"void APIENTRY glSampleCoverage(GLfloat value, GLboolean invert);"
+glBlendColor,B,1.4,0,"void APIENTRY glBlendColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha);"
+glBlendEquation,B,1.4,0,void APIENTRY glBlendEquation(GLenum mode);
+glBlendFuncSeparate,B,1.4,0,"void APIENTRY glBlendFuncSeparate(GLenum sfactorRGB, GLenum dfactorRGB, GLenum sfactorAlpha, GLenum dfactorAlpha);"
+glMultiDrawArrays,B,1.4,0,"void APIENTRY glMultiDrawArrays(GLenum mode, const GLint *first, const GLsizei *count, GLsizei drawcount);"
+glMultiDrawElements,B,1.4,0,"void APIENTRY glMultiDrawElements(GLenum mode, const GLsizei *count, GLenum type, const void *const*indices, GLsizei drawcount);"
+glPointParameterf,B,1.4,0,"void APIENTRY glPointParameterf(GLenum pname, GLfloat param);"
+glPointParameterfv,B,1.4,0,"void APIENTRY glPointParameterfv(GLenum pname, const GLfloat *params);"
+glPointParameteri,B,1.4,0,"void APIENTRY glPointParameteri(GLenum pname, GLint param);"
+glPointParameteriv,B,1.4,0,"void APIENTRY glPointParameteriv(GLenum pname, const GLint *params);"
+glBeginQuery,B,1.5,0,"void APIENTRY glBeginQuery(GLenum target, GLuint id);"
+glBindBuffer,B,1.5,0,"void APIENTRY glBindBuffer(GLenum target, GLuint buffer);"
+glBufferData,B,1.5,0,"void APIENTRY glBufferData(GLenum target, GLsizeiptr size, const void *data, GLenum usage);"
+glBufferSubData,B,1.5,0,"void APIENTRY glBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, const void *data);"
+glDeleteBuffers,B,1.5,0,"void APIENTRY glDeleteBuffers(GLsizei n, const GLuint *buffers);"
+glDeleteQueries,B,1.5,0,"void APIENTRY glDeleteQueries(GLsizei n, const GLuint *ids);"
+glEndQuery,B,1.5,0,void APIENTRY glEndQuery(GLenum target);
+glGenBuffers,B,1.5,0,"void APIENTRY glGenBuffers(GLsizei n, GLuint *buffers);"
+glGenQueries,B,1.5,0,"void APIENTRY glGenQueries(GLsizei n, GLuint *ids);"
+glGetBufferParameteriv,B,1.5,0,"void APIENTRY glGetBufferParameteriv(GLenum target, GLenum pname, GLint *params);"
+glGetBufferPointerv,B,1.5,0,"void APIENTRY glGetBufferPointerv(GLenum target, GLenum pname, void **params);"
+glGetBufferSubData,B,1.5,0,"void APIENTRY glGetBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void *data);"
+glGetQueryObjectiv,B,1.5,0,"void APIENTRY glGetQueryObjectiv(GLuint id, GLenum pname, GLint *params);"
+glGetQueryObjectuiv,B,1.5,0,"void APIENTRY glGetQueryObjectuiv(GLuint id, GLenum pname, GLuint *params);"
+glGetQueryiv,B,1.5,0,"void APIENTRY glGetQueryiv(GLenum target, GLenum pname, GLint *params);"
+glIsBuffer,B,1.5,0,GLboolean APIENTRY glIsBuffer(GLuint buffer);
+glIsQuery,B,1.5,0,GLboolean APIENTRY glIsQuery(GLuint id);
+glMapBuffer,B,1.5,0,"void *APIENTRY glMapBuffer(GLenum target, GLenum access);"
+glUnmapBuffer,B,1.5,0,GLboolean APIENTRY glUnmapBuffer(GLenum target);
+glAttachShader,B,2.0,0,"void APIENTRY glAttachShader(GLuint program, GLuint shader);"
+glBindAttribLocation,B,2.0,0,"void APIENTRY glBindAttribLocation(GLuint program, GLuint index, const GLchar *name);"
+glBlendEquationSeparate,B,2.0,0,"void APIENTRY glBlendEquationSeparate(GLenum modeRGB, GLenum modeAlpha);"
+glCompileShader,B,2.0,0,void APIENTRY glCompileShader(GLuint shader);
+glCreateProgram,B,2.0,0,GLuint APIENTRY glCreateProgram(void);
+glCreateShader,B,2.0,0,GLuint APIENTRY glCreateShader(GLenum type);
+glDeleteProgram,B,2.0,0,void APIENTRY glDeleteProgram(GLuint program);
+glDeleteShader,B,2.0,0,void APIENTRY glDeleteShader(GLuint shader);
+glDetachShader,B,2.0,0,"void APIENTRY glDetachShader(GLuint program, GLuint shader);"
+glDisableVertexAttribArray,B,2.0,0,void APIENTRY glDisableVertexAttribArray(GLuint index);
+glDrawBuffers,B,2.0,0,"void APIENTRY glDrawBuffers(GLsizei n, const GLenum *bufs);"
+glEnableVertexAttribArray,B,2.0,0,void APIENTRY glEnableVertexAttribArray(GLuint index);
+glGetActiveAttrib,B,2.0,0,"void APIENTRY glGetActiveAttrib(GLuint program, GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum *type, GLchar *name);"
+glGetActiveUniform,B,2.0,0,"void APIENTRY glGetActiveUniform(GLuint program, GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum *type, GLchar *name);"
+glGetAttachedShaders,B,2.0,0,"void APIENTRY glGetAttachedShaders(GLuint program, GLsizei maxCount, GLsizei *count, GLuint *shaders);"
+glGetAttribLocation,B,2.0,0,"GLint APIENTRY glGetAttribLocation(GLuint program, const GLchar *name);"
+glGetProgramInfoLog,B,2.0,0,"void APIENTRY glGetProgramInfoLog(GLuint program, GLsizei bufSize, GLsizei *length, GLchar *infoLog);"
+glGetProgramiv,B,2.0,0,"void APIENTRY glGetProgramiv(GLuint program, GLenum pname, GLint *params);"
+glGetShaderInfoLog,B,2.0,0,"void APIENTRY glGetShaderInfoLog(GLuint shader, GLsizei bufSize, GLsizei *length, GLchar *infoLog);"
+glGetShaderSource,B,2.0,0,"void APIENTRY glGetShaderSource(GLuint shader, GLsizei bufSize, GLsizei *length, GLchar *source);"
+glGetShaderiv,B,2.0,0,"void APIENTRY glGetShaderiv(GLuint shader, GLenum pname, GLint *params);"
+glGetUniformLocation,B,2.0,0,"GLint APIENTRY glGetUniformLocation(GLuint program, const GLchar *name);"
+glGetUniformfv,B,2.0,0,"void APIENTRY glGetUniformfv(GLuint program, GLint location, GLfloat *params);"
+glGetUniformiv,B,2.0,0,"void APIENTRY glGetUniformiv(GLuint program, GLint location, GLint *params);"
+glGetVertexAttribPointerv,B,2.0,0,"void APIENTRY glGetVertexAttribPointerv(GLuint index, GLenum pname, void **pointer);"
+glGetVertexAttribdv,B,2.0,0,"void APIENTRY glGetVertexAttribdv(GLuint index, GLenum pname, GLdouble *params);"
+glGetVertexAttribfv,B,2.0,0,"void APIENTRY glGetVertexAttribfv(GLuint index, GLenum pname, GLfloat *params);"
+glGetVertexAttribiv,B,2.0,0,"void APIENTRY glGetVertexAttribiv(GLuint index, GLenum pname, GLint *params);"
+glIsProgram,B,2.0,0,GLboolean APIENTRY glIsProgram(GLuint program);
+glIsShader,B,2.0,0,GLboolean APIENTRY glIsShader(GLuint shader);
+glLinkProgram,B,2.0,0,void APIENTRY glLinkProgram(GLuint program);
+glShaderSource,B,2.0,0,"void APIENTRY glShaderSource(GLuint shader, GLsizei count, const GLchar *const*string, const GLint *length);"
+glStencilFuncSeparate,B,2.0,0,"void APIENTRY glStencilFuncSeparate(GLenum face, GLenum func, GLint ref, GLuint mask);"
+glStencilMaskSeparate,B,2.0,0,"void APIENTRY glStencilMaskSeparate(GLenum face, GLuint mask);"
+glStencilOpSeparate,B,2.0,0,"void APIENTRY glStencilOpSeparate(GLenum face, GLenum sfail, GLenum dpfail, GLenum dppass);"
+glUniform1f,B,2.0,0,"void APIENTRY glUniform1f(GLint location, GLfloat v0);"
+glUniform1fv,B,2.0,0,"void APIENTRY glUniform1fv(GLint location, GLsizei count, const GLfloat *value);"
+glUniform1i,B,2.0,0,"void APIENTRY glUniform1i(GLint location, GLint v0);"
+glUniform1iv,B,2.0,0,"void APIENTRY glUniform1iv(GLint location, GLsizei count, const GLint *value);"
+glUniform2f,B,2.0,0,"void APIENTRY glUniform2f(GLint location, GLfloat v0, GLfloat v1);"
+glUniform2fv,B,2.0,0,"void APIENTRY glUniform2fv(GLint location, GLsizei count, const GLfloat *value);"
+glUniform2i,B,2.0,0,"void APIENTRY glUniform2i(GLint location, GLint v0, GLint v1);"
+glUniform2iv,B,2.0,0,"void APIENTRY glUniform2iv(GLint location, GLsizei count, const GLint *value);"
+glUniform3f,B,2.0,0,"void APIENTRY glUniform3f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2);"
+glUniform3fv,B,2.0,0,"void APIENTRY glUniform3fv(GLint location, GLsizei count, const GLfloat *value);"
+glUniform3i,B,2.0,0,"void APIENTRY glUniform3i(GLint location, GLint v0, GLint v1, GLint v2);"
+glUniform3iv,B,2.0,0,"void APIENTRY glUniform3iv(GLint location, GLsizei count, const GLint *value);"
+glUniform4f,B,2.0,0,"void APIENTRY glUniform4f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2, GLfloat v3);"
+glUniform4fv,B,2.0,0,"void APIENTRY glUniform4fv(GLint location, GLsizei count, const GLfloat *value);"
+glUniform4i,B,2.0,0,"void APIENTRY glUniform4i(GLint location, GLint v0, GLint v1, GLint v2, GLint v3);"
+glUniform4iv,B,2.0,0,"void APIENTRY glUniform4iv(GLint location, GLsizei count, const GLint *value);"
+glUniformMatrix2fv,B,2.0,0,"void APIENTRY glUniformMatrix2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);"
+glUniformMatrix3fv,B,2.0,0,"void APIENTRY glUniformMatrix3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);"
+glUniformMatrix4fv,B,2.0,0,"void APIENTRY glUniformMatrix4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);"
+glUseProgram,B,2.0,0,void APIENTRY glUseProgram(GLuint program);
+glValidateProgram,B,2.0,0,void APIENTRY glValidateProgram(GLuint program);
+glVertexAttrib1d,B,2.0,0,"void APIENTRY glVertexAttrib1d(GLuint index, GLdouble x);"
+glVertexAttrib1dv,B,2.0,0,"void APIENTRY glVertexAttrib1dv(GLuint index, const GLdouble *v);"
+glVertexAttrib1f,B,2.0,0,"void APIENTRY glVertexAttrib1f(GLuint index, GLfloat x);"
+glVertexAttrib1fv,B,2.0,0,"void APIENTRY glVertexAttrib1fv(GLuint index, const GLfloat *v);"
+glVertexAttrib1s,B,2.0,0,"void APIENTRY glVertexAttrib1s(GLuint index, GLshort x);"
+glVertexAttrib1sv,B,2.0,0,"void APIENTRY glVertexAttrib1sv(GLuint index, const GLshort *v);"
+glVertexAttrib2d,B,2.0,0,"void APIENTRY glVertexAttrib2d(GLuint index, GLdouble x, GLdouble y);"
+glVertexAttrib2dv,B,2.0,0,"void APIENTRY glVertexAttrib2dv(GLuint index, const GLdouble *v);"
+glVertexAttrib2f,B,2.0,0,"void APIENTRY glVertexAttrib2f(GLuint index, GLfloat x, GLfloat y);"
+glVertexAttrib2fv,B,2.0,0,"void APIENTRY glVertexAttrib2fv(GLuint index, const GLfloat *v);"
+glVertexAttrib2s,B,2.0,0,"void APIENTRY glVertexAttrib2s(GLuint index, GLshort x, GLshort y);"
+glVertexAttrib2sv,B,2.0,0,"void APIENTRY glVertexAttrib2sv(GLuint index, const GLshort *v);"
+glVertexAttrib3d,B,2.0,0,"void APIENTRY glVertexAttrib3d(GLuint index, GLdouble x, GLdouble y, GLdouble z);"
+glVertexAttrib3dv,B,2.0,0,"void APIENTRY glVertexAttrib3dv(GLuint index, const GLdouble *v);"
+glVertexAttrib3f,B,2.0,0,"void APIENTRY glVertexAttrib3f(GLuint index, GLfloat x, GLfloat y, GLfloat z);"
+glVertexAttrib3fv,B,2.0,0,"void APIENTRY glVertexAttrib3fv(GLuint index, const GLfloat *v);"
+glVertexAttrib3s,B,2.0,0,"void APIENTRY glVertexAttrib3s(GLuint index, GLshort x, GLshort y, GLshort z);"
+glVertexAttrib3sv,B,2.0,0,"void APIENTRY glVertexAttrib3sv(GLuint index, const GLshort *v);"
+glVertexAttrib4Nbv,B,2.0,0,"void APIENTRY glVertexAttrib4Nbv(GLuint index, const GLbyte *v);"
+glVertexAttrib4Niv,B,2.0,0,"void APIENTRY glVertexAttrib4Niv(GLuint index, const GLint *v);"
+glVertexAttrib4Nsv,B,2.0,0,"void APIENTRY glVertexAttrib4Nsv(GLuint index, const GLshort *v);"
+glVertexAttrib4Nub,B,2.0,0,"void APIENTRY glVertexAttrib4Nub(GLuint index, GLubyte x, GLubyte y, GLubyte z, GLubyte w);"
+glVertexAttrib4Nubv,B,2.0,0,"void APIENTRY glVertexAttrib4Nubv(GLuint index, const GLubyte *v);"
+glVertexAttrib4Nuiv,B,2.0,0,"void APIENTRY glVertexAttrib4Nuiv(GLuint index, const GLuint *v);"
+glVertexAttrib4Nusv,B,2.0,0,"void APIENTRY glVertexAttrib4Nusv(GLuint index, const GLushort *v);"
+glVertexAttrib4bv,B,2.0,0,"void APIENTRY glVertexAttrib4bv(GLuint index, const GLbyte *v);"
+glVertexAttrib4d,B,2.0,0,"void APIENTRY glVertexAttrib4d(GLuint index, GLdouble x, GLdouble y, GLdouble z, GLdouble w);"
+glVertexAttrib4dv,B,2.0,0,"void APIENTRY glVertexAttrib4dv(GLuint index, const GLdouble *v);"
+glVertexAttrib4f,B,2.0,0,"void APIENTRY glVertexAttrib4f(GLuint index, GLfloat x, GLfloat y, GLfloat z, GLfloat w);"
+glVertexAttrib4fv,B,2.0,0,"void APIENTRY glVertexAttrib4fv(GLuint index, const GLfloat *v);"
+glVertexAttrib4iv,B,2.0,0,"void APIENTRY glVertexAttrib4iv(GLuint index, const GLint *v);"
+glVertexAttrib4s,B,2.0,0,"void APIENTRY glVertexAttrib4s(GLuint index, GLshort x, GLshort y, GLshort z, GLshort w);"
+glVertexAttrib4sv,B,2.0,0,"void APIENTRY glVertexAttrib4sv(GLuint index, const GLshort *v);"
+glVertexAttrib4ubv,B,2.0,0,"void APIENTRY glVertexAttrib4ubv(GLuint index, const GLubyte *v);"
+glVertexAttrib4uiv,B,2.0,0,"void APIENTRY glVertexAttrib4uiv(GLuint index, const GLuint *v);"
+glVertexAttrib4usv,B,2.0,0,"void APIENTRY glVertexAttrib4usv(GLuint index, const GLushort *v);"
+glVertexAttribPointer,B,2.0,0,"void APIENTRY glVertexAttribPointer(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const void *pointer);"
+glAccum,C,1.0,1,"void APIENTRY glAccum(GLenum op, GLfloat value);"
+glAlphaFunc,C,1.0,1,"void APIENTRY glAlphaFunc(GLenum func, GLfloat ref);"
+glBegin,C,1.0,1,void APIENTRY glBegin(GLenum mode);
+glBitmap,C,1.0,1,"void APIENTRY glBitmap(GLsizei width, GLsizei height, GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat ymove, const GLubyte *bitmap);"
+glCallList,C,1.0,1,void APIENTRY glCallList(GLuint list);
+glCallLists,C,1.0,1,"void APIENTRY glCallLists(GLsizei n, GLenum type, const void *lists);"
+glClearAccum,C,1.0,1,"void APIENTRY glClearAccum(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha);"
+glClearIndex,C,1.0,1,void APIENTRY glClearIndex(GLfloat c);
+glClipPlane,C,1.0,1,"void APIENTRY glClipPlane(GLenum plane, const GLdouble *equation);"
+glColor3b,C,1.0,1,"void APIENTRY glColor3b(GLbyte red, GLbyte green, GLbyte blue);"
+glColor3bv,C,1.0,1,void APIENTRY glColor3bv(const GLbyte *v);
+glColor3d,C,1.0,1,"void APIENTRY glColor3d(GLdouble red, GLdouble green, GLdouble blue);"
+glColor3dv,C,1.0,1,void APIENTRY glColor3dv(const GLdouble *v);
+glColor3f,C,1.0,1,"void APIENTRY glColor3f(GLfloat red, GLfloat green, GLfloat blue);"
+glColor3fv,C,1.0,1,void APIENTRY glColor3fv(const GLfloat *v);
+glColor3i,C,1.0,1,"void APIENTRY glColor3i(GLint red, GLint green, GLint blue);"
+glColor3iv,C,1.0,1,void APIENTRY glColor3iv(const GLint *v);
+glColor3s,C,1.0,1,"void APIENTRY glColor3s(GLshort red, GLshort green, GLshort blue);"
+glColor3sv,C,1.0,1,void APIENTRY glColor3sv(const GLshort *v);
+glColor3ub,C,1.0,1,"void APIENTRY glColor3ub(GLubyte red, GLubyte green, GLubyte blue);"
+glColor3ubv,C,1.0,1,void APIENTRY glColor3ubv(const GLubyte *v);
+glColor3ui,C,1.0,1,"void APIENTRY glColor3ui(GLuint red, GLuint green, GLuint blue);"
+glColor3uiv,C,1.0,1,void APIENTRY glColor3uiv(const GLuint *v);
+glColor3us,C,1.0,1,"void APIENTRY glColor3us(GLushort red, GLushort green, GLushort blue);"
+glColor3usv,C,1.0,1,void APIENTRY glColor3usv(const GLushort *v);
+glColor4b,C,1.0,1,"void APIENTRY glColor4b(GLbyte red, GLbyte green, GLbyte blue, GLbyte alpha);"
+glColor4bv,C,1.0,1,void APIENTRY glColor4bv(const GLbyte *v);
+glColor4d,C,1.0,1,"void APIENTRY glColor4d(GLdouble red, GLdouble green, GLdouble blue, GLdouble alpha);"
+glColor4dv,C,1.0,1,void APIENTRY glColor4dv(const GLdouble *v);
+glColor4f,C,1.0,1,"void APIENTRY glColor4f(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha);"
+glColor4fv,C,1.0,1,void APIENTRY glColor4fv(const GLfloat *v);
+glColor4i,C,1.0,1,"void APIENTRY glColor4i(GLint red, GLint green, GLint blue, GLint alpha);"
+glColor4iv,C,1.0,1,void APIENTRY glColor4iv(const GLint *v);
+glColor4s,C,1.0,1,"void APIENTRY glColor4s(GLshort red, GLshort green, GLshort blue, GLshort alpha);"
+glColor4sv,C,1.0,1,void APIENTRY glColor4sv(const GLshort *v);
+glColor4ub,C,1.0,1,"void APIENTRY glColor4ub(GLubyte red, GLubyte green, GLubyte blue, GLubyte alpha);"
+glColor4ubv,C,1.0,1,void APIENTRY glColor4ubv(const GLubyte *v);
+glColor4ui,C,1.0,1,"void APIENTRY glColor4ui(GLuint red, GLuint green, GLuint blue, GLuint alpha);"
+glColor4uiv,C,1.0,1,void APIENTRY glColor4uiv(const GLuint *v);
+glColor4us,C,1.0,1,"void APIENTRY glColor4us(GLushort red, GLushort green, GLushort blue, GLushort alpha);"
+glColor4usv,C,1.0,1,void APIENTRY glColor4usv(const GLushort *v);
+glColorMaterial,C,1.0,1,"void APIENTRY glColorMaterial(GLenum face, GLenum mode);"
+glCopyPixels,C,1.0,1,"void APIENTRY glCopyPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum type);"
+glDeleteLists,C,1.0,1,"void APIENTRY glDeleteLists(GLuint list, GLsizei range);"
+glDrawPixels,C,1.0,1,"void APIENTRY glDrawPixels(GLsizei width, GLsizei height, GLenum format, GLenum type, const void *pixels);"
+glEdgeFlag,C,1.0,1,void APIENTRY glEdgeFlag(GLboolean flag);
+glEdgeFlagv,C,1.0,1,void APIENTRY glEdgeFlagv(const GLboolean *flag);
+glEnd,C,1.0,1,void APIENTRY glEnd(void);
+glEndList,C,1.0,1,void APIENTRY glEndList(void);
+glEvalCoord1d,C,1.0,1,void APIENTRY glEvalCoord1d(GLdouble u);
+glEvalCoord1dv,C,1.0,1,void APIENTRY glEvalCoord1dv(const GLdouble *u);
+glEvalCoord1f,C,1.0,1,void APIENTRY glEvalCoord1f(GLfloat u);
+glEvalCoord1fv,C,1.0,1,void APIENTRY glEvalCoord1fv(const GLfloat *u);
+glEvalCoord2d,C,1.0,1,"void APIENTRY glEvalCoord2d(GLdouble u, GLdouble v);"
+glEvalCoord2dv,C,1.0,1,void APIENTRY glEvalCoord2dv(const GLdouble *u);
+glEvalCoord2f,C,1.0,1,"void APIENTRY glEvalCoord2f(GLfloat u, GLfloat v);"
+glEvalCoord2fv,C,1.0,1,void APIENTRY glEvalCoord2fv(const GLfloat *u);
+glEvalMesh1,C,1.0,1,"void APIENTRY glEvalMesh1(GLenum mode, GLint i1, GLint i2);"
+glEvalMesh2,C,1.0,1,"void APIENTRY glEvalMesh2(GLenum mode, GLint i1, GLint i2, GLint j1, GLint j2);"
+glEvalPoint1,C,1.0,1,void APIENTRY glEvalPoint1(GLint i);
+glEvalPoint2,C,1.0,1,"void APIENTRY glEvalPoint2(GLint i, GLint j);"
+glFeedbackBuffer,C,1.0,1,"void APIENTRY glFeedbackBuffer(GLsizei size, GLenum type, GLfloat *buffer);"
+glFogf,C,1.0,1,"void APIENTRY glFogf(GLenum pname, GLfloat param);"
+glFogfv,C,1.0,1,"void APIENTRY glFogfv(GLenum pname, const GLfloat *params);"
+glFogi,C,1.0,1,"void APIENTRY glFogi(GLenum pname, GLint param);"
+glFogiv,C,1.0,1,"void APIENTRY glFogiv(GLenum pname, const GLint *params);"
+glFrustum,C,1.0,1,"void APIENTRY glFrustum(GLdouble left, GLdouble right, GLdouble bottom, GLdouble top, GLdouble zNear, GLdouble zFar);"
+glGenLists,C,1.0,1,GLuint APIENTRY glGenLists(GLsizei range);
+glGetClipPlane,C,1.0,1,"void APIENTRY glGetClipPlane(GLenum plane, GLdouble *equation);"
+glGetLightfv,C,1.0,1,"void APIENTRY glGetLightfv(GLenum light, GLenum pname, GLfloat *params);"
+glGetLightiv,C,1.0,1,"void APIENTRY glGetLightiv(GLenum light, GLenum pname, GLint *params);"
+glGetMapdv,C,1.0,1,"void APIENTRY glGetMapdv(GLenum target, GLenum query, GLdouble *v);"
+glGetMapfv,C,1.0,1,"void APIENTRY glGetMapfv(GLenum target, GLenum query, GLfloat *v);"
+glGetMapiv,C,1.0,1,"void APIENTRY glGetMapiv(GLenum target, GLenum query, GLint *v);"
+glGetMaterialfv,C,1.0,1,"void APIENTRY glGetMaterialfv(GLenum face, GLenum pname, GLfloat *params);"
+glGetMaterialiv,C,1.0,1,"void APIENTRY glGetMaterialiv(GLenum face, GLenum pname, GLint *params);"
+glGetPixelMapfv,C,1.0,1,"void APIENTRY glGetPixelMapfv(GLenum map, GLfloat *values);"
+glGetPixelMapuiv,C,1.0,1,"void APIENTRY glGetPixelMapuiv(GLenum map, GLuint *values);"
+glGetPixelMapusv,C,1.0,1,"void APIENTRY glGetPixelMapusv(GLenum map, GLushort *values);"
+glGetPolygonStipple,C,1.0,1,void APIENTRY glGetPolygonStipple(GLubyte *mask);
+glGetTexEnvfv,C,1.0,1,"void APIENTRY glGetTexEnvfv(GLenum target, GLenum pname, GLfloat *params);"
+glGetTexEnviv,C,1.0,1,"void APIENTRY glGetTexEnviv(GLenum target, GLenum pname, GLint *params);"
+glGetTexGendv,C,1.0,1,"void APIENTRY glGetTexGendv(GLenum coord, GLenum pname, GLdouble *params);"
+glGetTexGenfv,C,1.0,1,"void APIENTRY glGetTexGenfv(GLenum coord, GLenum pname, GLfloat *params);"
+glGetTexGeniv,C,1.0,1,"void APIENTRY glGetTexGeniv(GLenum coord, GLenum pname, GLint *params);"
+glIndexMask,C,1.0,1,void APIENTRY glIndexMask(GLuint mask);
+glIndexd,C,1.0,1,void APIENTRY glIndexd(GLdouble c);
+glIndexdv,C,1.0,1,void APIENTRY glIndexdv(const GLdouble *c);
+glIndexf,C,1.0,1,void APIENTRY glIndexf(GLfloat c);
+glIndexfv,C,1.0,1,void APIENTRY glIndexfv(const GLfloat *c);
+glIndexi,C,1.0,1,void APIENTRY glIndexi(GLint c);
+glIndexiv,C,1.0,1,void APIENTRY glIndexiv(const GLint *c);
+glIndexs,C,1.0,1,void APIENTRY glIndexs(GLshort c);
+glIndexsv,C,1.0,1,void APIENTRY glIndexsv(const GLshort *c);
+glInitNames,C,1.0,1,void APIENTRY glInitNames(void);
+glIsList,C,1.0,1,GLboolean APIENTRY glIsList(GLuint list);
+glLightModelf,C,1.0,1,"void APIENTRY glLightModelf(GLenum pname, GLfloat param);"
+glLightModelfv,C,1.0,1,"void APIENTRY glLightModelfv(GLenum pname, const GLfloat *params);"
+glLightModeli,C,1.0,1,"void APIENTRY glLightModeli(GLenum pname, GLint param);"
+glLightModeliv,C,1.0,1,"void APIENTRY glLightModeliv(GLenum pname, const GLint *params);"
+glLightf,C,1.0,1,"void APIENTRY glLightf(GLenum light, GLenum pname, GLfloat param);"
+glLightfv,C,1.0,1,"void APIENTRY glLightfv(GLenum light, GLenum pname, const GLfloat *params);"
+glLighti,C,1.0,1,"void APIENTRY glLighti(GLenum light, GLenum pname, GLint param);"
+glLightiv,C,1.0,1,"void APIENTRY glLightiv(GLenum light, GLenum pname, const GLint *params);"
+glLineStipple,C,1.0,1,"void APIENTRY glLineStipple(GLint factor, GLushort pattern);"
+glListBase,C,1.0,1,void APIENTRY glListBase(GLuint base);
+glLoadIdentity,C,1.0,1,void APIENTRY glLoadIdentity(void);
+glLoadMatrixd,C,1.0,1,void APIENTRY glLoadMatrixd(const GLdouble *m);
+glLoadMatrixf,C,1.0,1,void APIENTRY glLoadMatrixf(const GLfloat *m);
+glLoadName,C,1.0,1,void APIENTRY glLoadName(GLuint name);
+glMap1d,C,1.0,1,"void APIENTRY glMap1d(GLenum target, GLdouble u1, GLdouble u2, GLint stride, GLint order, const GLdouble *points);"
+glMap1f,C,1.0,1,"void APIENTRY glMap1f(GLenum target, GLfloat u1, GLfloat u2, GLint stride, GLint order, const GLfloat *points);"
+glMap2d,C,1.0,1,"void APIENTRY glMap2d(GLenum target, GLdouble u1, GLdouble u2, GLint ustride, GLint uorder, GLdouble v1, GLdouble v2, GLint vstride, GLint vorder, const GLdouble *points);"
+glMap2f,C,1.0,1,"void APIENTRY glMap2f(GLenum target, GLfloat u1, GLfloat u2, GLint ustride, GLint uorder, GLfloat v1, GLfloat v2, GLint vstride, GLint vorder, const GLfloat *points);"
+glMapGrid1d,C,1.0,1,"void APIENTRY glMapGrid1d(GLint un, GLdouble u1, GLdouble u2);"
+glMapGrid1f,C,1.0,1,"void APIENTRY glMapGrid1f(GLint un, GLfloat u1, GLfloat u2);"
+glMapGrid2d,C,1.0,1,"void APIENTRY glMapGrid2d(GLint un, GLdouble u1, GLdouble u2, GLint vn, GLdouble v1, GLdouble v2);"
+glMapGrid2f,C,1.0,1,"void APIENTRY glMapGrid2f(GLint un, GLfloat u1, GLfloat u2, GLint vn, GLfloat v1, GLfloat v2);"
+glMaterialf,C,1.0,1,"void APIENTRY glMaterialf(GLenum face, GLenum pname, GLfloat param);"
+glMaterialfv,C,1.0,1,"void APIENTRY glMaterialfv(GLenum face, GLenum pname, const GLfloat *params);"
+glMateriali,C,1.0,1,"void APIENTRY glMateriali(GLenum face, GLenum pname, GLint param);"
+glMaterialiv,C,1.0,1,"void APIENTRY glMaterialiv(GLenum face, GLenum pname, const GLint *params);"
+glMatrixMode,C,1.0,1,void APIENTRY glMatrixMode(GLenum mode);
+glMultMatrixd,C,1.0,1,void APIENTRY glMultMatrixd(const GLdouble *m);
+glMultMatrixf,C,1.0,1,void APIENTRY glMultMatrixf(const GLfloat *m);
+glNewList,C,1.0,1,"void APIENTRY glNewList(GLuint list, GLenum mode);"
+glNormal3b,C,1.0,1,"void APIENTRY glNormal3b(GLbyte nx, GLbyte ny, GLbyte nz);"
+glNormal3bv,C,1.0,1,void APIENTRY glNormal3bv(const GLbyte *v);
+glNormal3d,C,1.0,1,"void APIENTRY glNormal3d(GLdouble nx, GLdouble ny, GLdouble nz);"
+glNormal3dv,C,1.0,1,void APIENTRY glNormal3dv(const GLdouble *v);
+glNormal3f,C,1.0,1,"void APIENTRY glNormal3f(GLfloat nx, GLfloat ny, GLfloat nz);"
+glNormal3fv,C,1.0,1,void APIENTRY glNormal3fv(const GLfloat *v);
+glNormal3i,C,1.0,1,"void APIENTRY glNormal3i(GLint nx, GLint ny, GLint nz);"
+glNormal3iv,C,1.0,1,void APIENTRY glNormal3iv(const GLint *v);
+glNormal3s,C,1.0,1,"void APIENTRY glNormal3s(GLshort nx, GLshort ny, GLshort nz);"
+glNormal3sv,C,1.0,1,void APIENTRY glNormal3sv(const GLshort *v);
+glOrtho,C,1.0,1,"void APIENTRY glOrtho(GLdouble left, GLdouble right, GLdouble bottom, GLdouble top, GLdouble zNear, GLdouble zFar);"
+glPassThrough,C,1.0,1,void APIENTRY glPassThrough(GLfloat token);
+glPixelMapfv,C,1.0,1,"void APIENTRY glPixelMapfv(GLenum map, GLsizei mapsize, const GLfloat *values);"
+glPixelMapuiv,C,1.0,1,"void APIENTRY glPixelMapuiv(GLenum map, GLsizei mapsize, const GLuint *values);"
+glPixelMapusv,C,1.0,1,"void APIENTRY glPixelMapusv(GLenum map, GLsizei mapsize, const GLushort *values);"
+glPixelTransferf,C,1.0,1,"void APIENTRY glPixelTransferf(GLenum pname, GLfloat param);"
+glPixelTransferi,C,1.0,1,"void APIENTRY glPixelTransferi(GLenum pname, GLint param);"
+glPixelZoom,C,1.0,1,"void APIENTRY glPixelZoom(GLfloat xfactor, GLfloat yfactor);"
+glPolygonStipple,C,1.0,1,void APIENTRY glPolygonStipple(const GLubyte *mask);
+glPopAttrib,C,1.0,1,void APIENTRY glPopAttrib(void);
+glPopMatrix,C,1.0,1,void APIENTRY glPopMatrix(void);
+glPopName,C,1.0,1,void APIENTRY glPopName(void);
+glPushAttrib,C,1.0,1,void APIENTRY glPushAttrib(GLbitfield mask);
+glPushMatrix,C,1.0,1,void APIENTRY glPushMatrix(void);
+glPushName,C,1.0,1,void APIENTRY glPushName(GLuint name);
+glRasterPos2d,C,1.0,1,"void APIENTRY glRasterPos2d(GLdouble x, GLdouble y);"
+glRasterPos2dv,C,1.0,1,void APIENTRY glRasterPos2dv(const GLdouble *v);
+glRasterPos2f,C,1.0,1,"void APIENTRY glRasterPos2f(GLfloat x, GLfloat y);"
+glRasterPos2fv,C,1.0,1,void APIENTRY glRasterPos2fv(const GLfloat *v);
+glRasterPos2i,C,1.0,1,"void APIENTRY glRasterPos2i(GLint x, GLint y);"
+glRasterPos2iv,C,1.0,1,void APIENTRY glRasterPos2iv(const GLint *v);
+glRasterPos2s,C,1.0,1,"void APIENTRY glRasterPos2s(GLshort x, GLshort y);"
+glRasterPos2sv,C,1.0,1,void APIENTRY glRasterPos2sv(const GLshort *v);
+glRasterPos3d,C,1.0,1,"void APIENTRY glRasterPos3d(GLdouble x, GLdouble y, GLdouble z);"
+glRasterPos3dv,C,1.0,1,void APIENTRY glRasterPos3dv(const GLdouble *v);
+glRasterPos3f,C,1.0,1,"void APIENTRY glRasterPos3f(GLfloat x, GLfloat y, GLfloat z);"
+glRasterPos3fv,C,1.0,1,void APIENTRY glRasterPos3fv(const GLfloat *v);
+glRasterPos3i,C,1.0,1,"void APIENTRY glRasterPos3i(GLint x, GLint y, GLint z);"
+glRasterPos3iv,C,1.0,1,void APIENTRY glRasterPos3iv(const GLint *v);
+glRasterPos3s,C,1.0,1,"void APIENTRY glRasterPos3s(GLshort x, GLshort y, GLshort z);"
+glRasterPos3sv,C,1.0,1,void APIENTRY glRasterPos3sv(const GLshort *v);
+glRasterPos4d,C,1.0,1,"void APIENTRY glRasterPos4d(GLdouble x, GLdouble y, GLdouble z, GLdouble w);"
+glRasterPos4dv,C,1.0,1,void APIENTRY glRasterPos4dv(const GLdouble *v);
+glRasterPos4f,C,1.0,1,"void APIENTRY glRasterPos4f(GLfloat x, GLfloat y, GLfloat z, GLfloat w);"
+glRasterPos4fv,C,1.0,1,void APIENTRY glRasterPos4fv(const GLfloat *v);
+glRasterPos4i,C,1.0,1,"void APIENTRY glRasterPos4i(GLint x, GLint y, GLint z, GLint w);"
+glRasterPos4iv,C,1.0,1,void APIENTRY glRasterPos4iv(const GLint *v);
+glRasterPos4s,C,1.0,1,"void APIENTRY glRasterPos4s(GLshort x, GLshort y, GLshort z, GLshort w);"
+glRasterPos4sv,C,1.0,1,void APIENTRY glRasterPos4sv(const GLshort *v);
+glRectd,C,1.0,1,"void APIENTRY glRectd(GLdouble x1, GLdouble y1, GLdouble x2, GLdouble y2);"
+glRectdv,C,1.0,1,"void APIENTRY glRectdv(const GLdouble *v1, const GLdouble *v2);"
+glRectf,C,1.0,1,"void APIENTRY glRectf(GLfloat x1, GLfloat y1, GLfloat x2, GLfloat y2);"
+glRectfv,C,1.0,1,"void APIENTRY glRectfv(const GLfloat *v1, const GLfloat *v2);"
+glRecti,C,1.0,1,"void APIENTRY glRecti(GLint x1, GLint y1, GLint x2, GLint y2);"
+glRectiv,C,1.0,1,"void APIENTRY glRectiv(const GLint *v1, const GLint *v2);"
+glRects,C,1.0,1,"void APIENTRY glRects(GLshort x1, GLshort y1, GLshort x2, GLshort y2);"
+glRectsv,C,1.0,1,"void APIENTRY glRectsv(const GLshort *v1, const GLshort *v2);"
+glRenderMode,C,1.0,1,GLint APIENTRY glRenderMode(GLenum mode);
+glRotated,C,1.0,1,"void APIENTRY glRotated(GLdouble angle, GLdouble x, GLdouble y, GLdouble z);"
+glRotatef,C,1.0,1,"void APIENTRY glRotatef(GLfloat angle, GLfloat x, GLfloat y, GLfloat z);"
+glScaled,C,1.0,1,"void APIENTRY glScaled(GLdouble x, GLdouble y, GLdouble z);"
+glScalef,C,1.0,1,"void APIENTRY glScalef(GLfloat x, GLfloat y, GLfloat z);"
+glSelectBuffer,C,1.0,1,"void APIENTRY glSelectBuffer(GLsizei size, GLuint *buffer);"
+glShadeModel,C,1.0,1,void APIENTRY glShadeModel(GLenum mode);
+glTexCoord1d,C,1.0,1,void APIENTRY glTexCoord1d(GLdouble s);
+glTexCoord1dv,C,1.0,1,void APIENTRY glTexCoord1dv(const GLdouble *v);
+glTexCoord1f,C,1.0,1,void APIENTRY glTexCoord1f(GLfloat s);
+glTexCoord1fv,C,1.0,1,void APIENTRY glTexCoord1fv(const GLfloat *v);
+glTexCoord1i,C,1.0,1,void APIENTRY glTexCoord1i(GLint s);
+glTexCoord1iv,C,1.0,1,void APIENTRY glTexCoord1iv(const GLint *v);
+glTexCoord1s,C,1.0,1,void APIENTRY glTexCoord1s(GLshort s);
+glTexCoord1sv,C,1.0,1,void APIENTRY glTexCoord1sv(const GLshort *v);
+glTexCoord2d,C,1.0,1,"void APIENTRY glTexCoord2d(GLdouble s, GLdouble t);"
+glTexCoord2dv,C,1.0,1,void APIENTRY glTexCoord2dv(const GLdouble *v);
+glTexCoord2f,C,1.0,1,"void APIENTRY glTexCoord2f(GLfloat s, GLfloat t);"
+glTexCoord2fv,C,1.0,1,void APIENTRY glTexCoord2fv(const GLfloat *v);
+glTexCoord2i,C,1.0,1,"void APIENTRY glTexCoord2i(GLint s, GLint t);"
+glTexCoord2iv,C,1.0,1,void APIENTRY glTexCoord2iv(const GLint *v);
+glTexCoord2s,C,1.0,1,"void APIENTRY glTexCoord2s(GLshort s, GLshort t);"
+glTexCoord2sv,C,1.0,1,void APIENTRY glTexCoord2sv(const GLshort *v);
+glTexCoord3d,C,1.0,1,"void APIENTRY glTexCoord3d(GLdouble s, GLdouble t, GLdouble r);"
+glTexCoord3dv,C,1.0,1,void APIENTRY glTexCoord3dv(const GLdouble *v);
+glTexCoord3f,C,1.0,1,"void APIENTRY glTexCoord3f(GLfloat s, GLfloat t, GLfloat r);"
+glTexCoord3fv,C,1.0,1,void APIENTRY glTexCoord3fv(const GLfloat *v);
+glTexCoord3i,C,1.0,1,"void APIENTRY glTexCoord3i(GLint s, GLint t, GLint r);"
+glTexCoord3iv,C,1.0,1,void APIENTRY glTexCoord3iv(const GLint *v);
+glTexCoord3s,C,1.0,1,"void APIENTRY glTexCoord3s(GLshort s, GLshort t, GLshort r);"
+glTexCoord3sv,C,1.0,1,void APIENTRY glTexCoord3sv(const GLshort *v);
+glTexCoord4d,C,1.0,1,"void APIENTRY glTexCoord4d(GLdouble s, GLdouble t, GLdouble r, GLdouble q);"
+glTexCoord4dv,C,1.0,1,void APIENTRY glTexCoord4dv(const GLdouble *v);
+glTexCoord4f,C,1.0,1,"void APIENTRY glTexCoord4f(GLfloat s, GLfloat t, GLfloat r, GLfloat q);"
+glTexCoord4fv,C,1.0,1,void APIENTRY glTexCoord4fv(const GLfloat *v);
+glTexCoord4i,C,1.0,1,"void APIENTRY glTexCoord4i(GLint s, GLint t, GLint r, GLint q);"
+glTexCoord4iv,C,1.0,1,void APIENTRY glTexCoord4iv(const GLint *v);
+glTexCoord4s,C,1.0,1,"void APIENTRY glTexCoord4s(GLshort s, GLshort t, GLshort r, GLshort q);"
+glTexCoord4sv,C,1.0,1,void APIENTRY glTexCoord4sv(const GLshort *v);
+glTexEnvf,C,1.0,1,"void APIENTRY glTexEnvf(GLenum target, GLenum pname, GLfloat param);"
+glTexEnvfv,C,1.0,1,"void APIENTRY glTexEnvfv(GLenum target, GLenum pname, const GLfloat *params);"
+glTexEnvi,C,1.0,1,"void APIENTRY glTexEnvi(GLenum target, GLenum pname, GLint param);"
+glTexEnviv,C,1.0,1,"void APIENTRY glTexEnviv(GLenum target, GLenum pname, const GLint *params);"
+glTexGend,C,1.0,1,"void APIENTRY glTexGend(GLenum coord, GLenum pname, GLdouble param);"
+glTexGendv,C,1.0,1,"void APIENTRY glTexGendv(GLenum coord, GLenum pname, const GLdouble *params);"
+glTexGenf,C,1.0,1,"void APIENTRY glTexGenf(GLenum coord, GLenum pname, GLfloat param);"
+glTexGenfv,C,1.0,1,"void APIENTRY glTexGenfv(GLenum coord, GLenum pname, const GLfloat *params);"
+glTexGeni,C,1.0,1,"void APIENTRY glTexGeni(GLenum coord, GLenum pname, GLint param);"
+glTexGeniv,C,1.0,1,"void APIENTRY glTexGeniv(GLenum coord, GLenum pname, const GLint *params);"
+glTranslated,C,1.0,1,"void APIENTRY glTranslated(GLdouble x, GLdouble y, GLdouble z);"
+glTranslatef,C,1.0,1,"void APIENTRY glTranslatef(GLfloat x, GLfloat y, GLfloat z);"
+glVertex2d,C,1.0,1,"void APIENTRY glVertex2d(GLdouble x, GLdouble y);"
+glVertex2dv,C,1.0,1,void APIENTRY glVertex2dv(const GLdouble *v);
+glVertex2f,C,1.0,1,"void APIENTRY glVertex2f(GLfloat x, GLfloat y);"
+glVertex2fv,C,1.0,1,void APIENTRY glVertex2fv(const GLfloat *v);
+glVertex2i,C,1.0,1,"void APIENTRY glVertex2i(GLint x, GLint y);"
+glVertex2iv,C,1.0,1,void APIENTRY glVertex2iv(const GLint *v);
+glVertex2s,C,1.0,1,"void APIENTRY glVertex2s(GLshort x, GLshort y);"
+glVertex2sv,C,1.0,1,void APIENTRY glVertex2sv(const GLshort *v);
+glVertex3d,C,1.0,1,"void APIENTRY glVertex3d(GLdouble x, GLdouble y, GLdouble z);"
+glVertex3dv,C,1.0,1,void APIENTRY glVertex3dv(const GLdouble *v);
+glVertex3f,C,1.0,1,"void APIENTRY glVertex3f(GLfloat x, GLfloat y, GLfloat z);"
+glVertex3fv,C,1.0,1,void APIENTRY glVertex3fv(const GLfloat *v);
+glVertex3i,C,1.0,1,"void APIENTRY glVertex3i(GLint x, GLint y, GLint z);"
+glVertex3iv,C,1.0,1,void APIENTRY glVertex3iv(const GLint *v);
+glVertex3s,C,1.0,1,"void APIENTRY glVertex3s(GLshort x, GLshort y, GLshort z);"
+glVertex3sv,C,1.0,1,void APIENTRY glVertex3sv(const GLshort *v);
+glVertex4d,C,1.0,1,"void APIENTRY glVertex4d(GLdouble x, GLdouble y, GLdouble z, GLdouble w);"
+glVertex4dv,C,1.0,1,void APIENTRY glVertex4dv(const GLdouble *v);
+glVertex4f,C,1.0,1,"void APIENTRY glVertex4f(GLfloat x, GLfloat y, GLfloat z, GLfloat w);"
+glVertex4fv,C,1.0,1,void APIENTRY glVertex4fv(const GLfloat *v);
+glVertex4i,C,1.0,1,"void APIENTRY glVertex4i(GLint x, GLint y, GLint z, GLint w);"
+glVertex4iv,C,1.0,1,void APIENTRY glVertex4iv(const GLint *v);
+glVertex4s,C,1.0,1,"void APIENTRY glVertex4s(GLshort x, GLshort y, GLshort z, GLshort w);"
+glVertex4sv,C,1.0,1,void APIENTRY glVertex4sv(const GLshort *v);
+glAreTexturesResident,C,1.1,1,"GLboolean APIENTRY glAreTexturesResident(GLsizei n, const GLuint *textures, GLboolean *residences);"
+glArrayElement,C,1.1,1,void APIENTRY glArrayElement(GLint i);
+glColorPointer,C,1.1,1,"void APIENTRY glColorPointer(GLint size, GLenum type, GLsizei stride, const void *pointer);"
+glDisableClientState,C,1.1,1,void APIENTRY glDisableClientState(GLenum array);
+glEdgeFlagPointer,C,1.1,1,"void APIENTRY glEdgeFlagPointer(GLsizei stride, const void *pointer);"
+glEnableClientState,C,1.1,1,void APIENTRY glEnableClientState(GLenum array);
+glGetPointerv,C,1.1,1,"void APIENTRY glGetPointerv(GLenum pname, void **params);"
+glIndexPointer,C,1.1,1,"void APIENTRY glIndexPointer(GLenum type, GLsizei stride, const void *pointer);"
+glIndexub,C,1.1,1,void APIENTRY glIndexub(GLubyte c);
+glIndexubv,C,1.1,1,void APIENTRY glIndexubv(const GLubyte *c);
+glInterleavedArrays,C,1.1,1,"void APIENTRY glInterleavedArrays(GLenum format, GLsizei stride, const void *pointer);"
+glNormalPointer,C,1.1,1,"void APIENTRY glNormalPointer(GLenum type, GLsizei stride, const void *pointer);"
+glPopClientAttrib,C,1.1,1,void APIENTRY glPopClientAttrib(void);
+glPrioritizeTextures,C,1.1,1,"void APIENTRY glPrioritizeTextures(GLsizei n, const GLuint *textures, const GLfloat *priorities);"
+glPushClientAttrib,C,1.1,1,void APIENTRY glPushClientAttrib(GLbitfield mask);
+glTexCoordPointer,C,1.1,1,"void APIENTRY glTexCoordPointer(GLint size, GLenum type, GLsizei stride, const void *pointer);"
+glVertexPointer,C,1.1,1,"void APIENTRY glVertexPointer(GLint size, GLenum type, GLsizei stride, const void *pointer);"
+glClientActiveTexture,C,1.3,0,void APIENTRY glClientActiveTexture(GLenum texture);
+glLoadTransposeMatrixd,C,1.3,0,void APIENTRY glLoadTransposeMatrixd(const GLdouble *m);
+glLoadTransposeMatrixf,C,1.3,0,void APIENTRY glLoadTransposeMatrixf(const GLfloat *m);
+glMultTransposeMatrixd,C,1.3,0,void APIENTRY glMultTransposeMatrixd(const GLdouble *m);
+glMultTransposeMatrixf,C,1.3,0,void APIENTRY glMultTransposeMatrixf(const GLfloat *m);
+glMultiTexCoord1d,C,1.3,0,"void APIENTRY glMultiTexCoord1d(GLenum target, GLdouble s);"
+glMultiTexCoord1dv,C,1.3,0,"void APIENTRY glMultiTexCoord1dv(GLenum target, const GLdouble *v);"
+glMultiTexCoord1f,C,1.3,0,"void APIENTRY glMultiTexCoord1f(GLenum target, GLfloat s);"
+glMultiTexCoord1fv,C,1.3,0,"void APIENTRY glMultiTexCoord1fv(GLenum target, const GLfloat *v);"
+glMultiTexCoord1i,C,1.3,0,"void APIENTRY glMultiTexCoord1i(GLenum target, GLint s);"
+glMultiTexCoord1iv,C,1.3,0,"void APIENTRY glMultiTexCoord1iv(GLenum target, const GLint *v);"
+glMultiTexCoord1s,C,1.3,0,"void APIENTRY glMultiTexCoord1s(GLenum target, GLshort s);"
+glMultiTexCoord1sv,C,1.3,0,"void APIENTRY glMultiTexCoord1sv(GLenum target, const GLshort *v);"
+glMultiTexCoord2d,C,1.3,0,"void APIENTRY glMultiTexCoord2d(GLenum target, GLdouble s, GLdouble t);"
+glMultiTexCoord2dv,C,1.3,0,"void APIENTRY glMultiTexCoord2dv(GLenum target, const GLdouble *v);"
+glMultiTexCoord2f,C,1.3,0,"void APIENTRY glMultiTexCoord2f(GLenum target, GLfloat s, GLfloat t);"
+glMultiTexCoord2fv,C,1.3,0,"void APIENTRY glMultiTexCoord2fv(GLenum target, const GLfloat *v);"
+glMultiTexCoord2i,C,1.3,0,"void APIENTRY glMultiTexCoord2i(GLenum target, GLint s, GLint t);"
+glMultiTexCoord2iv,C,1.3,0,"void APIENTRY glMultiTexCoord2iv(GLenum target, const GLint *v);"
+glMultiTexCoord2s,C,1.3,0,"void APIENTRY glMultiTexCoord2s(GLenum target, GLshort s, GLshort t);"
+glMultiTexCoord2sv,C,1.3,0,"void APIENTRY glMultiTexCoord2sv(GLenum target, const GLshort *v);"
+glMultiTexCoord3d,C,1.3,0,"void APIENTRY glMultiTexCoord3d(GLenum target, GLdouble s, GLdouble t, GLdouble r);"
+glMultiTexCoord3dv,C,1.3,0,"void APIENTRY glMultiTexCoord3dv(GLenum target, const GLdouble *v);"
+glMultiTexCoord3f,C,1.3,0,"void APIENTRY glMultiTexCoord3f(GLenum target, GLfloat s, GLfloat t, GLfloat r);"
+glMultiTexCoord3fv,C,1.3,0,"void APIENTRY glMultiTexCoord3fv(GLenum target, const GLfloat *v);"
+glMultiTexCoord3i,C,1.3,0,"void APIENTRY glMultiTexCoord3i(GLenum target, GLint s, GLint t, GLint r);"
+glMultiTexCoord3iv,C,1.3,0,"void APIENTRY glMultiTexCoord3iv(GLenum target, const GLint *v);"
+glMultiTexCoord3s,C,1.3,0,"void APIENTRY glMultiTexCoord3s(GLenum target, GLshort s, GLshort t, GLshort r);"
+glMultiTexCoord3sv,C,1.3,0,"void APIENTRY glMultiTexCoord3sv(GLenum target, const GLshort *v);"
+glMultiTexCoord4d,C,1.3,0,"void APIENTRY glMultiTexCoord4d(GLenum target, GLdouble s, GLdouble t, GLdouble r, GLdouble q);"
+glMultiTexCoord4dv,C,1.3,0,"void APIENTRY glMultiTexCoord4dv(GLenum target, const GLdouble *v);"
+glMultiTexCoord4f,C,1.3,0,"void APIENTRY glMultiTexCoord4f(GLenum target, GLfloat s, GLfloat t, GLfloat r, GLfloat q);"
+glMultiTexCoord4fv,C,1.3,0,"void APIENTRY glMultiTexCoord4fv(GLenum target, const GLfloat *v);"
+glMultiTexCoord4i,C,1.3,0,"void APIENTRY glMultiTexCoord4i(GLenum target, GLint s, GLint t, GLint r, GLint q);"
+glMultiTexCoord4iv,C,1.3,0,"void APIENTRY glMultiTexCoord4iv(GLenum target, const GLint *v);"
+glMultiTexCoord4s,C,1.3,0,"void APIENTRY glMultiTexCoord4s(GLenum target, GLshort s, GLshort t, GLshort r, GLshort q);"
+glMultiTexCoord4sv,C,1.3,0,"void APIENTRY glMultiTexCoord4sv(GLenum target, const GLshort *v);"
+glFogCoordPointer,C,1.4,0,"void APIENTRY glFogCoordPointer(GLenum type, GLsizei stride, const void *pointer);"
+glFogCoordd,C,1.4,0,void APIENTRY glFogCoordd(GLdouble coord);
+glFogCoorddv,C,1.4,0,void APIENTRY glFogCoorddv(const GLdouble *coord);
+glFogCoordf,C,1.4,0,void APIENTRY glFogCoordf(GLfloat coord);
+glFogCoordfv,C,1.4,0,void APIENTRY glFogCoordfv(const GLfloat *coord);
+glSecondaryColor3b,C,1.4,0,"void APIENTRY glSecondaryColor3b(GLbyte red, GLbyte green, GLbyte blue);"
+glSecondaryColor3bv,C,1.4,0,void APIENTRY glSecondaryColor3bv(const GLbyte *v);
+glSecondaryColor3d,C,1.4,0,"void APIENTRY glSecondaryColor3d(GLdouble red, GLdouble green, GLdouble blue);"
+glSecondaryColor3dv,C,1.4,0,void APIENTRY glSecondaryColor3dv(const GLdouble *v);
+glSecondaryColor3f,C,1.4,0,"void APIENTRY glSecondaryColor3f(GLfloat red, GLfloat green, GLfloat blue);"
+glSecondaryColor3fv,C,1.4,0,void APIENTRY glSecondaryColor3fv(const GLfloat *v);
+glSecondaryColor3i,C,1.4,0,"void APIENTRY glSecondaryColor3i(GLint red, GLint green, GLint blue);"
+glSecondaryColor3iv,C,1.4,0,void APIENTRY glSecondaryColor3iv(const GLint *v);
+glSecondaryColor3s,C,1.4,0,"void APIENTRY glSecondaryColor3s(GLshort red, GLshort green, GLshort blue);"
+glSecondaryColor3sv,C,1.4,0,void APIENTRY glSecondaryColor3sv(const GLshort *v);
+glSecondaryColor3ub,C,1.4,0,"void APIENTRY glSecondaryColor3ub(GLubyte red, GLubyte green, GLubyte blue);"
+glSecondaryColor3ubv,C,1.4,0,void APIENTRY glSecondaryColor3ubv(const GLubyte *v);
+glSecondaryColor3ui,C,1.4,0,"void APIENTRY glSecondaryColor3ui(GLuint red, GLuint green, GLuint blue);"
+glSecondaryColor3uiv,C,1.4,0,void APIENTRY glSecondaryColor3uiv(const GLuint *v);
+glSecondaryColor3us,C,1.4,0,"void APIENTRY glSecondaryColor3us(GLushort red, GLushort green, GLushort blue);"
+glSecondaryColor3usv,C,1.4,0,void APIENTRY glSecondaryColor3usv(const GLushort *v);
+glSecondaryColorPointer,C,1.4,0,"void APIENTRY glSecondaryColorPointer(GLint size, GLenum type, GLsizei stride, const void *pointer);"
+glWindowPos2d,C,1.4,0,"void APIENTRY glWindowPos2d(GLdouble x, GLdouble y);"
+glWindowPos2dv,C,1.4,0,void APIENTRY glWindowPos2dv(const GLdouble *v);
+glWindowPos2f,C,1.4,0,"void APIENTRY glWindowPos2f(GLfloat x, GLfloat y);"
+glWindowPos2fv,C,1.4,0,void APIENTRY glWindowPos2fv(const GLfloat *v);
+glWindowPos2i,C,1.4,0,"void APIENTRY glWindowPos2i(GLint x, GLint y);"
+glWindowPos2iv,C,1.4,0,void APIENTRY glWindowPos2iv(const GLint *v);
+glWindowPos2s,C,1.4,0,"void APIENTRY glWindowPos2s(GLshort x, GLshort y);"
+glWindowPos2sv,C,1.4,0,void APIENTRY glWindowPos2sv(const GLshort *v);
+glWindowPos3d,C,1.4,0,"void APIENTRY glWindowPos3d(GLdouble x, GLdouble y, GLdouble z);"
+glWindowPos3dv,C,1.4,0,void APIENTRY glWindowPos3dv(const GLdouble *v);
+glWindowPos3f,C,1.4,0,"void APIENTRY glWindowPos3f(GLfloat x, GLfloat y, GLfloat z);"
+glWindowPos3fv,C,1.4,0,void APIENTRY glWindowPos3fv(const GLfloat *v);
+glWindowPos3i,C,1.4,0,"void APIENTRY glWindowPos3i(GLint x, GLint y, GLint z);"
+glWindowPos3iv,C,1.4,0,void APIENTRY glWindowPos3iv(const GLint *v);
+glWindowPos3s,C,1.4,0,"void APIENTRY glWindowPos3s(GLshort x, GLshort y, GLshort z);"
+glWindowPos3sv,C,1.4,0,void APIENTRY glWindowPos3sv(const GLshort *v);
