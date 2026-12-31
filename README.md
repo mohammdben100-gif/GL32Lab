@@ -30,3 +30,7 @@ Project-owned source contributions: GNU GPL v3 only (GPL-3.0-only). Copyright (c
 
 ## Historical performance
 See [PERFORMANCE.md](PERFORMANCE.md) for the separate function lookup, shader and synchronization measurements, including the estimated reductions and limitations.
+
+## Contact
+For collaboration, open a GitHub issue or pull request. Maintainer email: mohammdben358@gmail.com.
+
