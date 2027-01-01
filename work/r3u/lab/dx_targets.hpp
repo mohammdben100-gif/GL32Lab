@@ -10,7 +10,7 @@ static void APIENTRY dBindTexture(E t,U id){
     if(!c->group->deletedTextures.empty())c->group->collect();
 }
 static void APIENTRY dDeleteTextures(I n,const U* ids){
-    if(seq(n))while(n--){U id=*ids++;if(!id||!c->textures.count(id)||c->group->deletedTextures.count(id))continue;
+    if(seq(n))while(n--){U id=*ids++;if(!id||c->renderbuffers.count(id)||!c->textures.count(id)||c->group->deletedTextures.count(id))continue;
         for(auto& bank:c->units)for(auto& [t,b]:bank)if(b==id)b=0;
         for(auto& [t,b]:c->texture)if(b==id)b=0;
         for(auto& [k,f]:c->fb)if(k&&(k==c->read||k==c->draw)){
@@ -102,7 +102,8 @@ static void APIENTRY raw140TexImage2D(E t,I level,I internal,I w,I h,I border,E 
     if(!typed&&((internal!=GL_RGBA8&&internal!=GL_RGBA)||fmt!=GL_RGBA||type!=GL_UNSIGNED_BYTE)){fail(GL_INVALID_ENUM);return;}
     if(im->mem&&(im->w!=U(w)||im->fmt!=storage)){fail();return;}
     if(!im->mem){
-        D3D11_TEXTURE2D_DESC desc={U(w),U(h),1,6,storage,{1,0},D3D11_USAGE_DEFAULT,U(D3D11_BIND_SHADER_RESOURCE|(typed?D3D11_BIND_RENDER_TARGET:0)),0,typed?0u:U(D3D11_RESOURCE_MISC_TEXTURECUBE)};
+        D3D11_TEXTURE2D_DESC desc={U(w),U(h),1,6,storage,{1,0},D3D11_USAGE_DEFAULT,
+            D3D11_BIND_SHADER_RESOURCE|D3D11_BIND_RENDER_TARGET,0,0};
         Ptr<Tex> tex;Ptr<ID3D11ShaderResourceView> view;
         if(!valid(c->dev->CreateTexture2D(&desc,nullptr,&tex))||!valid(c->dev->CreateShaderResourceView(tex.Get(),nullptr,&view)))return;
         im->mem=tex;im->srv=view;im->w=w;im->h=h;im->depth=6;im->levels=1;im->fmt=desc.Format;
@@ -116,26 +117,84 @@ static void APIENTRY raw140TexImage2D(E t,I level,I internal,I w,I h,I border,E 
     im->cubeFaces|=1u<<face;c->dirty=true;
 }
 static void APIENTRY raw140TexImage3D(E t,I level,I internal,I w,I h,I d,I border,E fmt,E type,const void* data){texImage(t,level,internal,w,h,d,border,fmt,type,data);}
+// GL 3.2 table 3.15. Use native typed FL10 buffer views. RGB and
+// three-component integer texture formats do not exist for this target.
+struct BufferFormat146 {
+    E gl;DXGI_FORMAT dx;U channels,bytes;E type;
+};
+static BufferFormat146 bufferFormat146(E internal){
+    if(auto i=storage86(internal);i&&i->channels!=3)
+        return {internal,i->dx,i->channels,i->size,E(i->sign?GL_INT:GL_UNSIGNED_INT)};
+#define BUFFER146(n,k,f,t) \
+    {GL_R##n##k,DXGI_FORMAT_R##n##_##f,1,n/8,t}, \
+    {GL_RG##n##k,DXGI_FORMAT_R##n##G##n##_##f,2,n/8,t}, \
+    {GL_RGBA##n##k,DXGI_FORMAT_R##n##G##n##B##n##A##n##_##f,4,n/8,t}
+    static constexpr BufferFormat146 formats[]={
+        BUFFER146(8,,UNORM,GL_UNSIGNED_NORMALIZED),
+        BUFFER146(16,,UNORM,GL_UNSIGNED_NORMALIZED),
+        BUFFER146(16,F,FLOAT,GL_FLOAT),
+        BUFFER146(32,F,FLOAT,GL_FLOAT)
+    };
+#undef BUFFER146
+    for(auto& f:formats)if(f.gl==internal)return f;
+    return {};
+}
 static void APIENTRY dTexBuffer(E t,E internal,U id){
-    if(t!=GL_TEXTURE_BUFFER||(internal!=GL_R32UI&&internal!=GL_R32I&&internal!=GL_RGBA8)){fail(GL_INVALID_ENUM);return;}
+    const auto fmt=bufferFormat146(internal);
+    if(t!=GL_TEXTURE_BUFFER||!fmt.gl){fail(GL_INVALID_ENUM);return;}
     auto im=image(t);if(!im)return;
-    if(!id){im->buf=0;im->w=0;im->srv.Reset();c->dirty=true;return;}
-    auto it=c->buffers.find(id);
-    if(it==c->buffers.end()||c->group->deletedBuffers.count(id)||!it->second.bytes||it->second.bytes%4){fail();return;}
-    if(!bufferRole134(it->second,id,D3D11_BIND_SHADER_RESOURCE))return;
-    D3D11_SHADER_RESOURCE_VIEW_DESC d={};d.Format=internal==GL_R32UI?DXGI_FORMAT_R32_UINT:internal==GL_R32I?DXGI_FORMAT_R32_SINT:DXGI_FORMAT_R8G8B8A8_UNORM;d.ViewDimension=D3D11_SRV_DIMENSION_BUFFER;d.Buffer.NumElements=it->second.bytes/4;
-    Ptr<ID3D11ShaderResourceView> view;if(!valid(c->dev->CreateShaderResourceView(it->second.mem.Get(),&d,&view)))return;
-    im->srv=view;im->buf=id;im->w=d.Buffer.NumElements;im->fmt=d.Format;c->dirty=true;
+    U width=0,stride=fmt.channels*fmt.bytes;
+    Ptr<ID3D11ShaderResourceView> view;
+    if(id){
+        auto it=c->buffers.find(id);
+        if(it==c->buffers.end()||!it->second.alive||c->group->deletedBuffers.count(id)){fail();return;}
+        auto& b=it->second;
+        width=texelCount146(b.bytes,stride);
+        if(b.bytes){
+            if(!bufferRole134(b,id,D3D11_BIND_SHADER_RESOURCE))return;
+        }else b.flags|=D3D11_BIND_SHADER_RESOURCE;
+        if(width){
+            D3D11_SHADER_RESOURCE_VIEW_DESC d={};d.Format=fmt.dx;
+            d.ViewDimension=D3D11_SRV_DIMENSION_BUFFER;d.Buffer.NumElements=width;
+            if(!valid(c->dev->CreateShaderResourceView(b.mem.Get(),&d,&view)))return;
+        }
+    }
+    im->srv=std::move(view);im->buf=id;im->w=width;im->fmt=fmt.dx;
+    im->storage86=internal;im->texel146=stride;
+    for(auto peer:c->group->members)peer->dirty=true;
+    if(!c->group->deletedBuffers.empty())c->group->collect();
 }
-static void borderColor(E t,E p,void* data,bool set){
-    if(p!=GL_TEXTURE_BORDER_COLOR||(t!=GL_TEXTURE_RECTANGLE&&t!=GL_TEXTURE_1D&&t!=GL_TEXTURE_2D&&t!=GL_TEXTURE_3D&&t!=GL_TEXTURE_CUBE_MAP&&t!=GL_TEXTURE_2D_ARRAY&&t!=GL_TEXTURE_1D_ARRAY)){fail(GL_INVALID_ENUM);return;}
+static bool parameterTarget155(E t){
+    return t==GL_TEXTURE_RECTANGLE||t==GL_TEXTURE_1D||t==GL_TEXTURE_2D||t==GL_TEXTURE_3D||
+           t==GL_TEXTURE_CUBE_MAP||t==GL_TEXTURE_2D_ARRAY||t==GL_TEXTURE_1D_ARRAY;
+}
+static void borderColor(E t,void* data,bool set){
+    if(!parameterTarget155(t)){fail(GL_INVALID_ENUM);return;}
     auto im=image(t);if(!im)return;
-    if(set)memcpy(im->border,data,16);else memcpy(data,im->border,16);
+    if(set){
+        if(memcmp(im->border,data,16)){memcpy(im->border,data,16);im->sampler.Reset();c->dirty=true;}
+    }else memcpy(data,im->border,16);
 }
-static void APIENTRY dTexParameterIiv(E t,E p,const I* v){borderColor(t,p,(void*)v,true);}
-static void APIENTRY dTexParameterIuiv(E t,E p,const U* v){borderColor(t,p,(void*)v,true);}
-static void APIENTRY dGetTexParameterIiv(E t,E p,I* v){borderColor(t,p,v,false);}
-static void APIENTRY dGetTexParameterIuiv(E t,E p,U* v){borderColor(t,p,v,false);}
+// The I variants preserve all four integer lanes for the border. Other
+// parameter names use the same scalar state and validation as the iv API.
+static void APIENTRY dTexParameteri(E,E,I);
+template<class T>static void scalarQuery155(E,E,T*);
+static void APIENTRY dTexParameterIiv(E t,E p,const I* v){
+    if(p==GL_TEXTURE_BORDER_COLOR)return borderColor(t,(void*)v,true);
+    dTexParameteri(t,p,*v);
+}
+static void APIENTRY dTexParameterIuiv(E t,E p,const U* v){
+    if(p==GL_TEXTURE_BORDER_COLOR)return borderColor(t,(void*)v,true);
+    dTexParameteri(t,p,I(*v));
+}
+static void APIENTRY dGetTexParameterIiv(E t,E p,I* v){
+    if(p==GL_TEXTURE_BORDER_COLOR)return borderColor(t,v,false);
+    scalarQuery155(t,p,v);
+}
+static void APIENTRY dGetTexParameterIuiv(E t,E p,U* v){
+    if(p==GL_TEXTURE_BORDER_COLOR)return borderColor(t,v,false);
+    scalarQuery155(t,p,v);
+}
 static void APIENTRY dGenFramebuffers(I n,U* ids){if(seq(n))while(n--){*ids=c->id++;c->fb[*ids++];}}
 static void APIENTRY dBindFramebuffer(E t,U id){
     if(!c->fb.count(id)){fail();return;}
@@ -164,6 +223,10 @@ static void depthWrite75(const FB& f){
 static bool renderCube108(Image& im){
     if(im.cubeSample108||logical86(im))return true;
     if(im.depthFormat72||im.compressed||im.levels!=1){fail();return false;}
+    if(im.srv){
+        D3D11_SHADER_RESOURCE_VIEW_DESC view={};im.srv->GetDesc(&view);
+        if(view.ViewDimension==D3D11_SRV_DIMENSION_TEXTURE2DARRAY)return true;
+    }
     D3D11_TEXTURE2D_DESC d={im.w,im.h,1,6,im.fmt,{1,0},D3D11_USAGE_DEFAULT,D3D11_BIND_RENDER_TARGET,0,0};
     Ptr<Tex> t;if(!valid(c->dev->CreateTexture2D(&d,nullptr,&t)))return false;
     c->io->CopyResource(t.Get(),im.mem.Get());++c->stat.copies;
@@ -189,6 +252,18 @@ static void attach(E target,E att,E type,U tex,I level,I slice,bool all){
     }
     if(!c->textures.count(tex)){fail();return;}
     auto& im=c->textures.at(tex);
+    // Attach the GL object even while its store is empty. A later storage
+    // call rebuilds these views through replaceSurface, including unbound FBOs.
+    if(type==GL_RENDERBUFFER&&im.target==GL_RENDERBUFFER&&!im.mem&&!ds){
+        FB* slot=&parent;
+        if(destination){
+            auto& extra=parent.extra[destination-1];
+            extra=std::make_shared<FB>();slot=extra.get();
+        }
+        slot->view.Reset();slot->source.Reset();slot->tex=tex;slot->width=im.w;slot->height=im.h;
+        slot->scaled=im.scaled;slot->cube108=slot->layered=false;slot->layer=slot->level76=0;
+        c->dirty=c->targetDirty=true;return;
+    }
     if(!im.mem||(type&&im.target!=type)){fail();return;}
     if(level<0||U(level)>=im.levels||slice<0||(U)slice>=mipDepth76(im,level)){fail(GL_INVALID_VALUE);return;}
     if(ds){
@@ -248,6 +323,8 @@ static void APIENTRY dFramebufferTextureLayer(E t,E a,U name,I level,I slice){if
     attach(t,a,0,name,level,slice,false);}
 static void APIENTRY dFramebufferTexture(E t,E a,U name,I level){attach(t,a,0,name,level,0,true);}
 static E frameStatus(const FB& f){
+    if((f.tex&&!f.view)||(f.dsId&&!f.depth))return GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT;
+    for(auto& a:f.extra)if(a&&!a->view)return GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT;
     if(!f.view)return GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT;
     for(auto& attachment:f.extra)if(attachment){
         if(attachment->scaled!=f.scaled)return GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE;
@@ -330,23 +407,30 @@ static void APIENTRY dClear(GLbitfield mask){
     if(mask&GL_COLOR_BUFFER_BIT)for(I i=0;i<8;i++)if(c->fb[c->draw].output(i))colorClear(i,c->color,DXGI_FORMAT_R8G8B8A8_UNORM);
     if(mask&(GL_DEPTH_BUFFER_BIT|GL_STENCIL_BUFFER_BIT))clearDS(((mask&GL_DEPTH_BUFFER_BIT)?1:0)|((mask&GL_STENCIL_BUFFER_BIT)?2:0),c->clearDepth,c->clearStencil);
 }
+static bool clearTarget176(E target,I index,E allowed){
+    if(target!=allowed){fail(GL_INVALID_ENUM);return false;}
+    if(index<0||index>(target==GL_COLOR?7:0)){fail(GL_INVALID_VALUE);return false;}
+    if(frameStatus(c->fb[c->draw])!=GL_FRAMEBUFFER_COMPLETE){fail(GL_INVALID_FRAMEBUFFER_OPERATION);return false;}
+    return true;
+}
 static void APIENTRY dClearBufferfv(E b,I i,const F* v){
     if(b==GL_COLOR)colorClear(i,v,DXGI_FORMAT_R8G8B8A8_UNORM);
-    else if(b==GL_DEPTH&&!i)clearDS(1,*v,0);else fail(GL_INVALID_ENUM);
+    else if(clearTarget176(b,i,GL_DEPTH))clearDS(1,*v,0);
 }
 static void APIENTRY dClearBufferiv(E b,I i,const I* v){
-    if(b==GL_STENCIL&&!i){clearDS(2,0,*v);return;}if(b!=GL_COLOR){fail(GL_INVALID_ENUM);return;}
+    if(b!=GL_COLOR){if(clearTarget176(b,i,GL_STENCIL))clearDS(2,0,*v);return;}
+    if(!clearTarget176(b,i,GL_COLOR))return;
     if(gpuClear86(i,v,true)||clearInteger67(i,v,DXGI_FORMAT_R32G32B32A32_SINT))return;
     F f[4];for(int k=0;k<4;k++)f[k]=(F)std::clamp(v[k],-128,127);
     colorClear(i,f,DXGI_FORMAT_R8G8B8A8_SINT);
 }
 static void APIENTRY dClearBufferuiv(E b,I i,const U* v){
-    if(b!=GL_COLOR){fail(GL_INVALID_ENUM);return;}
+    if(!clearTarget176(b,i,GL_COLOR))return;
     if(gpuClear86(i,v,false)||clearInteger67(i,v,DXGI_FORMAT_R32G32B32A32_UINT))return;
     F f[4];for(int k=0;k<4;k++)f[k]=(F)std::min(255u,v[k]);
     colorClear(i,f,DXGI_FORMAT_R8G8B8A8_UINT);
 }
-static void APIENTRY dClearBufferfi(E b,I i,F z,I s){if(b!=GL_DEPTH_STENCIL||i){fail(GL_INVALID_VALUE);return;}clearDS(3,z,s);}
+static void APIENTRY dClearBufferfi(E b,I i,F z,I s){if(clearTarget176(b,i,GL_DEPTH_STENCIL))clearDS(3,z,s);}
 static UINT sub(const FB& f){
     if(!f.tex)return 0;auto& im=c->textures.at(f.tex);
     bool array=im.target==GL_TEXTURE_CUBE_MAP||im.target==GL_TEXTURE_1D_ARRAY||im.target==GL_TEXTURE_2D_ARRAY||im.target==GL_TEXTURE_2D_MULTISAMPLE_ARRAY;

@@ -1,0 +1,5 @@
+# clean178b partial hardware evidence — 2027-01-01 18:50 UTC
+
+3764 PASS records of 4160 planned, across four Windows x86/x64 Release/Debug builds (Intel test route). 138/138 separate unit checks passed. 396 planned hardware cases remain; no complete qualification. The CSV combines 353 original case CSV files with a source_csv column; raw-csv-sha256 records their hashes. Original logs and executables are not published; evidence paths in records refer to the local test harness. The full clean154a baseline passed 2456/2456 and 138 unit checks. Selected evidence154 tables and the cumulative evidence177 command matrix are included as historical records, not clean178b conformance.
+
+Known regression: overload73, sampler2D float, all 15 cases, timed out at 28.0179 s; isolated retry 28.0282 s versus prior clean154a 11.6692 s. Root cause not yet proven; inspect shader expansion/link versus first draw. The run stopped before the remaining tests; no public WGL/GLFW 3.2 context or game success is claimed. No binaries or game assets are distributed.

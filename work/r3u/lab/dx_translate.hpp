@@ -12,6 +12,8 @@
 #include "dx_aggregate77.hpp"
 #include "gpu_math.hpp"
 namespace gpu {
+#include "dx_columns156.hpp"
+#include "dx_cube161.hpp"
 #include "dx_arrays85.hpp"
 static int gsVertices(E shape){
     return shape==GL_POINTS?1:shape==GL_LINES?2:shape==GL_LINES_ADJACENCY?4:
@@ -123,6 +125,7 @@ static bool parse(Shader& out){
         if(braces<0||parens<0||braces>128||parens>128)return bad("bad nesting");
     }
     if(braces||parens)return bad("unbalanced delimiters");
+    if(!columns156(a,out.helpers))return bad("matrix subscript or assignment");
     // Isolate GLSL-only builtins before lowering declarations and helper functions.
     for(size_t j=0;j+1<a.size();j++)if(a[j+1]=="("&&(a[j]=="atan"||matrixType(a[j]))){
         int depth=1,n=1;size_t end=j+2;
@@ -200,7 +203,7 @@ static bool parse(Shader& out){
         auto image=std::find_if(out.uniforms.begin(),out.uniforms.end(),[&](auto& u){return u.name==name;});
         if(image==out.uniforms.end()||!textureSampler(image->type))return !offset;
         string fn;
-        if(E shape=twoDSampler67(image->type)?GL_TEXTURE_2D:extraTarget70(image->type)){
+        if(E shape=twoDSampler67(image->type)?GL_TEXTURE_2D:image->type=="samplerCube"?GL_TEXTURE_CUBE_MAP:extraTarget70(image->type)){
             if(shape==GL_TEXTURE_CUBE_MAP&&op!="texture"&&op!="textureGrad"&&op!="textureLod"&&op!="textureSize")return false;
             if(shape==GL_TEXTURE_RECTANGLE&&op.find("Lod")!=string::npos)return false;
             bool shadow=shadow72(image->type);
@@ -252,7 +255,7 @@ static bool parse(Shader& out){
     auto input101=[&](string& token){
         struct Read {const char *name,*kind,*expr;E stage;};
         static constexpr Read reads[]={
-            {"gl_VertexID","int","int(lab_id)",GL_VERTEX_SHADER},
+            {"gl_VertexID","int","int(lab_id+lab_draw163.x)",GL_VERTEX_SHADER},
             {"gl_InstanceID","int","int(lab_inst)",GL_VERTEX_SHADER},
             {"gl_PrimitiveIDIn","int","int(lab_primitive)",GL_GEOMETRY_SHADER},
             {"gl_PrimitiveID","int","int(lab_primitive)",GL_FRAGMENT_SHADER},
@@ -624,7 +627,7 @@ static bool parse(Shader& out){
         else if(v=="gl_PointSize"&&(type==GL_VERTEX_SHADER||type==GL_GEOMETRY_SHADER)){out.pointOut79=true;v="lab_size79";}
         else if(v=="gl_Position"){v="lab_pos";}
         else if(v=="gl_InstanceID")v="int(lab_inst)";
-        else if(v=="gl_VertexID")v="int(lab_id)";
+        else if(v=="gl_VertexID")v="int(lab_id+lab_draw163.x)";
         else if(v=="gl_PrimitiveIDIn"&&type==GL_GEOMETRY_SHADER)v="int(lab_primitive)";
         else if(v=="gl_in"&&type==GL_GEOMETRY_SHADER){
             if(eat(".")){
@@ -762,7 +765,7 @@ static string emitClip68(const string& target,bool raster){
     return code;
 }
 static const string clipInit68="float lab_clip[8]={1,1,1,1,1,1,1,1};";
-static constexpr char stateLayout117[]="struct LabMips{uint4 levels[4];};cbuffer LabState:register(b0){uint4 lab_a[16];uint4 lab_mask;float4 lab_view;LabMips lab_stages[3];uint4 lab_flags[3];uint4 lab_clipMask;};\n";
+static constexpr char stateLayout117[]="struct LabMips{uint4 levels[4];};struct LabSampling173{uint4 edge;float4 limits;};cbuffer LabState:register(b0){uint4 lab_a[16];uint4 lab_mask;float4 lab_view;LabMips lab_stages[3];uint4 lab_flags[3];uint4 lab_clipMask;uint4 lab_draw163;uint4 lab_fetch165[8];LabSampling173 lab_sampling173[48];};\n";
 static string preamble(Program& p,Shader& sh){
     auto& prod=c->shaders[p.stages[GL_VERTEX_SHADER]];
     const auto* gs=p.stages.count(GL_GEOMETRY_SHADER)?&c->shaders.at(p.stages.at(GL_GEOMETRY_SHADER)):nullptr;
@@ -865,10 +868,16 @@ static string preamble(Program& p,Shader& sh){
             tex=1+binding;
             code+="\n#define lab_image_flag_"+un.name+" "+std::to_string(1u<<(tex-1))+"u\n";
             auto slot=std::to_string(tex);auto name=un.name;auto t="lab_tex_"+name;
+            code+="#define lab_state173_"+name+" lab_sampling173["+std::to_string(16*stage68+binding)+"]\n";
+            code+="float lab_limit173_"+name+"(float l){float3 v=lab_state173_"+name+".limits.xyz;return clamp(l+clamp(v.z,-15.0,15.0),v.x,v.y);}\n";
             if(shadow72(un.type)){code+=shadowCode72(extraTarget70(un.type),name,tex-1,sh.type==GL_FRAGMENT_SHADER);continue;}
             bool array=un.type.find("Array")!=string::npos||extraTarget70(un.type)==GL_TEXTURE_CUBE_MAP;
-            code+=string(un.type=="samplerCube"?"TextureCube":array?"Texture2DArray":(un.type=="sampler3D"||extraTarget70(un.type)==GL_TEXTURE_3D)?"Texture3D":(un.type=="sampler1D"||extraTarget70(un.type)==GL_TEXTURE_1D)?"Texture1D":"Texture2D")+"<"+sampledType(un.type)+"> "+t+":register(t"+slot+");SamplerState lab_s_"+name+":register(s"+std::to_string(tex-1)+");\n";
-            if(un.type=="sampler2D")code+=tex2Helpers62(sh,name,tex-1);
+            code+=string((un.type=="samplerCube"||array)?"Texture2DArray":(un.type=="sampler3D"||extraTarget70(un.type)==GL_TEXTURE_3D)?"Texture3D":(un.type=="sampler1D"||extraTarget70(un.type)==GL_TEXTURE_1D)?"Texture1D":"Texture2D")+"<"+sampledType(un.type)+"> "+t+":register(t"+slot+");SamplerState lab_s_"+name+":register(s"+std::to_string(tex-1)+");\n";
+            if(un.type=="sampler2D"){
+                code+="int2 lab_size_"+name+"(int l){uint w,h,n;"+t+".GetDimensions(0,w,h,n);uint cfg=lab_mip["+
+                      std::to_string(binding/4)+"]["+std::to_string(binding%4)+"];return max(int2(1,1),int2(w-((cfg>>28)&3u),h-((cfg>>30)&3u))>>l);}";
+                code+=tex2Helpers62(sh,name,tex-1);
+            }
             if(extraTarget70(un.type)==GL_TEXTURE_RECTANGLE)code+=rectCode71(name,sampledType(un.type),sh.type==GL_FRAGMENT_SHADER);
             else if(extraTarget70(un.type)==GL_TEXTURE_CUBE_MAP)code+=cubeCode71(name,sampledType(un.type));
             else if(extraTarget70(un.type)){
@@ -879,7 +888,7 @@ static string preamble(Program& p,Shader& sh){
                     code+=projections74(shape,name,sampledType(un.type),sh.type==GL_FRAGMENT_SHADER);
             }
             else if(un.type=="samplerCube"){
-                code+="int2 lab_size_"+name+"(int l){uint w,h,n;"+t+".GetDimensions(l,w,h,n);return int2(w,h);}";
+                code+=cubeSampler161(name,tex-1,sh.type==GL_FRAGMENT_SHADER);
             }else if(un.type=="sampler1D"){
                 code+="int lab_size_"+name+"(int l){uint w,n;"+t+".GetDimensions(l,w,n);return int(w);}";
                 code+="float4 lab_load_"+name+"(int p,int l){return "+t+".Load(int2(p,l));}\n";
@@ -887,7 +896,7 @@ static string preamble(Program& p,Shader& sh){
                 code+="int3 lab_size_"+name+"(int l){uint w,h,d,n;"+t+".GetDimensions(l,w,h,d,n);return int3(w,h,d);}";
                 code+="float4 lab_load_"+name+"(int3 p,int l){int3 size=lab_size_"+name+"(l);if((uint(lab_screen.z)&"+std::to_string(1u<<(tex-1))+"u)==0u)p.y=size.y-1-p.y;return "+t+".Load(int4(p,l));}\n";
             }else if(twoDSampler67(un.type)){
-                code+="int2 lab_size_"+name+"(int l){uint w,h,n;"+t+".GetDimensions(l,w,h,n);return int2(w,h);}";
+                if(un.type!="sampler2D")code+="int2 lab_size_"+name+"(int l){uint w,h,n;"+t+".GetDimensions(l,w,h,n);return int2(w,h);}";
                 auto type=sampledType(un.type);
                 code+=type+" lab_load_"+name+"(int2 p,int l){int2 size=lab_size_"+name+"(l);if((uint(lab_screen.z)&"+std::to_string(1u<<(tex-1))+"u)==0u)p.y=size.y-1-p.y;return "+t+".Load(int3(p,l));}\n";
                 code+=type+" lab_fetch_offset_"+name+"(int2 p,int l,int2 delta){return lab_load_"+name+"(p+delta,l);}\n";
@@ -928,6 +937,7 @@ static string preamble(Program& p,Shader& sh){
 }
 #include "dx_point88.hpp"
 #include "dx_outputs121.hpp"
+static Ptr<Blob> dense167(Program&,const string&);
 static bool link(Program& p,E checkStage=0){
     p.linked=p.validated=false;p.images=0;p.log.clear();p.layouts.clear();p.gs.Reset();p.first.Reset();p.last.Reset();
     p.vs.Reset();p.ps.Reset();p.simplePS.Reset();p.attrs.clear();p.uniforms.clear();p.blocks.clear();
@@ -1069,6 +1079,7 @@ static bool link(Program& p,E checkStage=0){
     }
     vsEnd+="return lab_ret;";
     vs+=stageReturns(v.body,vsEnd)+vsEnd+"}";
+    p.vertexId163=vs.find("lab_draw163.x")!=string::npos;
     // FL10 has 16 vertex output registers but 32 geometry output registers.
     // For a wide vertex stream, forward the original attributes and IDs.
     // Run the same translated vertex function in the geometry stage, before
@@ -1210,10 +1221,11 @@ static bool link(Program& p,E checkStage=0){
     else if(integerOutput)ps+=" return "+p.output+";}";
     else ps+=" return lab_mask.w!=0u?saturate("+p.output+"):"+p.output+";}";
     if(f.body.find("lab_main_exit")!=string::npos)ps=stageReturns(ps,ps.substr(endAt,ps.size()-endAt-1));
-    if(checkStage==GL_VERTEX_SHADER)return !!compile(vs,"vs_4_0",p.log)&&(!p.wideVertex||!!compile(wideGS,"gs_4_0",p.log));
+    auto vertexCode=[&]{return p.attrs.size()>14?dense167(p,vs):compile(vs,"vs_4_0",p.log);};
+    if(checkStage==GL_VERTEX_SHADER)return !!vertexCode()&&(!p.wideVertex||!!compile(wideGS,"gs_4_0",p.log));
     if(checkStage==GL_FRAGMENT_SHADER)return !!compile(ps,"ps_4_0",p.log);
     if(!checkStage){
-    auto bv=compile(vs,"vs_4_0",p.log);if(!bv)return false;
+    auto bv=vertexCode();if(!bv)return false;
     auto bp=compile(ps,"ps_4_0",p.log);if(!bp)return false;
     if(!valid(c->dev->CreateVertexShader(bv->GetBufferPointer(),bv->GetBufferSize(),nullptr,&p.vs))||
        !valid(c->dev->CreatePixelShader(bp->GetBufferPointer(),bp->GetBufferSize(),nullptr,&p.ps)))return bad("device shader creation");

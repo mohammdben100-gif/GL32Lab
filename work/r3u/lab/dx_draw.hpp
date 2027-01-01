@@ -47,7 +47,7 @@ static bool uniformView131(Buffer& b,U start,U size,Ptr<Buf>& keep){
     keep=view.memory;
     return true;
 }
-static bool prepare(){
+static bool prepare(U origin){
     auto gl=c->io.Get();auto p=c->p;
     if(!p){
         fail(frameStatus(c->fb[c->draw])!=GL_FRAMEBUFFER_COMPLETE?
@@ -145,6 +145,9 @@ static bool prepare(){
         gl->GSSetShader(gs,nullptr,0);
         c->stat.binds++;c->dirty=c->targetDirty=false;
     }
+    if((p->vertexId163||c->inputs98.pull165)&&c->globals.draw163[0]!=origin){
+        c->globals.draw163[0]=origin;c->params=true;
+    }
     if(c->params){
         gl->UpdateSubresource(c->cbuf.Get(),0,nullptr,&c->globals,0,0);
         ++c->stat.uploads;c->params=false;
@@ -152,9 +155,17 @@ static bool prepare(){
     return true;
 }
 #include "dx_point_draw88.hpp"
+#include "dx_indices163.hpp"
+#include "dx_gather168.hpp"
 static void submit(E mode,I first,I n,E type,const void* offset,I base,I instances,bool indexed){
     if(c->testProfile==1&&!c->array){fail();return;}
-    if(n<0||first<0||instances<0){fail(GL_INVALID_VALUE);return;}if(!n||!instances)return;
+    if(n<0||first<0||instances<0){fail(GL_INVALID_VALUE);return;}
+    U bytes=type==GL_UNSIGNED_SHORT?2:type==GL_UNSIGNED_INT?4:type==GL_UNSIGNED_BYTE?1:0;
+    if(indexed&&!bytes){fail(GL_INVALID_ENUM);return;}
+    E shape=0;
+    if(mode==GL_TRIANGLE_FAN||mode==GL_LINE_LOOP){
+        shape=mode;mode=shape==GL_TRIANGLE_FAN?GL_TRIANGLES:GL_LINES;
+    }
     D3D11_PRIMITIVE_TOPOLOGY topology;
     switch(mode){
     case GL_POINTS:topology=D3D11_PRIMITIVE_TOPOLOGY_POINTLIST;break;
@@ -167,6 +178,7 @@ static void submit(E mode,I first,I n,E type,const void* offset,I base,I instanc
     case GL_TRIANGLES_ADJACENCY:topology=D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST_ADJ;break;
     case GL_TRIANGLE_STRIP_ADJACENCY:topology=D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP_ADJ;break;
     default:fail(GL_INVALID_ENUM);return;}
+    if(!n||!instances||(shape&&n<(shape==GL_TRIANGLE_FAN?3:2)))return;
     if(c->feedback&&c->p){
         E primitive=c->p->maxEmit?c->p->emitted:mode;
         if(primitive==GL_LINE_STRIP)primitive=GL_LINES;
@@ -186,7 +198,31 @@ static void submit(E mode,I first,I n,E type,const void* offset,I base,I instanc
     bool tris=c->p&&c->p->maxEmit?c->p->emitted==GL_TRIANGLE_STRIP:
         (mode==GL_TRIANGLES||mode==GL_TRIANGLE_STRIP||mode==GL_TRIANGLES_ADJACENCY||mode==GL_TRIANGLE_STRIP_ADJACENCY);
     bool culled=tris&&c->cull&&c->cullFace==GL_FRONT_AND_BACK;
-    if(!prepare()||(culled&&!c->feedback&&!c->generated91))return;
+    bool strip=mode==GL_TRIANGLE_STRIP||mode==GL_LINE_STRIP||mode==GL_LINE_STRIP_ADJACENCY||mode==GL_TRIANGLE_STRIP_ADJACENCY;
+    bool widen=shape||bytes==1||(bytes==2&&strip&&(!c->restart||c->restartAt!=65535u));
+    Buf* assembled=nullptr;
+    if(shape&&!indexed){
+        assembled=canonical164(shape,U(n));if(!assembled)return;
+        n=I(size164(shape,U(n)));base=first;
+    }
+    if(indexed){
+        if(!c->vao->element||!c->buffers.count(c->vao->element)){fail();return;}
+        auto& b=c->buffers[c->vao->element];
+        if(b.mapped||uintptr_t(offset)%bytes||uintptr_t(offset)>b.bytes||
+            uint64_t(n)*bytes>b.bytes-uintptr_t(offset)){fail();return;}
+        if(!bufferRole134(b,c->vao->element,widen?D3D11_BIND_VERTEX_BUFFER:D3D11_BIND_INDEX_BUFFER))return;
+        if(widen&&!widen163(b,U(uintptr_t(offset)),U(n),bytes,(strip||shape)&&c->restart?c->restartAt:~0u,shape))return;
+        if(shape){assembled=b.indices163.mem.Get();n=I(b.indices163.produced);if(!n)return;}
+    }
+    // SV_VertexID on this backend is the raw index or zero-based ordinal.
+    // Arithmetic is unsigned so a negative base and GL wrap work identically.
+    U origin=indexed?U(base):U(first);
+    if(c->dirty&&c->p&&!gather168(*c->p))return;
+    if(c->polygons176!=tris){
+        c->polygons176=tris;
+        if(c->cull||c->stencil||c->offset||c->poly!=GL_FILL)c->dirty=true;
+    }
+    if(!prepare(origin)||(culled&&!c->feedback&&!c->generated91))return;
     auto io=c->io.Get();
     if(c->logic&&!c->p->locations.empty()&&!logicSnapshot(mode,n,instances))return;
     if(mode==GL_POINTS&&!c->p->maxEmit&&(c->p->pointCoord||c->pointSize!=1||(c->p->pointSize79&&c->programPoint79))&&!expandPrimitive(true))return;
@@ -256,21 +292,19 @@ static void submit(E mode,I first,I n,E type,const void* offset,I base,I instanc
             rasterPoints88(mode,count,U(instances),draw,captureRaw);
         else if(!c->p->points88.emit||!c->discard||c->feedback)captureRaw(count,draw);
     };
-    if(indexed){
-        int bytes=type==GL_UNSIGNED_SHORT?2:type==GL_UNSIGNED_INT?4:0;
-        if(!bytes){fail(GL_INVALID_ENUM);return;}
-        if(!c->vao->element||!c->buffers.count(c->vao->element)){fail();return;}
+    if(assembled){
+        io->IASetIndexBuffer(assembled,DXGI_FORMAT_R32_UINT,0);
+        captureDraw(U(n),[&]{if(instances==1)io->DrawIndexed(n,0,base);else io->DrawIndexedInstanced(n,instances,0,base,0);});
+    }else if(indexed){
         auto& b=c->buffers[c->vao->element];
-        if(b.mapped||uintptr_t(offset)%bytes||uintptr_t(offset)>b.bytes||
-            uint64_t(n)*bytes>b.bytes-uintptr_t(offset)){fail();return;}
-        if(!bufferRole134(b,c->vao->element,D3D11_BIND_INDEX_BUFFER))return;
-        bool strip=mode==GL_TRIANGLE_STRIP||mode==GL_LINE_STRIP||mode==GL_LINE_STRIP_ADJACENCY||mode==GL_TRIANGLE_STRIP_ADJACENCY;
-        io->IASetIndexBuffer(b.mem.Get(),bytes==2?DXGI_FORMAT_R16_UINT:DXGI_FORMAT_R32_UINT,(U)uintptr_t(offset));
+        if(widen)io->IASetIndexBuffer(b.indices163.mem.Get(),DXGI_FORMAT_R32_UINT,
+            4*((U(uintptr_t(offset))-b.indices163.begin)/bytes));
+        else io->IASetIndexBuffer(b.mem.Get(),bytes==2?DXGI_FORMAT_R16_UINT:DXGI_FORMAT_R32_UINT,(U)uintptr_t(offset));
         auto emit=[&](U index,U count){
             if(!count)return;
             captureDraw(count,[&]{if(instances==1)io->DrawIndexed(count,index,base);else io->DrawIndexedInstanced(count,instances,index,base,0);});
         };
-        if((strip&&!c->restart)||(c->restart&&(!strip||c->restartAt!=(bytes==2?0xffffu:~0u)))){
+        if((strip&&!widen&&(!c->restart||c->restartAt!=(bytes==2?0xffffu:~0u)))||(!strip&&c->restart)){
             const auto from=uintptr_t(offset);
             if(!b.staging)b.staging=makeBuffer(b.bytes,0,nullptr,true);
             if(!b.staging)return;

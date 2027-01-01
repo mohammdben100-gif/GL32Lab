@@ -1,0 +1,667 @@
+function,core32,compatibility32,partial_evidence_checkpoints,status,fully_certified
+glAccum,0,1,,no linked scenario evidence,no
+glActiveTexture,1,1,154,partial scenario evidence,no
+glAlphaFunc,0,1,,no linked scenario evidence,no
+glAreTexturesResident,0,1,,no linked scenario evidence,no
+glArrayElement,0,1,,no linked scenario evidence,no
+glAttachShader,1,1,154;171,partial scenario evidence,no
+glBegin,0,1,154,partial scenario evidence,no
+glBeginConditionalRender,1,1,177,partial scenario evidence,no
+glBeginQuery,1,1,154;164;177,partial scenario evidence,no
+glBeginTransformFeedback,1,1,154,partial scenario evidence,no
+glBindAttribLocation,1,1,154,partial scenario evidence,no
+glBindBuffer,1,1,154;164;174,partial scenario evidence,no
+glBindBufferBase,1,1,154,partial scenario evidence,no
+glBindBufferRange,1,1,154,partial scenario evidence,no
+glBindFragDataLocation,1,1,154,partial scenario evidence,no
+glBindFramebuffer,1,1,154;171,partial scenario evidence,no
+glBindRenderbuffer,1,1,171,partial scenario evidence,no
+glBindTexture,1,1,154,partial scenario evidence,no
+glBindVertexArray,1,1,154;167,partial scenario evidence,no
+glBitmap,0,1,,no linked scenario evidence,no
+glBlendColor,1,1,157,partial scenario evidence,no
+glBlendEquation,1,1,157,partial scenario evidence,no
+glBlendEquationSeparate,1,1,157,partial scenario evidence,no
+glBlendFunc,1,1,157,partial scenario evidence,no
+glBlendFuncSeparate,1,1,157,partial scenario evidence,no
+glBlitFramebuffer,1,1,154,partial scenario evidence,no
+glBufferData,1,1,154;164;167;171;174,partial scenario evidence,no
+glBufferSubData,1,1,154;164;167;171,partial scenario evidence,no
+glCallList,0,1,,no linked scenario evidence,no
+glCallLists,0,1,,no linked scenario evidence,no
+glCheckFramebufferStatus,1,1,154;171,partial scenario evidence,no
+glClampColor,1,1,177,partial scenario evidence,no
+glClear,1,1,154;171,partial scenario evidence,no
+glClearAccum,0,1,,no linked scenario evidence,no
+glClearBufferfi,1,1,177,partial scenario evidence,no
+glClearBufferfv,1,1,154;177,partial scenario evidence,no
+glClearBufferiv,1,1,154;177,partial scenario evidence,no
+glClearBufferuiv,1,1,154,partial scenario evidence,no
+glClearColor,1,1,154,partial scenario evidence,no
+glClearDepth,1,1,154,partial scenario evidence,no
+glClearIndex,0,1,,no linked scenario evidence,no
+glClearStencil,1,1,154,partial scenario evidence,no
+glClientActiveTexture,0,1,,no linked scenario evidence,no
+glClientWaitSync,1,1,154,partial scenario evidence,no
+glClipPlane,0,1,,no linked scenario evidence,no
+glColor3b,0,1,,no linked scenario evidence,no
+glColor3bv,0,1,,no linked scenario evidence,no
+glColor3d,0,1,,no linked scenario evidence,no
+glColor3dv,0,1,154,partial scenario evidence,no
+glColor3f,0,1,154,partial scenario evidence,no
+glColor3fv,0,1,,no linked scenario evidence,no
+glColor3i,0,1,,no linked scenario evidence,no
+glColor3iv,0,1,,no linked scenario evidence,no
+glColor3s,0,1,,no linked scenario evidence,no
+glColor3sv,0,1,,no linked scenario evidence,no
+glColor3ub,0,1,154,partial scenario evidence,no
+glColor3ubv,0,1,,no linked scenario evidence,no
+glColor3ui,0,1,,no linked scenario evidence,no
+glColor3uiv,0,1,,no linked scenario evidence,no
+glColor3us,0,1,,no linked scenario evidence,no
+glColor3usv,0,1,,no linked scenario evidence,no
+glColor4b,0,1,,no linked scenario evidence,no
+glColor4bv,0,1,,no linked scenario evidence,no
+glColor4d,0,1,154,partial scenario evidence,no
+glColor4dv,0,1,,no linked scenario evidence,no
+glColor4f,0,1,,no linked scenario evidence,no
+glColor4fv,0,1,,no linked scenario evidence,no
+glColor4i,0,1,,no linked scenario evidence,no
+glColor4iv,0,1,,no linked scenario evidence,no
+glColor4s,0,1,,no linked scenario evidence,no
+glColor4sv,0,1,,no linked scenario evidence,no
+glColor4ub,0,1,,no linked scenario evidence,no
+glColor4ubv,0,1,154,partial scenario evidence,no
+glColor4ui,0,1,,no linked scenario evidence,no
+glColor4uiv,0,1,,no linked scenario evidence,no
+glColor4us,0,1,,no linked scenario evidence,no
+glColor4usv,0,1,,no linked scenario evidence,no
+glColorMask,1,1,154,partial scenario evidence,no
+glColorMaski,1,1,157,partial scenario evidence,no
+glColorMaterial,0,1,,no linked scenario evidence,no
+glColorPointer,0,1,,no linked scenario evidence,no
+glCompileShader,1,1,154;157;167;171,partial scenario evidence,no
+glCompressedTexImage1D,1,1,164,partial scenario evidence,no
+glCompressedTexImage2D,1,1,164,partial scenario evidence,no
+glCompressedTexImage3D,1,1,164,partial scenario evidence,no
+glCompressedTexSubImage1D,1,1,164,partial scenario evidence,no
+glCompressedTexSubImage2D,1,1,164,partial scenario evidence,no
+glCompressedTexSubImage3D,1,1,164,partial scenario evidence,no
+glCopyBufferSubData,1,1,154;164,partial scenario evidence,no
+glCopyPixels,0,1,,no linked scenario evidence,no
+glCopyTexImage1D,1,1,171,partial scenario evidence,no
+glCopyTexImage2D,1,1,171,partial scenario evidence,no
+glCopyTexSubImage1D,1,1,171,partial scenario evidence,no
+glCopyTexSubImage2D,1,1,154;171,partial scenario evidence,no
+glCopyTexSubImage3D,1,1,171,partial scenario evidence,no
+glCreateProgram,1,1,154;171,partial scenario evidence,no
+glCreateShader,1,1,154;171,partial scenario evidence,no
+glCullFace,1,1,177,partial scenario evidence,no
+glDeleteBuffers,1,1,154,partial scenario evidence,no
+glDeleteFramebuffers,1,1,154;171,partial scenario evidence,no
+glDeleteLists,0,1,,no linked scenario evidence,no
+glDeleteProgram,1,1,171,partial scenario evidence,no
+glDeleteQueries,1,1,154,partial scenario evidence,no
+glDeleteRenderbuffers,1,1,171,partial scenario evidence,no
+glDeleteShader,1,1,154;171,partial scenario evidence,no
+glDeleteSync,1,1,154,partial scenario evidence,no
+glDeleteTextures,1,1,154;171,partial scenario evidence,no
+glDeleteVertexArrays,1,1,154;167,partial scenario evidence,no
+glDepthFunc,1,1,154,partial scenario evidence,no
+glDepthMask,1,1,154;177,partial scenario evidence,no
+glDepthRange,1,1,154,partial scenario evidence,no
+glDetachShader,1,1,171,partial scenario evidence,no
+glDisable,1,1,154;164,partial scenario evidence,no
+glDisableClientState,0,1,,no linked scenario evidence,no
+glDisableVertexAttribArray,1,1,167,partial scenario evidence,no
+glDisablei,1,1,157,partial scenario evidence,no
+glDrawArrays,1,1,154;157;164;167;171;174,partial scenario evidence,no
+glDrawArraysInstanced,1,1,154;164;167,partial scenario evidence,no
+glDrawBuffer,1,1,154,partial scenario evidence,no
+glDrawBuffers,1,1,154,partial scenario evidence,no
+glDrawElements,1,1,154;164,partial scenario evidence,no
+glDrawElementsBaseVertex,1,1,164,partial scenario evidence,no
+glDrawElementsInstanced,1,1,164,partial scenario evidence,no
+glDrawElementsInstancedBaseVertex,1,1,164;167,partial scenario evidence,no
+glDrawPixels,0,1,,no linked scenario evidence,no
+glDrawRangeElements,1,1,164,partial scenario evidence,no
+glDrawRangeElementsBaseVertex,1,1,164,partial scenario evidence,no
+glEdgeFlag,0,1,,no linked scenario evidence,no
+glEdgeFlagPointer,0,1,,no linked scenario evidence,no
+glEdgeFlagv,0,1,,no linked scenario evidence,no
+glEnable,1,1,154;164,partial scenario evidence,no
+glEnableClientState,0,1,,no linked scenario evidence,no
+glEnableVertexAttribArray,1,1,167,partial scenario evidence,no
+glEnablei,1,1,157,partial scenario evidence,no
+glEnd,0,1,154,partial scenario evidence,no
+glEndConditionalRender,1,1,177,partial scenario evidence,no
+glEndList,0,1,,no linked scenario evidence,no
+glEndQuery,1,1,154;164;177,partial scenario evidence,no
+glEndTransformFeedback,1,1,154,partial scenario evidence,no
+glEvalCoord1d,0,1,,no linked scenario evidence,no
+glEvalCoord1dv,0,1,,no linked scenario evidence,no
+glEvalCoord1f,0,1,,no linked scenario evidence,no
+glEvalCoord1fv,0,1,,no linked scenario evidence,no
+glEvalCoord2d,0,1,,no linked scenario evidence,no
+glEvalCoord2dv,0,1,,no linked scenario evidence,no
+glEvalCoord2f,0,1,,no linked scenario evidence,no
+glEvalCoord2fv,0,1,,no linked scenario evidence,no
+glEvalMesh1,0,1,,no linked scenario evidence,no
+glEvalMesh2,0,1,,no linked scenario evidence,no
+glEvalPoint1,0,1,,no linked scenario evidence,no
+glEvalPoint2,0,1,,no linked scenario evidence,no
+glFeedbackBuffer,0,1,,no linked scenario evidence,no
+glFenceSync,1,1,154,partial scenario evidence,no
+glFinish,1,1,154,partial scenario evidence,no
+glFlush,1,1,154,partial scenario evidence,no
+glFlushMappedBufferRange,1,1,154;164,partial scenario evidence,no
+glFogCoordPointer,0,1,,no linked scenario evidence,no
+glFogCoordd,0,1,,no linked scenario evidence,no
+glFogCoorddv,0,1,,no linked scenario evidence,no
+glFogCoordf,0,1,,no linked scenario evidence,no
+glFogCoordfv,0,1,,no linked scenario evidence,no
+glFogf,0,1,,no linked scenario evidence,no
+glFogfv,0,1,,no linked scenario evidence,no
+glFogi,0,1,,no linked scenario evidence,no
+glFogiv,0,1,,no linked scenario evidence,no
+glFramebufferRenderbuffer,1,1,154;171,partial scenario evidence,no
+glFramebufferTexture,1,1,154,partial scenario evidence,no
+glFramebufferTexture1D,1,1,171,partial scenario evidence,no
+glFramebufferTexture2D,1,1,154,partial scenario evidence,no
+glFramebufferTexture3D,1,1,171,partial scenario evidence,no
+glFramebufferTextureLayer,1,1,154,partial scenario evidence,no
+glFrontFace,1,1,154;177,partial scenario evidence,no
+glFrustum,0,1,,no linked scenario evidence,no
+glGenBuffers,1,1,154,partial scenario evidence,no
+glGenFramebuffers,1,1,154;171,partial scenario evidence,no
+glGenLists,0,1,,no linked scenario evidence,no
+glGenQueries,1,1,154;177,partial scenario evidence,no
+glGenRenderbuffers,1,1,171,partial scenario evidence,no
+glGenTextures,1,1,154,partial scenario evidence,no
+glGenVertexArrays,1,1,154;167,partial scenario evidence,no
+glGenerateMipmap,1,1,171,partial scenario evidence,no
+glGetActiveAttrib,1,1,171,partial scenario evidence,no
+glGetActiveUniform,1,1,154,partial scenario evidence,no
+glGetActiveUniformBlockName,1,1,171,partial scenario evidence,no
+glGetActiveUniformBlockiv,1,1,171,partial scenario evidence,no
+glGetActiveUniformName,1,1,171,partial scenario evidence,no
+glGetActiveUniformsiv,1,1,171,partial scenario evidence,no
+glGetAttachedShaders,1,1,171,partial scenario evidence,no
+glGetAttribLocation,1,1,154;167,partial scenario evidence,no
+glGetBooleani_v,1,1,157,partial scenario evidence,no
+glGetBooleanv,1,1,154;177,partial scenario evidence,no
+glGetBufferParameteri64v,1,1,154,partial scenario evidence,no
+glGetBufferParameteriv,1,1,154;177,partial scenario evidence,no
+glGetBufferPointerv,1,1,154;177,partial scenario evidence,no
+glGetBufferSubData,1,1,154;164,partial scenario evidence,no
+glGetClipPlane,0,1,,no linked scenario evidence,no
+glGetCompressedTexImage,1,1,164,partial scenario evidence,no
+glGetDoublev,1,1,154,partial scenario evidence,no
+glGetError,1,1,154;157;164;167;171,partial scenario evidence,no
+glGetFloatv,1,1,154;157;177,partial scenario evidence,no
+glGetFragDataLocation,1,1,154,partial scenario evidence,no
+glGetFramebufferAttachmentParameteriv,1,1,154;171,partial scenario evidence,no
+glGetInteger64i_v,1,1,157,partial scenario evidence,no
+glGetInteger64v,1,1,154,partial scenario evidence,no
+glGetIntegeri_v,1,1,154;157,partial scenario evidence,no
+glGetIntegerv,1,1,154;157;167;171,partial scenario evidence,no
+glGetLightfv,0,1,,no linked scenario evidence,no
+glGetLightiv,0,1,,no linked scenario evidence,no
+glGetMapdv,0,1,,no linked scenario evidence,no
+glGetMapfv,0,1,,no linked scenario evidence,no
+glGetMapiv,0,1,,no linked scenario evidence,no
+glGetMaterialfv,0,1,,no linked scenario evidence,no
+glGetMaterialiv,0,1,,no linked scenario evidence,no
+glGetMultisamplefv,1,1,154,partial scenario evidence,no
+glGetPixelMapfv,0,1,154,partial scenario evidence,no
+glGetPixelMapuiv,0,1,,no linked scenario evidence,no
+glGetPixelMapusv,0,1,,no linked scenario evidence,no
+glGetPointerv,0,1,,no linked scenario evidence,no
+glGetPolygonStipple,0,1,154,partial scenario evidence,no
+glGetProgramInfoLog,1,1,171,partial scenario evidence,no
+glGetProgramiv,1,1,154;167;171,partial scenario evidence,no
+glGetQueryObjectiv,1,1,154,partial scenario evidence,no
+glGetQueryObjectuiv,1,1,154;164;177,partial scenario evidence,no
+glGetQueryiv,1,1,154,partial scenario evidence,no
+glGetRenderbufferParameteriv,1,1,154;171,partial scenario evidence,no
+glGetShaderInfoLog,1,1,154;171,partial scenario evidence,no
+glGetShaderSource,1,1,171,partial scenario evidence,no
+glGetShaderiv,1,1,154;171,partial scenario evidence,no
+glGetString,1,1,154,partial scenario evidence,no
+glGetStringi,1,1,154,partial scenario evidence,no
+glGetSynciv,1,1,154,partial scenario evidence,no
+glGetTexEnvfv,0,1,,no linked scenario evidence,no
+glGetTexEnviv,0,1,,no linked scenario evidence,no
+glGetTexGendv,0,1,,no linked scenario evidence,no
+glGetTexGenfv,0,1,,no linked scenario evidence,no
+glGetTexGeniv,0,1,,no linked scenario evidence,no
+glGetTexImage,1,1,154;157;164;171,partial scenario evidence,no
+glGetTexLevelParameterfv,1,1,154;164,partial scenario evidence,no
+glGetTexLevelParameteriv,1,1,154;164,partial scenario evidence,no
+glGetTexParameterIiv,1,1,157,partial scenario evidence,no
+glGetTexParameterIuiv,1,1,157,partial scenario evidence,no
+glGetTexParameterfv,1,1,157;174,partial scenario evidence,no
+glGetTexParameteriv,1,1,154;157;174,partial scenario evidence,no
+glGetTransformFeedbackVarying,1,1,154,partial scenario evidence,no
+glGetUniformBlockIndex,1,1,154;171,partial scenario evidence,no
+glGetUniformIndices,1,1,171,partial scenario evidence,no
+glGetUniformLocation,1,1,154;171,partial scenario evidence,no
+glGetUniformfv,1,1,154;171,partial scenario evidence,no
+glGetUniformiv,1,1,154;171,partial scenario evidence,no
+glGetUniformuiv,1,1,171,partial scenario evidence,no
+glGetVertexAttribIiv,1,1,167,partial scenario evidence,no
+glGetVertexAttribIuiv,1,1,167,partial scenario evidence,no
+glGetVertexAttribPointerv,1,1,154;167,partial scenario evidence,no
+glGetVertexAttribdv,1,1,167,partial scenario evidence,no
+glGetVertexAttribfv,1,1,167,partial scenario evidence,no
+glGetVertexAttribiv,1,1,154;167;171,partial scenario evidence,no
+glHint,1,1,177,partial scenario evidence,no
+glIndexMask,0,1,,no linked scenario evidence,no
+glIndexPointer,0,1,,no linked scenario evidence,no
+glIndexd,0,1,,no linked scenario evidence,no
+glIndexdv,0,1,,no linked scenario evidence,no
+glIndexf,0,1,,no linked scenario evidence,no
+glIndexfv,0,1,,no linked scenario evidence,no
+glIndexi,0,1,,no linked scenario evidence,no
+glIndexiv,0,1,,no linked scenario evidence,no
+glIndexs,0,1,,no linked scenario evidence,no
+glIndexsv,0,1,,no linked scenario evidence,no
+glIndexub,0,1,,no linked scenario evidence,no
+glIndexubv,0,1,,no linked scenario evidence,no
+glInitNames,0,1,,no linked scenario evidence,no
+glInterleavedArrays,0,1,,no linked scenario evidence,no
+glIsBuffer,1,1,154,partial scenario evidence,no
+glIsEnabled,1,1,154;177,partial scenario evidence,no
+glIsEnabledi,1,1,157,partial scenario evidence,no
+glIsFramebuffer,1,1,171,partial scenario evidence,no
+glIsList,0,1,,no linked scenario evidence,no
+glIsProgram,1,1,171,partial scenario evidence,no
+glIsQuery,1,1,154,partial scenario evidence,no
+glIsRenderbuffer,1,1,171,partial scenario evidence,no
+glIsShader,1,1,171,partial scenario evidence,no
+glIsSync,1,1,154,partial scenario evidence,no
+glIsTexture,1,1,154;171,partial scenario evidence,no
+glIsVertexArray,1,1,154,partial scenario evidence,no
+glLightModelf,0,1,,no linked scenario evidence,no
+glLightModelfv,0,1,,no linked scenario evidence,no
+glLightModeli,0,1,,no linked scenario evidence,no
+glLightModeliv,0,1,,no linked scenario evidence,no
+glLightf,0,1,,no linked scenario evidence,no
+glLightfv,0,1,,no linked scenario evidence,no
+glLighti,0,1,,no linked scenario evidence,no
+glLightiv,0,1,,no linked scenario evidence,no
+glLineStipple,0,1,,no linked scenario evidence,no
+glLineWidth,1,1,154,partial scenario evidence,no
+glLinkProgram,1,1,154;157;167;171,partial scenario evidence,no
+glListBase,0,1,,no linked scenario evidence,no
+glLoadIdentity,0,1,154,partial scenario evidence,no
+glLoadMatrixd,0,1,,no linked scenario evidence,no
+glLoadMatrixf,0,1,,no linked scenario evidence,no
+glLoadName,0,1,,no linked scenario evidence,no
+glLoadTransposeMatrixd,0,1,,no linked scenario evidence,no
+glLoadTransposeMatrixf,0,1,,no linked scenario evidence,no
+glLogicOp,1,1,177,partial scenario evidence,no
+glMap1d,0,1,,no linked scenario evidence,no
+glMap1f,0,1,,no linked scenario evidence,no
+glMap2d,0,1,,no linked scenario evidence,no
+glMap2f,0,1,,no linked scenario evidence,no
+glMapBuffer,1,1,177,partial scenario evidence,no
+glMapBufferRange,1,1,154;164,partial scenario evidence,no
+glMapGrid1d,0,1,,no linked scenario evidence,no
+glMapGrid1f,0,1,,no linked scenario evidence,no
+glMapGrid2d,0,1,,no linked scenario evidence,no
+glMapGrid2f,0,1,,no linked scenario evidence,no
+glMaterialf,0,1,,no linked scenario evidence,no
+glMaterialfv,0,1,,no linked scenario evidence,no
+glMateriali,0,1,,no linked scenario evidence,no
+glMaterialiv,0,1,,no linked scenario evidence,no
+glMatrixMode,0,1,154,partial scenario evidence,no
+glMultMatrixd,0,1,,no linked scenario evidence,no
+glMultMatrixf,0,1,,no linked scenario evidence,no
+glMultTransposeMatrixd,0,1,,no linked scenario evidence,no
+glMultTransposeMatrixf,0,1,,no linked scenario evidence,no
+glMultiDrawArrays,1,1,164,partial scenario evidence,no
+glMultiDrawElements,1,1,164,partial scenario evidence,no
+glMultiDrawElementsBaseVertex,1,1,164,partial scenario evidence,no
+glMultiTexCoord1d,0,1,,no linked scenario evidence,no
+glMultiTexCoord1dv,0,1,,no linked scenario evidence,no
+glMultiTexCoord1f,0,1,,no linked scenario evidence,no
+glMultiTexCoord1fv,0,1,,no linked scenario evidence,no
+glMultiTexCoord1i,0,1,,no linked scenario evidence,no
+glMultiTexCoord1iv,0,1,,no linked scenario evidence,no
+glMultiTexCoord1s,0,1,,no linked scenario evidence,no
+glMultiTexCoord1sv,0,1,,no linked scenario evidence,no
+glMultiTexCoord2d,0,1,,no linked scenario evidence,no
+glMultiTexCoord2dv,0,1,,no linked scenario evidence,no
+glMultiTexCoord2f,0,1,,no linked scenario evidence,no
+glMultiTexCoord2fv,0,1,,no linked scenario evidence,no
+glMultiTexCoord2i,0,1,,no linked scenario evidence,no
+glMultiTexCoord2iv,0,1,,no linked scenario evidence,no
+glMultiTexCoord2s,0,1,,no linked scenario evidence,no
+glMultiTexCoord2sv,0,1,,no linked scenario evidence,no
+glMultiTexCoord3d,0,1,,no linked scenario evidence,no
+glMultiTexCoord3dv,0,1,,no linked scenario evidence,no
+glMultiTexCoord3f,0,1,,no linked scenario evidence,no
+glMultiTexCoord3fv,0,1,,no linked scenario evidence,no
+glMultiTexCoord3i,0,1,,no linked scenario evidence,no
+glMultiTexCoord3iv,0,1,,no linked scenario evidence,no
+glMultiTexCoord3s,0,1,,no linked scenario evidence,no
+glMultiTexCoord3sv,0,1,,no linked scenario evidence,no
+glMultiTexCoord4d,0,1,,no linked scenario evidence,no
+glMultiTexCoord4dv,0,1,,no linked scenario evidence,no
+glMultiTexCoord4f,0,1,,no linked scenario evidence,no
+glMultiTexCoord4fv,0,1,,no linked scenario evidence,no
+glMultiTexCoord4i,0,1,,no linked scenario evidence,no
+glMultiTexCoord4iv,0,1,,no linked scenario evidence,no
+glMultiTexCoord4s,0,1,,no linked scenario evidence,no
+glMultiTexCoord4sv,0,1,,no linked scenario evidence,no
+glNewList,0,1,,no linked scenario evidence,no
+glNormal3b,0,1,,no linked scenario evidence,no
+glNormal3bv,0,1,,no linked scenario evidence,no
+glNormal3d,0,1,,no linked scenario evidence,no
+glNormal3dv,0,1,,no linked scenario evidence,no
+glNormal3f,0,1,,no linked scenario evidence,no
+glNormal3fv,0,1,,no linked scenario evidence,no
+glNormal3i,0,1,,no linked scenario evidence,no
+glNormal3iv,0,1,,no linked scenario evidence,no
+glNormal3s,0,1,,no linked scenario evidence,no
+glNormal3sv,0,1,,no linked scenario evidence,no
+glNormalPointer,0,1,,no linked scenario evidence,no
+glOrtho,0,1,154,partial scenario evidence,no
+glPassThrough,0,1,,no linked scenario evidence,no
+glPixelMapfv,0,1,154,partial scenario evidence,no
+glPixelMapuiv,0,1,,no linked scenario evidence,no
+glPixelMapusv,0,1,,no linked scenario evidence,no
+glPixelStoref,1,1,154,partial scenario evidence,no
+glPixelStorei,1,1,154;164,partial scenario evidence,no
+glPixelTransferf,0,1,,no linked scenario evidence,no
+glPixelTransferi,0,1,,no linked scenario evidence,no
+glPixelZoom,0,1,,no linked scenario evidence,no
+glPointParameterf,1,1,177,partial scenario evidence,no
+glPointParameterfv,1,1,177,partial scenario evidence,no
+glPointParameteri,1,1,154,partial scenario evidence,no
+glPointParameteriv,1,1,177,partial scenario evidence,no
+glPointSize,1,1,154,partial scenario evidence,no
+glPolygonMode,1,1,177,partial scenario evidence,no
+glPolygonOffset,1,1,177,partial scenario evidence,no
+glPolygonStipple,0,1,154,partial scenario evidence,no
+glPopAttrib,0,1,,no linked scenario evidence,no
+glPopClientAttrib,0,1,154,partial scenario evidence,no
+glPopMatrix,0,1,154,partial scenario evidence,no
+glPopName,0,1,,no linked scenario evidence,no
+glPrimitiveRestartIndex,1,1,164,partial scenario evidence,no
+glPrioritizeTextures,0,1,,no linked scenario evidence,no
+glProvokingVertex,1,1,154,partial scenario evidence,no
+glPushAttrib,0,1,,no linked scenario evidence,no
+glPushClientAttrib,0,1,154,partial scenario evidence,no
+glPushMatrix,0,1,154,partial scenario evidence,no
+glPushName,0,1,,no linked scenario evidence,no
+glRasterPos2d,0,1,,no linked scenario evidence,no
+glRasterPos2dv,0,1,,no linked scenario evidence,no
+glRasterPos2f,0,1,,no linked scenario evidence,no
+glRasterPos2fv,0,1,,no linked scenario evidence,no
+glRasterPos2i,0,1,,no linked scenario evidence,no
+glRasterPos2iv,0,1,,no linked scenario evidence,no
+glRasterPos2s,0,1,,no linked scenario evidence,no
+glRasterPos2sv,0,1,,no linked scenario evidence,no
+glRasterPos3d,0,1,,no linked scenario evidence,no
+glRasterPos3dv,0,1,,no linked scenario evidence,no
+glRasterPos3f,0,1,,no linked scenario evidence,no
+glRasterPos3fv,0,1,,no linked scenario evidence,no
+glRasterPos3i,0,1,,no linked scenario evidence,no
+glRasterPos3iv,0,1,,no linked scenario evidence,no
+glRasterPos3s,0,1,,no linked scenario evidence,no
+glRasterPos3sv,0,1,,no linked scenario evidence,no
+glRasterPos4d,0,1,,no linked scenario evidence,no
+glRasterPos4dv,0,1,,no linked scenario evidence,no
+glRasterPos4f,0,1,,no linked scenario evidence,no
+glRasterPos4fv,0,1,,no linked scenario evidence,no
+glRasterPos4i,0,1,,no linked scenario evidence,no
+glRasterPos4iv,0,1,,no linked scenario evidence,no
+glRasterPos4s,0,1,,no linked scenario evidence,no
+glRasterPos4sv,0,1,,no linked scenario evidence,no
+glReadBuffer,1,1,154,partial scenario evidence,no
+glReadPixels,1,1,154;157;164;167;171,partial scenario evidence,no
+glRectd,0,1,,no linked scenario evidence,no
+glRectdv,0,1,,no linked scenario evidence,no
+glRectf,0,1,,no linked scenario evidence,no
+glRectfv,0,1,,no linked scenario evidence,no
+glRecti,0,1,,no linked scenario evidence,no
+glRectiv,0,1,,no linked scenario evidence,no
+glRects,0,1,,no linked scenario evidence,no
+glRectsv,0,1,,no linked scenario evidence,no
+glRenderMode,0,1,,no linked scenario evidence,no
+glRenderbufferStorage,1,1,154;171,partial scenario evidence,no
+glRenderbufferStorageMultisample,1,1,154,partial scenario evidence,no
+glRotated,0,1,,no linked scenario evidence,no
+glRotatef,0,1,,no linked scenario evidence,no
+glSampleCoverage,1,1,177,partial scenario evidence,no
+glSampleMaski,1,1,154;177,partial scenario evidence,no
+glScaled,0,1,,no linked scenario evidence,no
+glScalef,0,1,154,partial scenario evidence,no
+glScissor,1,1,154,partial scenario evidence,no
+glSecondaryColor3b,0,1,,no linked scenario evidence,no
+glSecondaryColor3bv,0,1,,no linked scenario evidence,no
+glSecondaryColor3d,0,1,,no linked scenario evidence,no
+glSecondaryColor3dv,0,1,,no linked scenario evidence,no
+glSecondaryColor3f,0,1,,no linked scenario evidence,no
+glSecondaryColor3fv,0,1,,no linked scenario evidence,no
+glSecondaryColor3i,0,1,,no linked scenario evidence,no
+glSecondaryColor3iv,0,1,,no linked scenario evidence,no
+glSecondaryColor3s,0,1,,no linked scenario evidence,no
+glSecondaryColor3sv,0,1,,no linked scenario evidence,no
+glSecondaryColor3ub,0,1,,no linked scenario evidence,no
+glSecondaryColor3ubv,0,1,,no linked scenario evidence,no
+glSecondaryColor3ui,0,1,,no linked scenario evidence,no
+glSecondaryColor3uiv,0,1,,no linked scenario evidence,no
+glSecondaryColor3us,0,1,,no linked scenario evidence,no
+glSecondaryColor3usv,0,1,,no linked scenario evidence,no
+glSecondaryColorPointer,0,1,,no linked scenario evidence,no
+glSelectBuffer,0,1,,no linked scenario evidence,no
+glShadeModel,0,1,,no linked scenario evidence,no
+glShaderSource,1,1,154;171,partial scenario evidence,no
+glStencilFunc,1,1,177,partial scenario evidence,no
+glStencilFuncSeparate,1,1,154,partial scenario evidence,no
+glStencilMask,1,1,154;177,partial scenario evidence,no
+glStencilMaskSeparate,1,1,177,partial scenario evidence,no
+glStencilOp,1,1,154;177,partial scenario evidence,no
+glStencilOpSeparate,1,1,154,partial scenario evidence,no
+glTexBuffer,1,1,154,partial scenario evidence,no
+glTexCoord1d,0,1,,no linked scenario evidence,no
+glTexCoord1dv,0,1,,no linked scenario evidence,no
+glTexCoord1f,0,1,,no linked scenario evidence,no
+glTexCoord1fv,0,1,,no linked scenario evidence,no
+glTexCoord1i,0,1,,no linked scenario evidence,no
+glTexCoord1iv,0,1,,no linked scenario evidence,no
+glTexCoord1s,0,1,,no linked scenario evidence,no
+glTexCoord1sv,0,1,,no linked scenario evidence,no
+glTexCoord2d,0,1,,no linked scenario evidence,no
+glTexCoord2dv,0,1,,no linked scenario evidence,no
+glTexCoord2f,0,1,,no linked scenario evidence,no
+glTexCoord2fv,0,1,,no linked scenario evidence,no
+glTexCoord2i,0,1,,no linked scenario evidence,no
+glTexCoord2iv,0,1,,no linked scenario evidence,no
+glTexCoord2s,0,1,,no linked scenario evidence,no
+glTexCoord2sv,0,1,,no linked scenario evidence,no
+glTexCoord3d,0,1,,no linked scenario evidence,no
+glTexCoord3dv,0,1,,no linked scenario evidence,no
+glTexCoord3f,0,1,,no linked scenario evidence,no
+glTexCoord3fv,0,1,,no linked scenario evidence,no
+glTexCoord3i,0,1,,no linked scenario evidence,no
+glTexCoord3iv,0,1,,no linked scenario evidence,no
+glTexCoord3s,0,1,,no linked scenario evidence,no
+glTexCoord3sv,0,1,,no linked scenario evidence,no
+glTexCoord4d,0,1,,no linked scenario evidence,no
+glTexCoord4dv,0,1,,no linked scenario evidence,no
+glTexCoord4f,0,1,,no linked scenario evidence,no
+glTexCoord4fv,0,1,,no linked scenario evidence,no
+glTexCoord4i,0,1,,no linked scenario evidence,no
+glTexCoord4iv,0,1,,no linked scenario evidence,no
+glTexCoord4s,0,1,,no linked scenario evidence,no
+glTexCoord4sv,0,1,,no linked scenario evidence,no
+glTexCoordPointer,0,1,,no linked scenario evidence,no
+glTexEnvf,0,1,,no linked scenario evidence,no
+glTexEnvfv,0,1,,no linked scenario evidence,no
+glTexEnvi,0,1,,no linked scenario evidence,no
+glTexEnviv,0,1,,no linked scenario evidence,no
+glTexGend,0,1,,no linked scenario evidence,no
+glTexGendv,0,1,,no linked scenario evidence,no
+glTexGenf,0,1,,no linked scenario evidence,no
+glTexGenfv,0,1,,no linked scenario evidence,no
+glTexGeni,0,1,,no linked scenario evidence,no
+glTexGeniv,0,1,,no linked scenario evidence,no
+glTexImage1D,1,1,154;171;174,partial scenario evidence,no
+glTexImage2D,1,1,154;164;174,partial scenario evidence,no
+glTexImage2DMultisample,1,1,154;177,partial scenario evidence,no
+glTexImage3D,1,1,154;171;174,partial scenario evidence,no
+glTexImage3DMultisample,1,1,154,partial scenario evidence,no
+glTexParameterIiv,1,1,157;174,partial scenario evidence,no
+glTexParameterIuiv,1,1,157;174,partial scenario evidence,no
+glTexParameterf,1,1,174,partial scenario evidence,no
+glTexParameterfv,1,1,174,partial scenario evidence,no
+glTexParameteri,1,1,154;157;164;174,partial scenario evidence,no
+glTexParameteriv,1,1,174,partial scenario evidence,no
+glTexSubImage1D,1,1,154,partial scenario evidence,no
+glTexSubImage2D,1,1,154;164,partial scenario evidence,no
+glTexSubImage3D,1,1,154,partial scenario evidence,no
+glTransformFeedbackVaryings,1,1,154,partial scenario evidence,no
+glTranslated,0,1,154,partial scenario evidence,no
+glTranslatef,0,1,,no linked scenario evidence,no
+glUniform1f,1,1,154;157;164;171,partial scenario evidence,no
+glUniform1fv,1,1,171,partial scenario evidence,no
+glUniform1i,1,1,154;157;171,partial scenario evidence,no
+glUniform1iv,1,1,154;171,partial scenario evidence,no
+glUniform1ui,1,1,171,partial scenario evidence,no
+glUniform1uiv,1,1,171,partial scenario evidence,no
+glUniform2f,1,1,171,partial scenario evidence,no
+glUniform2fv,1,1,171,partial scenario evidence,no
+glUniform2i,1,1,171,partial scenario evidence,no
+glUniform2iv,1,1,171,partial scenario evidence,no
+glUniform2ui,1,1,171,partial scenario evidence,no
+glUniform2uiv,1,1,171,partial scenario evidence,no
+glUniform3f,1,1,154;164;171,partial scenario evidence,no
+glUniform3fv,1,1,171,partial scenario evidence,no
+glUniform3i,1,1,171,partial scenario evidence,no
+glUniform3iv,1,1,171,partial scenario evidence,no
+glUniform3ui,1,1,171,partial scenario evidence,no
+glUniform3uiv,1,1,171,partial scenario evidence,no
+glUniform4f,1,1,154;164;171,partial scenario evidence,no
+glUniform4fv,1,1,154;167;171,partial scenario evidence,no
+glUniform4i,1,1,164;171,partial scenario evidence,no
+glUniform4iv,1,1,167;171,partial scenario evidence,no
+glUniform4ui,1,1,171,partial scenario evidence,no
+glUniform4uiv,1,1,167;171,partial scenario evidence,no
+glUniformBlockBinding,1,1,154,partial scenario evidence,no
+glUniformMatrix2fv,1,1,171,partial scenario evidence,no
+glUniformMatrix2x3fv,1,1,171,partial scenario evidence,no
+glUniformMatrix2x4fv,1,1,171,partial scenario evidence,no
+glUniformMatrix3fv,1,1,171,partial scenario evidence,no
+glUniformMatrix3x2fv,1,1,171,partial scenario evidence,no
+glUniformMatrix3x4fv,1,1,171,partial scenario evidence,no
+glUniformMatrix4fv,1,1,171,partial scenario evidence,no
+glUniformMatrix4x2fv,1,1,171,partial scenario evidence,no
+glUniformMatrix4x3fv,1,1,171,partial scenario evidence,no
+glUnmapBuffer,1,1,154;164;177,partial scenario evidence,no
+glUseProgram,1,1,154;164;171,partial scenario evidence,no
+glValidateProgram,1,1,154,partial scenario evidence,no
+glVertex2d,0,1,,no linked scenario evidence,no
+glVertex2dv,0,1,,no linked scenario evidence,no
+glVertex2f,0,1,,no linked scenario evidence,no
+glVertex2fv,0,1,,no linked scenario evidence,no
+glVertex2i,0,1,154,partial scenario evidence,no
+glVertex2iv,0,1,,no linked scenario evidence,no
+glVertex2s,0,1,154,partial scenario evidence,no
+glVertex2sv,0,1,,no linked scenario evidence,no
+glVertex3d,0,1,,no linked scenario evidence,no
+glVertex3dv,0,1,154,partial scenario evidence,no
+glVertex3f,0,1,154,partial scenario evidence,no
+glVertex3fv,0,1,,no linked scenario evidence,no
+glVertex3i,0,1,,no linked scenario evidence,no
+glVertex3iv,0,1,,no linked scenario evidence,no
+glVertex3s,0,1,,no linked scenario evidence,no
+glVertex3sv,0,1,154,partial scenario evidence,no
+glVertex4d,0,1,,no linked scenario evidence,no
+glVertex4dv,0,1,,no linked scenario evidence,no
+glVertex4f,0,1,,no linked scenario evidence,no
+glVertex4fv,0,1,154,partial scenario evidence,no
+glVertex4i,0,1,,no linked scenario evidence,no
+glVertex4iv,0,1,,no linked scenario evidence,no
+glVertex4s,0,1,,no linked scenario evidence,no
+glVertex4sv,0,1,,no linked scenario evidence,no
+glVertexAttrib1d,1,1,167,partial scenario evidence,no
+glVertexAttrib1dv,1,1,167,partial scenario evidence,no
+glVertexAttrib1f,1,1,167,partial scenario evidence,no
+glVertexAttrib1fv,1,1,167,partial scenario evidence,no
+glVertexAttrib1s,1,1,167,partial scenario evidence,no
+glVertexAttrib1sv,1,1,167,partial scenario evidence,no
+glVertexAttrib2d,1,1,167,partial scenario evidence,no
+glVertexAttrib2dv,1,1,167,partial scenario evidence,no
+glVertexAttrib2f,1,1,167,partial scenario evidence,no
+glVertexAttrib2fv,1,1,167,partial scenario evidence,no
+glVertexAttrib2s,1,1,167,partial scenario evidence,no
+glVertexAttrib2sv,1,1,167,partial scenario evidence,no
+glVertexAttrib3d,1,1,167,partial scenario evidence,no
+glVertexAttrib3dv,1,1,167,partial scenario evidence,no
+glVertexAttrib3f,1,1,167,partial scenario evidence,no
+glVertexAttrib3fv,1,1,167,partial scenario evidence,no
+glVertexAttrib3s,1,1,167,partial scenario evidence,no
+glVertexAttrib3sv,1,1,167,partial scenario evidence,no
+glVertexAttrib4Nbv,1,1,167,partial scenario evidence,no
+glVertexAttrib4Niv,1,1,167,partial scenario evidence,no
+glVertexAttrib4Nsv,1,1,167,partial scenario evidence,no
+glVertexAttrib4Nub,1,1,167,partial scenario evidence,no
+glVertexAttrib4Nubv,1,1,167,partial scenario evidence,no
+glVertexAttrib4Nuiv,1,1,167,partial scenario evidence,no
+glVertexAttrib4Nusv,1,1,167,partial scenario evidence,no
+glVertexAttrib4bv,1,1,167,partial scenario evidence,no
+glVertexAttrib4d,1,1,167,partial scenario evidence,no
+glVertexAttrib4dv,1,1,167,partial scenario evidence,no
+glVertexAttrib4f,1,1,167,partial scenario evidence,no
+glVertexAttrib4fv,1,1,167,partial scenario evidence,no
+glVertexAttrib4iv,1,1,167,partial scenario evidence,no
+glVertexAttrib4s,1,1,167,partial scenario evidence,no
+glVertexAttrib4sv,1,1,167,partial scenario evidence,no
+glVertexAttrib4ubv,1,1,167,partial scenario evidence,no
+glVertexAttrib4uiv,1,1,167,partial scenario evidence,no
+glVertexAttrib4usv,1,1,167,partial scenario evidence,no
+glVertexAttribI1i,1,1,167,partial scenario evidence,no
+glVertexAttribI1iv,1,1,167,partial scenario evidence,no
+glVertexAttribI1ui,1,1,167,partial scenario evidence,no
+glVertexAttribI1uiv,1,1,167,partial scenario evidence,no
+glVertexAttribI2i,1,1,167,partial scenario evidence,no
+glVertexAttribI2iv,1,1,167,partial scenario evidence,no
+glVertexAttribI2ui,1,1,167,partial scenario evidence,no
+glVertexAttribI2uiv,1,1,167,partial scenario evidence,no
+glVertexAttribI3i,1,1,167,partial scenario evidence,no
+glVertexAttribI3iv,1,1,167,partial scenario evidence,no
+glVertexAttribI3ui,1,1,167,partial scenario evidence,no
+glVertexAttribI3uiv,1,1,167,partial scenario evidence,no
+glVertexAttribI4bv,1,1,167,partial scenario evidence,no
+glVertexAttribI4i,1,1,167,partial scenario evidence,no
+glVertexAttribI4iv,1,1,167,partial scenario evidence,no
+glVertexAttribI4sv,1,1,167,partial scenario evidence,no
+glVertexAttribI4ubv,1,1,167,partial scenario evidence,no
+glVertexAttribI4ui,1,1,167,partial scenario evidence,no
+glVertexAttribI4uiv,1,1,167,partial scenario evidence,no
+glVertexAttribI4usv,1,1,167,partial scenario evidence,no
+glVertexAttribIPointer,1,1,154;167;171,partial scenario evidence,no
+glVertexAttribPointer,1,1,154;167;171;174,partial scenario evidence,no
+glVertexPointer,0,1,,no linked scenario evidence,no
+glViewport,1,1,154,partial scenario evidence,no
+glWaitSync,1,1,154,partial scenario evidence,no
+glWindowPos2d,0,1,,no linked scenario evidence,no
+glWindowPos2dv,0,1,,no linked scenario evidence,no
+glWindowPos2f,0,1,,no linked scenario evidence,no
+glWindowPos2fv,0,1,,no linked scenario evidence,no
+glWindowPos2i,0,1,,no linked scenario evidence,no
+glWindowPos2iv,0,1,,no linked scenario evidence,no
+glWindowPos2s,0,1,,no linked scenario evidence,no
+glWindowPos2sv,0,1,,no linked scenario evidence,no
+glWindowPos3d,0,1,,no linked scenario evidence,no
+glWindowPos3dv,0,1,,no linked scenario evidence,no
+glWindowPos3f,0,1,,no linked scenario evidence,no
+glWindowPos3fv,0,1,,no linked scenario evidence,no
+glWindowPos3i,0,1,,no linked scenario evidence,no
+glWindowPos3iv,0,1,,no linked scenario evidence,no
+glWindowPos3s,0,1,,no linked scenario evidence,no
+glWindowPos3sv,0,1,,no linked scenario evidence,no

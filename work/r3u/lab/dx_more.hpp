@@ -59,9 +59,15 @@ template<class T>static void getQuery(U id,E name,T* v){
 static void APIENTRY dGetQueryObjectiv(U id,E p,I* v){getQuery(id,p,v);}
 static void APIENTRY dGetQueryObjectuiv(U id,E p,U* v){getQuery(id,p,v);}
 static void APIENTRY dBeginConditionalRender(U id,E mode){
-    if(mode!=GL_QUERY_WAIT){fail(GL_INVALID_ENUM);return;}
-    if(c->conditional||c->query||!c->submitted.count(id)||c->queryTypes91.at(id)!=GL_SAMPLES_PASSED){fail();return;}
-    c->conditional=id;c->io->SetPredication(c->predicates[id].Get(),FALSE);
+    if(mode!=GL_QUERY_WAIT&&mode!=GL_QUERY_NO_WAIT&&mode!=GL_QUERY_BY_REGION_WAIT&&
+       mode!=GL_QUERY_BY_REGION_NO_WAIT){fail(GL_INVALID_ENUM);return;}
+    if(c->conditional){fail();return;}
+    auto type=c->queryTypes91.find(id);
+    if(type==c->queryTypes91.end()){fail(GL_INVALID_VALUE);return;}
+    if(type->second!=GL_SAMPLES_PASSED||!c->submitted.count(id)){fail();return;}
+    // Whole-query predication is valid for either region hint. NO_WAIT
+    // permits waiting. The GPU consumes the result without a CPU poll.
+    c->conditional=id;c->io->SetPredication(c->predicates.at(id).Get(),FALSE);
 }
 static void APIENTRY dEndConditionalRender(){
     if(!c->conditional){fail();return;}c->io->SetPredication(nullptr,FALSE);c->conditional=0;
@@ -85,15 +91,77 @@ static void APIENTRY dGenerateMipmap(E t){
     c->io->OMSetRenderTargets(0,nullptr,nullptr);
     c->io->GenerateMips(im->srv.Get());c->dirty=true;
 }
+static void sampleQuery153(E t,I level,E p,I* out){
+    if(level!=0){fail(GL_INVALID_VALUE);return;}
+    Context::SampleLevel153 state;
+    if(t==GL_PROXY_TEXTURE_2D_MULTISAMPLE||t==GL_PROXY_TEXTURE_2D_MULTISAMPLE_ARRAY){
+        state=c->proxy153[t==GL_PROXY_TEXTURE_2D_MULTISAMPLE_ARRAY];
+    }else{
+        auto im=image(t);if(!im)return;
+        if(im->mem)state={I(im->w),I(im->h),I(im->depth),I(im->scaled),
+                          glStorageFormat(im->fmt),im->fixed!=0};
+    }
+    const bool depth=state.internal==GL_DEPTH24_STENCIL8;
+    switch(p){
+    case GL_TEXTURE_WIDTH:*out=state.w;return;
+    case GL_TEXTURE_HEIGHT:*out=state.h;return;
+    case GL_TEXTURE_DEPTH:*out=state.depth;return;
+    case GL_TEXTURE_INTERNAL_FORMAT:*out=state.internal;return;
+    case GL_TEXTURE_SAMPLES:*out=state.samples;return;
+    case GL_TEXTURE_FIXED_SAMPLE_LOCATIONS:*out=state.fixed;return;
+    case GL_TEXTURE_COMPRESSED:case GL_TEXTURE_SHARED_SIZE:*out=0;return;
+    case GL_TEXTURE_COMPRESSED_IMAGE_SIZE:fail(GL_INVALID_OPERATION);return;
+    case GL_TEXTURE_DEPTH_SIZE:*out=depth?24:0;return;
+    case GL_TEXTURE_STENCIL_SIZE:*out=depth?8:0;return;
+    case GL_TEXTURE_DEPTH_TYPE:*out=depth?GL_UNSIGNED_NORMALIZED:GL_NONE;return;
+    }
+    const auto fmt=bufferFormat146(state.internal);
+    const E sizes[]={GL_TEXTURE_RED_SIZE,GL_TEXTURE_GREEN_SIZE,GL_TEXTURE_BLUE_SIZE,GL_TEXTURE_ALPHA_SIZE};
+    const E types[]={GL_TEXTURE_RED_TYPE,GL_TEXTURE_GREEN_TYPE,GL_TEXTURE_BLUE_TYPE,GL_TEXTURE_ALPHA_TYPE};
+    for(U i=0;i<4;i++){
+        if(p==sizes[i]){*out=i<fmt.channels?8*fmt.bytes:0;return;}
+        if(p==types[i]){*out=i<fmt.channels?fmt.type:GL_NONE;return;}
+    }
+    fail(GL_INVALID_ENUM);
+}
 static void APIENTRY dGetTexLevelParameteriv(E t,I level,E p,I* out){
+    if(t==GL_TEXTURE_2D_MULTISAMPLE||t==GL_TEXTURE_2D_MULTISAMPLE_ARRAY||
+       t==GL_PROXY_TEXTURE_2D_MULTISAMPLE||t==GL_PROXY_TEXTURE_2D_MULTISAMPLE_ARRAY)
+        return sampleQuery153(t,level,p,out);
     bool cube=t>=GL_TEXTURE_CUBE_MAP_POSITIVE_X&&t<=GL_TEXTURE_CUBE_MAP_NEGATIVE_Z;
     auto im=image(cube?GL_TEXTURE_CUBE_MAP:t);if(!im)return;
     if(t==GL_TEXTURE_BUFFER&&!level){
         if(p==GL_TEXTURE_BUFFER_DATA_STORE_BINDING){*out=im->buf;return;}
         if(p==GL_TEXTURE_WIDTH){*out=im->w;return;}
-        if(p==GL_TEXTURE_INTERNAL_FORMAT){*out=im->fmt==DXGI_FORMAT_R32_UINT?GL_R32UI:im->fmt==DXGI_FORMAT_R32_SINT?GL_R32I:GL_RGBA8;return;}
+        if(p==GL_TEXTURE_INTERNAL_FORMAT){*out=im->storage86?im->storage86:GL_RGBA8;return;}
+        const auto format=bufferFormat146(im->storage86);
+        E sizes[]={GL_TEXTURE_RED_SIZE,GL_TEXTURE_GREEN_SIZE,GL_TEXTURE_BLUE_SIZE,GL_TEXTURE_ALPHA_SIZE};
+        E types[]={GL_TEXTURE_RED_TYPE,GL_TEXTURE_GREEN_TYPE,GL_TEXTURE_BLUE_TYPE,GL_TEXTURE_ALPHA_TYPE};
+        for(U i=0;i<4;++i){
+            if(p==sizes[i]){*out=i<format.channels?8*format.bytes:0;return;}
+            if(p==types[i]){*out=i<format.channels?format.type:GL_NONE;return;}
+        }
+    }
+    if(im->compressed&&level>=0&&level<=12&&!present160(*im,level,t)){
+        if(p==GL_TEXTURE_COMPRESSED_IMAGE_SIZE){fail();return;}
+        if(p==GL_TEXTURE_WIDTH||p==GL_TEXTURE_HEIGHT||p==GL_TEXTURE_DEPTH||p==GL_TEXTURE_COMPRESSED){
+            *out=0;return;
+        }
     }
     if(level<0||U(level)>=im->levels){fail(GL_INVALID_VALUE);return;}
+    if(im->compressed){
+        const bool signedRG=im->compressed==GL_COMPRESSED_SIGNED_RED_RGTC1||im->compressed==GL_COMPRESSED_SIGNED_RG_RGTC2;
+        const bool green=blockBytes(im->compressed)==16;
+        switch(p){
+        case GL_TEXTURE_RED_TYPE:*out=signedRG?GL_SIGNED_NORMALIZED:GL_UNSIGNED_NORMALIZED;return;
+        case GL_TEXTURE_GREEN_TYPE:*out=green?(signedRG?GL_SIGNED_NORMALIZED:GL_UNSIGNED_NORMALIZED):GL_NONE;return;
+        case GL_TEXTURE_RED_SIZE:*out=8;return;
+        case GL_TEXTURE_GREEN_SIZE:*out=green?8:0;return;
+        case GL_TEXTURE_ALPHA_TYPE:case GL_TEXTURE_BLUE_TYPE:case GL_TEXTURE_DEPTH_TYPE:
+        case GL_TEXTURE_DEPTH_SIZE:case GL_TEXTURE_STENCIL_SIZE:case GL_TEXTURE_SHARED_SIZE:
+        case GL_TEXTURE_ALPHA_SIZE:case GL_TEXTURE_BLUE_SIZE:*out=0;return;
+        }
+    }
     if(auto st=logical86(*im)){
         if(p==GL_TEXTURE_INTERNAL_FORMAT){*out=st->gl;return;}
         const E sizes[]={GL_TEXTURE_RED_SIZE,GL_TEXTURE_GREEN_SIZE,GL_TEXTURE_BLUE_SIZE,GL_TEXTURE_ALPHA_SIZE};
@@ -117,7 +185,8 @@ static void APIENTRY dGetTexLevelParameteriv(E t,I level,E p,I* out){
     else if(p==GL_TEXTURE_WIDTH)*out=std::max(1u,im->w>>level);
     else if(p==GL_TEXTURE_DEPTH)*out=t==GL_TEXTURE_1D_ARRAY?1:mipDepth76(*im,level);
     else if(p==GL_TEXTURE_COMPRESSED)*out=im->compressed!=0;
-    else if(p==GL_TEXTURE_COMPRESSED_IMAGE_SIZE&&im->compressed)*out=im->w/4*blockBytes(im->compressed)*((im->h+3)/4)*im->depth;
+    else if(p==GL_TEXTURE_COMPRESSED_IMAGE_SIZE&&im->compressed)*out=compressedBytes158(*im,level);
+    else if(p==GL_TEXTURE_COMPRESSED_IMAGE_SIZE)fail();
     else if(p==GL_TEXTURE_INTERNAL_FORMAT&&im->compressed)*out=im->compressed;
     else if(p==GL_TEXTURE_HEIGHT)*out=t==GL_TEXTURE_1D_ARRAY?im->depth:std::max(1u,im->h>>level);
     else fail(GL_INVALID_ENUM);
@@ -162,6 +231,10 @@ static void readTyped70(Image& im,E target,U bytes,void* data,U level=0,Transfer
 static void getTexRaw116(E t,I level,E fmt,E type,void* data){
     bool cube=t>=GL_TEXTURE_CUBE_MAP_POSITIVE_X&&t<=GL_TEXTURE_CUBE_MAP_NEGATIVE_Z;
     auto im=image(cube?GL_TEXTURE_CUBE_MAP:t);if(!im)return;
+    if(im->compressed&&im->mem&&data){
+        if(!present160(*im,level,t)){fail();return;}
+        return unpackBlocks159(*im,t,level,fmt,type,data);
+    }
     bool depth=im->depthFormat72&&fmt==GL_DEPTH_COMPONENT&&type==GL_FLOAT;
     Color132 color=im->fmt==DXGI_FORMAT_R8G8B8A8_UNORM?color132(fmt,type):Color132{};
     if(!cube&&t!=GL_TEXTURE_BUFFER&&U(level)<im->levels&&im->mem&&data&&!im->scaled){
@@ -220,8 +293,12 @@ static void getTexRaw116(E t,I level,E fmt,E type,void* data){
     c->io->Unmap(read.Get(),0);++c->stat.reads;
 }
 static void APIENTRY dGetTexImage(E t,I level,E fmt,E type,void* data){
+    bool face=t>=GL_TEXTURE_CUBE_MAP_POSITIVE_X&&t<=GL_TEXTURE_CUBE_MAP_NEGATIVE_Z;
+    if(!face&&(t==GL_TEXTURE_CUBE_MAP||!parameterTarget155(t))){fail(GL_INVALID_ENUM);return;}
+    if(level<0||level>12||(t==GL_TEXTURE_RECTANGLE&&level)){fail(GL_INVALID_VALUE);return;}
+    if(fmt==GL_STENCIL_INDEX){fail(GL_INVALID_ENUM);return;}
     if(ordinaryPack116())return getTexRaw116(t,level,fmt,type,data);
-    bool cube=t>=GL_TEXTURE_CUBE_MAP_POSITIVE_X&&t<=GL_TEXTURE_CUBE_MAP_NEGATIVE_Z;
+    bool cube=face;
     auto im=image(cube?GL_TEXTURE_CUBE_MAP:t);if(!im)return;
     if(level<0||U(level)>=im->levels||!im->mem||im->scaled||t==GL_TEXTURE_BUFFER){fail();return;}
     bool images=t==GL_TEXTURE_3D||t==GL_TEXTURE_2D_ARRAY;

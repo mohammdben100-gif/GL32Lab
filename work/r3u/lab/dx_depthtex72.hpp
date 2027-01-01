@@ -39,6 +39,10 @@ static void uploadDepth72(Image& m,U x,U y,U z,U w,U h,U d,E type,const void* da
         U top=cube?y+start:m.h-y-start-count;
         D3D11_BOX box={x,top,0,x+w,top+count,1};
         c->io->UpdateSubresource(m.mem.Get(),z+k,&box,tmp.data(),w*4,0);
+        if(m.target==GL_TEXTURE_CUBE_MAP){
+            m.cubeArray161.Reset();
+            for(auto peer:c->group->members)peer->dirty=true;
+        }
         ++c->stat.uploads;
     }
     c->dirty=true;

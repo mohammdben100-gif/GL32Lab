@@ -45,6 +45,18 @@ using Device=ID3D11Device;using DC=ID3D11DeviceContext;using Buf=ID3D11Buffer;
 using Tex=ID3D11Texture2D;using View=ID3D11RenderTargetView;using Blob=ID3DBlob;
 using GS=ID3D11GeometryShader;
 struct Buffer{
+    struct Gather168 {
+        Ptr<Buf> order,packed;
+        U off=0,stride=0,width=0,rows=0,begin=0,end=0;
+    };
+    vector<Gather168> gathers168;
+    std::map<DXGI_FORMAT,Ptr<ID3D11ShaderResourceView>> attributes165;
+    // Byte range in the GL store, expanded for the D3D input assembler.
+    struct Expanded163 {
+        Ptr<Buf> mem;
+        U begin=0,end=0,width=0,cut=~0u,capacity=0;
+        E shape=0;U produced=0;bool split=false,rotate=false;
+    } indices163;
     vector<BYTE> constants,constantMap;
     struct UniformView {Ptr<Buf> memory;bool stale=true;};
     std::map<std::pair<UINT,UINT>,UniformView> windows;
@@ -52,7 +64,7 @@ struct Buffer{
     bool alive=false;UINT bytes=0,tail98=0;UINT flags=0;E usage=GL_STATIC_DRAW;
     UINT offset=0,len=0;E access=0;void* mapped=nullptr;
 };
-struct Vtx { U buffer=0;U size=4;E type=GL_FLOAT;UINT stride=0,off=0;bool integer=false,enabled=false,normalized=false;U requestedStride=0;};
+struct Vtx { U buffer=0;U size=4;E type=GL_FLOAT;UINT stride=0;uintptr_t off=0;bool integer=false,enabled=false,normalized=false;U requestedStride=0;};
 struct Vao {bool alive=false;U element=0;Vtx a[16];};
 struct Indexed {U id=0;UINT start=0,len=0;bool range=false;};
 // The buffer allocator caps byte width independently of the available VRAM.
@@ -64,7 +76,7 @@ constexpr U gsIn67=16*4,gsOut67=32*4,gsTotal67=1024;
 static U gridX(U n){return n>=8?4:n>=2?2:1;}
 static U gridY(U n){return n>=4?2:1;}
 struct Image {
-    E storage86=0;
+    E storage86=0;U texel146=0;
     // Before a layered render attachment is requested, keep D24S8 slices
     // as single-subresource textures. A sampled array is a lazy snapshot.
     vector<Ptr<Tex>> planes75;
@@ -72,7 +84,13 @@ struct Image {
     E target=0; UINT w=0,h=0,depth=0;DXGI_FORMAT fmt=DXGI_FORMAT_UNKNOWN;
     Ptr<ID3D11Resource> mem;Ptr<ID3D11ShaderResourceView> srv;
     Ptr<ID3D11Resource> cubeSample108;U cubeDirty108=0;
+    Ptr<ID3D11ShaderResourceView> cubeArray161;
     U border[4]{};U buf=0,scaled=0,cubeFaces=0;bool fixed=true;
+    F minLod173=-1000,maxLod173=1000,bias173=0;
+    I base173=0,last173=1000;
+    Ptr<ID3D11ShaderResourceView> baseView173;
+    U blockLevels160=0;
+    BYTE blockFaces161[13]={};
     E compressed=0;UINT levels=1;E min=GL_NEAREST_MIPMAP_LINEAR,mag=GL_LINEAR,wrap[3]={GL_REPEAT,GL_REPEAT,GL_REPEAT};
     Ptr<ID3D11SamplerState> sampler;
 };
@@ -140,7 +158,7 @@ struct Program {
     vector<Captured> linkedCapture;
     U nextMode=GL_INTERLEAVED_ATTRIBS;
     vector<Uniform> uniforms;std::map<string,U> locations;
-    E primitive=GL_TRIANGLES,emitted=GL_TRIANGLE_STRIP;int maxEmit=0;bool vertexTexture=false,wideVertex=false;
+    E primitive=GL_TRIANGLES,emitted=GL_TRIANGLE_STRIP;int maxEmit=0;bool vertexTexture=false,wideVertex=false,vertexId163=false;
     U streamMode=GL_INTERLEAVED_ATTRIBS;
     // Locations name array elements, whereas HLSL addresses 16-byte registers.
     // Matrices occupy as many registers as their scalar count requires.
@@ -173,13 +191,16 @@ struct Program {
     };
     std::array<CaptureStage68,3> captureStages{};
     string logicSource;std::unordered_map<E,Ptr<ID3D11PixelShader>> logicVariants;
-    struct Binding98 {Ptr<ID3D11VertexShader> vs;Ptr<ID3D11InputLayout> layout;};
+    struct Binding98 {Ptr<ID3D11VertexShader> vs;Ptr<ID3D11InputLayout> layout;U pull165=0;};
     std::unordered_map<string,Binding98> layouts;
     string vertexSource98;
 };
 struct Sync {Ptr<ID3D11Query> q;bool ready=false;};
 struct alignas(16) Globals {
     U a[16][4]{},mask[4]{};F screen[4]{0,0,0,1};U mip[3][16]{},imageFlags[3][4]{},clipMask68[4]{};
+    U draw163[4]{};
+    U fetch165[16][2]{};
+    struct Sampling173 { U border[4]; F low,high,bias,pad; } sampling173[3][16]{};
 };
 constexpr U textureUnits68=48;
 struct Stencil{E func=GL_ALWAYS,a=GL_KEEP,b=GL_KEEP,d=GL_KEEP;U ref=0,read=255,write=255;};
@@ -262,6 +283,15 @@ struct Context {
     } time138;
 #endif
     Program::Binding98 inputs98;
+    Ptr<Buf> gathered168[16];U gatheredMask168=0;
+    struct IndexPass163 {
+        Ptr<ID3D11VertexShader> vs;
+        Ptr<ID3D11InputLayout> layout[3];
+        Ptr<GS> gs;
+        Ptr<Buf> params;
+        U cut=~0u;
+    } indexPass163;
+    struct Order164 {Ptr<Buf> mem;U count=0;} orders164[3];
     Ptr<Buf> pointStream88;
     UINT pointCapacity88=0;
     Ptr<Buf> pointUpper89;
@@ -300,11 +330,15 @@ struct Context {
             saved.Reset();
         }
         group->active=this;refresh118();
-        dirty=params=targetDirty=true;
+        // Rebind the per-context constant buffer. Switching the D3D state
+        // cannot alter its contents. Preserve pending writes (including
+        // first use and drawable changes) until draw uploads them.
+        dirty=targetDirty=true;
     }
     Compat4 compat;std::deque<string> shaderOrder;
     Fixed fixed;
     E origin=GL_UPPER_LEFT,logicOp=GL_COPY;bool logic=false;
+    bool polygons176=true;
     F fade=1,pointSize=1,lineWidth=1,lastPrimitive[4]{};
     Ptr<Buf> primitiveParams;Ptr<Tex> snapshot;Ptr<ID3D11ShaderResourceView> snapshotView;
     bool cull=false,writeDepth=true,scissor=false,stencil=false,offset=false,alphaBlend=false;
@@ -322,6 +356,9 @@ struct Context {
     std::unordered_map<U,E> queryTypes91;
     std::unordered_map<U,Primitive91> results91;
     HWND window=nullptr;HDC dc=nullptr;DWORD owner=0;E error=0;
+    // Proxy levels are context state, even when texture objects are shared.
+    struct SampleLevel153 { I w=0,h=0,depth=0,samples=0;E internal=0;bool fixed=false; };
+    SampleLevel153 proxy153[2]{};
     U testProfile=0; // Diagnostic input restrictions, never a reported GL version or profile.
     U requestedFlags125=0; // WGL bit order is different from GL_CONTEXT_FLAGS.
     bool forward125()const{return testProfile==1&&(requestedFlags125&2);}

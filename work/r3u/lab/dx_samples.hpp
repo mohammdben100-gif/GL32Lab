@@ -32,18 +32,64 @@ static void replaceSurface(U id,Image replacement){
     if(previousError)c->error=previousError;
     c->dirty=c->targetDirty=true;
 }
+static I sampleCount153(I n){return n>4?8:n>2?4:n;}
+static bool sampleExtent153(I w,I h,I layers,I n){
+    return w>0&&h>0&&layers>0&&layers<=512&&w<=4096&&h<=4096&&
+           U(w)<=8192/gridX(n)&&U(h)<=8192/gridY(n);
+}
+static bool sampleFormat153(E fmt){
+    if(auto st=storage86(fmt))return st->channels!=3;
+    return fmt==GL_DEPTH24_STENCIL8||fmt==GL_RGBA8||fmt==GL_RGBA32F;
+}
+static void sampleProxy153(bool array,I count,E fmt,I w,I h,I layers,B fixed){
+    if(count<=0||w<0||h<0||layers<0){fail(GL_INVALID_VALUE);return;}
+    if(!sampleFormat153(fmt)&&!bufferFormat146(fmt).gl&&!storage86(fmt)){
+        fail(GL_INVALID_ENUM);return;
+    }
+    auto& level=c->proxy153[array];
+    level={};
+    if(!ssaa||count>8||!sampleFormat153(fmt))return;
+    count=sampleCount153(count);
+    if(!sampleExtent153(w,h,layers,count))return;
+    // This path only inspects device capabilities. Do not allocate a grid
+    // or touch the active texture, render targets or shared resources.
+    auto supports=[](DXGI_FORMAT dx,U needed){
+        U mask=0;
+        return SUCCEEDED(c->dev->CheckFormatSupport(dx,&mask))&&(mask&needed)==needed;
+    };
+    if(fmt==GL_DEPTH24_STENCIL8){
+        if(!supports(DXGI_FORMAT_R24G8_TYPELESS,D3D11_FORMAT_SUPPORT_TEXTURE2D)||
+           !supports(DXGI_FORMAT_D24_UNORM_S8_UINT,D3D11_FORMAT_SUPPORT_DEPTH_STENCIL)||
+           !supports(DXGI_FORMAT_R24_UNORM_X8_TYPELESS,D3D11_FORMAT_SUPPORT_SHADER_LOAD))return;
+    }else if(!supports(gpu::format(fmt),D3D11_FORMAT_SUPPORT_TEXTURE2D|
+                       D3D11_FORMAT_SUPPORT_RENDER_TARGET|D3D11_FORMAT_SUPPORT_SHADER_LOAD))return;
+    level={w,h,layers,count,fmt,fixed!=0};
+}
 static void surface(U id,I count,E fmt,I w,I h,I layers,B fixed){
     if(!id||!c->textures.count(id)){fail();return;}
-    if(count<0||w<1||h<1||layers<1||layers>512){fail(GL_INVALID_VALUE);return;}
+    if(count<0||w<0||h<0||layers<1||layers>512){fail(GL_INVALID_VALUE);return;}
     if(count>8){fail(GL_INVALID_VALUE);return;}
     if(count&&!ssaa){fail(GL_INVALID_OPERATION);return;}
-    if(count>4)count=8;else if(count>2)count=4;
+    count=sampleCount153(count);
     bool depth=fmt==GL_DEPTH24_STENCIL8;
-    if(!depth&&fmt!=GL_RGBA8&&fmt!=GL_RGBA32F&&fmt!=GL_RGBA8I&&fmt!=GL_RGBA8UI){fail(GL_INVALID_ENUM);return;}
+    // The ordered grid is a single-sample typed texture in D3D. Preserve
+    // storage width and signedness through sampling, clearing and resolve.
+    // RGB integer textures need a separate alpha rule for their fourth lane.
+    const auto* integer=storage86(fmt);
+    if(!sampleFormat153(fmt)){
+        fail(GL_INVALID_ENUM);return;
+    }
     U sx=gridX(count),sy=gridY(count);
+    if((!w||!h)&&c->textures.at(id).target==GL_RENDERBUFFER){
+        if(!sampleExtent153(std::max(1,w),std::max(1,h),layers,count)){fail(GL_INVALID_VALUE);return;}
+        Image empty;empty.target=GL_RENDERBUFFER;empty.w=w;empty.h=h;empty.depth=1;
+        empty.fmt=depth?DXGI_FORMAT_D24_UNORM_S8_UINT:gpu::format(fmt);
+        empty.storage86=integer?fmt:0;empty.scaled=count;empty.fixed=true;
+        replaceSurface(id,std::move(empty));return;
+    }
     // Preserve the logical size limit. A 1920-wide 8x framebuffer needs a
     // private backing width of 7680 texels, valid on feature level 10.
-    if(w>4096||h>4096||U(w)>8192/sx||U(h)>8192/sy){fail(GL_INVALID_VALUE);return;}
+    if(!sampleExtent153(w,h,layers,count)){fail(GL_INVALID_VALUE);return;}
     DXGI_FORMAT format=depth?DXGI_FORMAT_D24_UNORM_S8_UINT:gpu::format(fmt);
     bool depthImage=depth&&c->textures.at(id).target!=GL_RENDERBUFFER;
     if(depthImage)format=DXGI_FORMAT_R24G8_TYPELESS;
@@ -52,6 +98,7 @@ static void surface(U id,I count,E fmt,I w,I h,I layers,B fixed){
     D3D11_TEXTURE2D_DESC d={U(w)*sx,U(h)*sy,1,split?1u:U(layers),format,{1,0},D3D11_USAGE_DEFAULT,flags,0,0};
     Ptr<Tex> t;if(!valid(c->dev->CreateTexture2D(&d,nullptr,&t)))return;
     Image im=c->textures.at(id);im.srv.Reset();im.sampler.Reset();
+    im.storage86=integer?fmt:0;
     im.planes75.clear();
     if(split){
         im.planes75.resize(layers);im.planes75[0]=t;
@@ -84,10 +131,12 @@ static void APIENTRY dRenderbufferStorageMultisample(E t,I samples,E fmt,I w,I h
     if(t!=GL_RENDERBUFFER){fail(GL_INVALID_ENUM);return;}surface(c->rb,samples,fmt,w,h,1,1);
 }
 static void APIENTRY dTexImage2DMultisample(E t,I samples,E fmt,I w,I h,B fixed){
+    if(t==GL_PROXY_TEXTURE_2D_MULTISAMPLE)return sampleProxy153(false,samples,fmt,w,h,1,fixed);
     if(t!=GL_TEXTURE_2D_MULTISAMPLE){fail(GL_INVALID_ENUM);return;}if(samples<=0){fail(GL_INVALID_VALUE);return;}
     surface(c->texture[t],samples,fmt,w,h,1,fixed);
 }
 static void APIENTRY dTexImage3DMultisample(E t,I samples,E fmt,I w,I h,I depth,B fixed){
+    if(t==GL_PROXY_TEXTURE_2D_MULTISAMPLE_ARRAY)return sampleProxy153(true,samples,fmt,w,h,depth,fixed);
     if(t!=GL_TEXTURE_2D_MULTISAMPLE_ARRAY){fail(GL_INVALID_ENUM);return;}if(samples<=0){fail(GL_INVALID_VALUE);return;}
     surface(c->texture[t],samples,fmt,w,h,depth,fixed);
 }
@@ -100,7 +149,7 @@ static void APIENTRY dGetRenderbufferParameteriv(E t,E name,I* p){
     case GL_RENDERBUFFER_DEPTH_SIZE:case GL_RENDERBUFFER_STENCIL_SIZE:
     case GL_RENDERBUFFER_RED_SIZE:case GL_RENDERBUFFER_GREEN_SIZE:case GL_RENDERBUFFER_BLUE_SIZE:case GL_RENDERBUFFER_ALPHA_SIZE:
         *p=describe107(im).bits[name-GL_RENDERBUFFER_RED_SIZE];return;
-    case GL_RENDERBUFFER_INTERNAL_FORMAT:*p=glStorageFormat(im.fmt);return;default:fail(GL_INVALID_ENUM);}
+    case GL_RENDERBUFFER_INTERNAL_FORMAT:*p=im.fmt==DXGI_FORMAT_UNKNOWN?GL_RGBA:im.storage86?im.storage86:glStorageFormat(im.fmt);return;default:fail(GL_INVALID_ENUM);}
 }
 static void APIENTRY dFramebufferRenderbuffer(E t,E a,E target,U id){
     if(target!=GL_RENDERBUFFER||(t!=GL_FRAMEBUFFER&&t!=GL_DRAW_FRAMEBUFFER&&t!=GL_READ_FRAMEBUFFER)){fail(GL_INVALID_ENUM);return;}
@@ -110,7 +159,8 @@ static void APIENTRY dFramebufferRenderbuffer(E t,E a,E target,U id){
     if(a==GL_DEPTH_STENCIL_ATTACHMENT){
         if(!id){f.dsId=f.dsLayer=0;f.dsLayered=false;f.depth.Reset();c->dirty=true;return;}
         auto& im=c->textures.at(id);
-        if(!im.mem||im.fmt!=DXGI_FORMAT_D24_UNORM_S8_UINT){fail();return;}
+        if(!im.mem){f.dsId=id;f.dsLayer=0;f.dsLayered=false;f.depth.Reset();c->dirty=true;return;}
+        if(im.fmt!=DXGI_FORMAT_D24_UNORM_S8_UINT){fail();return;}
         Ptr<ID3D11DepthStencilView> view;
         if(!valid(c->dev->CreateDepthStencilView(im.mem.Get(),nullptr,&view)))return;
         f.dsId=id;f.dsLayer=0;f.dsLayered=false;f.depth=view;c->dirty=true;return;

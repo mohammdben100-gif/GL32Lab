@@ -16,4 +16,9 @@ Additional milestone: limits87a completed 36 uniform buffers of 65,536 bytes plu
 
 clock138b replaced polling waits with DXGI event synchronization; glFinish waiting time decreased from approximately 829 ms to 26 ms, while the measured GPU metric stayed near 11.85 ms. Raw compare138.csv is included in the evidence directory. This isn't a real game FPS result.
 
-These experiments used different versions, work mixes and baselines. Do not add or multiply their reductions or infer a universal speedup. The 145 snapshot is a selected historic test baseline, and the 146/147 changes still need full qualification.
+These experiments used different versions, work mixes and baselines. Do not add or multiply their reductions or infer a universal speedup. The 145 and 154 snapshots are historical baselines; latest clean178b remains partially qualified.
+
+## January 2027 counters and regression
+- Shared buffer uploads (148): 15 to 12 in four sharing cases with 608 equal pixel comparisons; 7 to 3 uploads over eight draws. No timing claim.
+- Attribute promotion (172): 25 / 55 / 75 copies became 5 / 5 / 5 (80% / 90.9% / 93.3% fewer copies), zero reads, 156 matching pixels. These are operation counts, not measured time or FPS.
+- Important regression (178b): sampler2D float overload timed out at 28 seconds versus 11.6692 s on clean154a; under investigation. No overall speedup implied.

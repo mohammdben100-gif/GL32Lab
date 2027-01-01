@@ -30,7 +30,11 @@ static string samplerCode70(const string& glsl,const string& n,int unit,bool fra
     string shift=line||rows?"int":volume?"int3":"int2";
     string code=dim+" "+size+"(int l){";
     if(line)code+="uint w,m;"+tex+".GetDimensions(l,w,m);return int(w);}";
-    else code+="uint w,h,d,m;"+tex+".GetDimensions(l,w,h,d,m);return "+(rows?"int2(w,d);":"int3(w,h,d);")+"}";
+    else{
+        code+="uint w,h,d,m;"+tex+".GetDimensions(l,w,h,d,m);";
+        if(!volume)code+="d=(lab_mip["+std::to_string(unit/4)+"]["+std::to_string(unit%4)+"]>>18)&1023u;";
+        code+=rows?"return int2(w,d);}":"return int3(w,h,d);}";
+    }
     code+=ret+" "+load+"("+dim+" p,int l){";
     if(!rows&&!line)code+="p.y="+size+"(l).y-1-p.y;";
     string address=line?"int2(p,l)":rows?"int4(p.x,0,p.y,l)":"int4(p,l)";

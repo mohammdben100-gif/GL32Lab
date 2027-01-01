@@ -1,10 +1,16 @@
 #pragma once
 namespace gpu {
 static Program* prog(U id,bool linked=true){
-    if(!c->programs.count(id)){fail(GL_INVALID_VALUE);return nullptr;}
-    auto& p=c->programs[id];if(linked&&!p.linked){fail();return nullptr;}return &p;
+    auto it=c->programs.find(id);
+    if(it==c->programs.end()){fail(c->shaders.count(id)?GL_INVALID_OPERATION:GL_INVALID_VALUE);return nullptr;}
+    auto& p=it->second;if(linked&&!p.linked){fail();return nullptr;}return &p;
 }
-static Shader* shader(U id){if(!c->shaders.count(id)){fail(GL_INVALID_VALUE);return nullptr;}return &c->shaders[id];}
+static Shader* shader(U id){
+    auto it=c->shaders.find(id);
+    if(it==c->shaders.end()){fail(c->programs.count(id)?GL_INVALID_OPERATION:GL_INVALID_VALUE);return nullptr;}
+    return &it->second;
+}
+static I textLength170(const string& s){return s.empty()?0:I(s.size()+1);}
 static U APIENTRY dCreateShader(E type){
     if(type!=GL_VERTEX_SHADER&&type!=GL_FRAGMENT_SHADER&&type!=GL_GEOMETRY_SHADER){fail(GL_INVALID_ENUM);return 0;}
     U id=c->id++;c->shaders[id].type=type;return id;
@@ -54,7 +60,7 @@ static void APIENTRY dCompileShader(U id){
 }
 static void APIENTRY dGetShaderiv(U id,E name,I* v){auto s=shader(id);if(!s)return;switch(name){
     case GL_SHADER_TYPE:*v=s->type;break;case GL_COMPILE_STATUS:*v=s->compiled;if(traceOn65)trace65("gl-value","GL_COMPILE_STATUS",int(id),int(*v));break;
-    case GL_INFO_LOG_LENGTH:*v=s->log.size()+1;break;case GL_SHADER_SOURCE_LENGTH:*v=s->src.size()+1;break;
+    case GL_INFO_LOG_LENGTH:*v=textLength170(s->log);break;case GL_SHADER_SOURCE_LENGTH:*v=textLength170(s->src);break;
     case GL_DELETE_STATUS:*v=s->deleted;break;default:fail(GL_INVALID_ENUM);}}
 static void APIENTRY dGetShaderInfoLog(U id,I n,I* len,char* dst){if(auto s=shader(id))textOut(s->log,n,len,dst);}
 static void APIENTRY dGetShaderSource(U id,I n,I* len,char* dst){if(auto s=shader(id))textOut(s->src,n,len,dst);}
@@ -107,7 +113,7 @@ static void APIENTRY dGetProgramiv(U id,E name,I* v){
     case GL_ACTIVE_ATTRIBUTE_MAX_LENGTH:*v=0;for(auto& a:p->attrs)*v=std::max(*v,I(a.name.size()+1));break;
     case GL_ACTIVE_UNIFORM_MAX_LENGTH:*v=0;for(auto& a:p->uniforms)*v=std::max(*v,I(a.active().size()+1));break;
     case GL_ACTIVE_UNIFORM_BLOCK_MAX_NAME_LENGTH:*v=0;for(auto& b:p->blocks)*v=std::max(*v,I(b.name.size()+1));break;
-    case GL_LINK_STATUS:*v=p->linked;if(traceOn65)trace65("gl-value","GL_LINK_STATUS",int(id),int(*v));break;case GL_INFO_LOG_LENGTH:*v=p->log.size()+1;break;
+    case GL_LINK_STATUS:*v=p->linked;if(traceOn65)trace65("gl-value","GL_LINK_STATUS",int(id),int(*v));break;case GL_INFO_LOG_LENGTH:*v=textLength170(p->log);break;
     case GL_ACTIVE_UNIFORMS:*v=p->uniforms.size();break;case GL_ACTIVE_ATTRIBUTES:*v=p->attrs.size();break;
     case GL_ACTIVE_UNIFORM_BLOCKS:*v=p->blocks.size();break;
     case GL_TRANSFORM_FEEDBACK_VARYINGS:*v=I(p->linkedCapture.size());break;
@@ -235,8 +241,16 @@ static void APIENTRY dGetUniformIndices(U id,I count,const char*const* names,U* 
 }
 static void APIENTRY dGetActiveUniformsiv(U id,I count,const U* indices,E name,I* values){
     auto p=prog(id);if(!p||!seq(count))return;
+    // A bad index anywhere invalidates the entire query. Validate the
+    // property even for an empty batch, before touching client storage.
+    switch(name){
+    case GL_UNIFORM_TYPE:case GL_UNIFORM_SIZE:case GL_UNIFORM_NAME_LENGTH:case GL_UNIFORM_BLOCK_INDEX:
+    case GL_UNIFORM_OFFSET:case GL_UNIFORM_ARRAY_STRIDE:case GL_UNIFORM_MATRIX_STRIDE:case GL_UNIFORM_IS_ROW_MAJOR:break;
+    default:fail(GL_INVALID_ENUM);return;
+    }
+    for(I i=0;i<count;i++)if(indices[i]>=p->uniforms.size()){fail(GL_INVALID_VALUE);return;}
     for(I i=0;i<count;i++){
-        if(indices[i]>=p->uniforms.size()){fail(GL_INVALID_VALUE);return;}auto& u=p->uniforms[indices[i]];
+        auto& u=p->uniforms[indices[i]];
         switch(name){
         case GL_UNIFORM_TYPE:values[i]=u.token;break;
         case GL_UNIFORM_SIZE:values[i]=u.elements();break;
@@ -245,7 +259,7 @@ static void APIENTRY dGetActiveUniformsiv(U id,I count,const U* indices,E name,I
         case GL_UNIFORM_OFFSET:values[i]=u.block<0?-1:u.slot;break;
         case GL_UNIFORM_ARRAY_STRIDE:values[i]=u.block<0?-1:!u.length?0:matrixType(u.type)?16*((u.row?u.type.back():u.type[3])-'0'):16;break;
         case GL_UNIFORM_MATRIX_STRIDE:values[i]=u.block<0?-1:matrixType(u.type)?16:0;break;
-        case GL_UNIFORM_IS_ROW_MAJOR:values[i]=u.row;break;default:fail(GL_INVALID_ENUM);return;}
+        case GL_UNIFORM_IS_ROW_MAJOR:values[i]=u.block>=0&&matrixType(u.type)&&u.row;break;}
     }
 }
 static void APIENTRY dGetActiveUniformName(U id,U idx,I n,I* len,char* out){

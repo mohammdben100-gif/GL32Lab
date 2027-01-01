@@ -19,7 +19,19 @@ static void APIENTRY dGetVertexAttribdv(U i,E p,GLdouble* out){getAttr(i,p,out);
 template<class T>static void floatAttr(U i,I n,const T* v,bool normalize=false){
     if(!attrOK(i)||!v)return;
     F data[4]={0,0,0,1};
-    for(int j=0;j<n;j++)data[j]=normalize?std::max(-1.f,F(v[j])/F(std::numeric_limits<T>::max())):F(v[j]);
+    for(int j=0;j<n;j++){
+        if constexpr(std::is_integral_v<T>){
+            if(normalize){
+                // GL 3.2 eqs. 2.1/2.2. Form the integer numerator before
+                // rounding, so the high bit of a 32-bit input is preserved.
+                constexpr double denom=double((1ull<<(8*sizeof(T)))-1);
+                double x=double(v[j]);
+                data[j]=F((std::is_signed_v<T>?2.0*x+1.0:x)/denom);
+                continue;
+            }
+        }
+        data[j]=F(v[j]);
+    }
     c->attrKind[i]=GL_FLOAT;
     if(memcmp(data,c->globals.a[i],16)){memcpy(c->globals.a[i],data,16);c->params=true;}
 }

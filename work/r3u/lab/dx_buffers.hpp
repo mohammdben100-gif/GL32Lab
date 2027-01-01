@@ -33,6 +33,9 @@ static void APIENTRY dDeleteBuffers(I n,const U* ids){
         c->dirty=true;
     }
 }
+static U texelCount146(U bytes,U stride){
+    return stride?std::min<U>(bytes/stride,maxBytes66/4):0;
+}
 static void APIENTRY dBufferData(E t,GLsizeiptr n,const void* data,E usage){
     auto b=buffer(t);if(!b)return;
     switch(usage){
@@ -68,13 +71,15 @@ static void APIENTRY dBufferData(E t,GLsizeiptr n,const void* data,E usage){
     }
     bool virtualStore=unpack||((flags&D3D11_BIND_CONSTANT_BUFFER)&&(n%16||n>65536));
     Ptr<Buf> m;if(n&&!virtualStore){m=makeBuffer(n,flags,data);if(!m)return;}
-    for(auto& change:updates)if(n>=4){
+    for(auto& change:updates){
+        U count=texelCount146(U(n),change.image->texel146);
+        if(!count)continue;
         D3D11_SHADER_RESOURCE_VIEW_DESC info{};
         info.Format=change.image->fmt;info.ViewDimension=D3D11_SRV_DIMENSION_BUFFER;
-        info.Buffer.NumElements=UINT(n/4);
+        info.Buffer.NumElements=count;
         if(!valid(c->dev->CreateShaderResourceView(m.Get(),&info,&change.view)))return;
     }
-    for(auto& change:updates){change.image->srv=std::move(change.view);change.image->w=U(n/4);}
+    for(auto& change:updates){change.image->srv=std::move(change.view);change.image->w=texelCount146(U(n),change.image->texel146);}
     // Reinitialization implicitly unmaps only after the replacement is ready.
     // Discard writes to the retired store, without copying them to the GPU.
     if(b->mapped&&b->constants.empty())c->io->Unmap(b->staging.Get(),0);
@@ -121,7 +126,7 @@ static bool bufferRole134(Buffer& b,U id,U role,U extra=0){
         b.windows.clear();
         vector<BYTE>().swap(b.constants);vector<BYTE>().swap(b.constantMap);
     }
-    b.mem=std::move(mem);b.tail98=extra;b.flags=flags;
+    b.attributes165.clear();b.mem=std::move(mem);b.tail98=extra;b.flags=flags;
     for(auto& u:views)u.image->srv=std::move(u.view);
     for(auto peer:c->group->members)peer->dirty=true;
     return true;
@@ -145,6 +150,17 @@ static void storeConstants69(Buffer* b,U off,U n,const void* p){
 // GPU-backed non-constant stores may also supply std140 ranges. Mark only
 // intersecting mirrors; the next draw coalesces writes before the GPU copy.
 static void changedRange131(Buffer& b,U off,U n){
+    for(auto& g:b.gathers168){
+        if(off+n<=g.off||off>=g.off+(g.rows-1)*g.stride+g.width)continue;
+        U first=off<=g.off?0:(off-g.off)/g.stride;
+        if(off>=g.off+first*g.stride+g.width)++first;
+        U end=std::min(g.rows,(off+n-g.off-1)/g.stride+1);
+        if(first>=end)continue;
+        g.begin=std::min(g.begin,first);g.end=std::max(g.end,end);
+        for(auto peer:c->group->members)peer->dirty=true;
+    }
+    auto& ix=b.indices163;
+    if(off<ix.end&&off+n>ix.begin)ix.end=0;
     if(b.windows.empty())return;
     bool hit=false;
     for(auto& [range,view]:b.windows)
@@ -167,6 +183,7 @@ static void APIENTRY dCopyBufferSubData(E read,E write,GLintptr a,GLintptr b,GLs
         dBufferSubData(write,b,n,src->constants.data()+a);return;
     }
     D3D11_BOX region={(U)a,0,0,(U)(a+n),1,1};
+    if(dst->flags&D3D11_BIND_INDEX_BUFFER)c->io->IASetIndexBuffer(nullptr,DXGI_FORMAT_R32_UINT,0);
     if(!dst->constants.empty()||src==dst){
         auto scratch=makeBuffer(U(n),0,nullptr,true);if(!scratch)return;
         c->io->CopySubresourceRegion(scratch.Get(),0,0,0,0,src->mem.Get(),0,&region);++c->stat.copies;
@@ -237,6 +254,7 @@ static B APIENTRY dUnmapBuffer(E t){
     c->io->Unmap(b->staging.Get(),0);
     if((b->access&GL_MAP_WRITE_BIT)&&!(b->access&GL_MAP_FLUSH_EXPLICIT_BIT)){
         D3D11_BOX box={b->offset,0,0,b->offset+b->len,1,1};
+        if(b->flags&D3D11_BIND_INDEX_BUFFER)c->io->IASetIndexBuffer(nullptr,DXGI_FORMAT_R32_UINT,0);
         c->io->CopySubresourceRegion(b->mem.Get(),0,b->offset,0,0,b->staging.Get(),0,&box);++c->stat.copies;
         changedRange131(*b,b->offset,b->len);
     }
@@ -289,17 +307,17 @@ static bool arrayOK(U i){
     return attrOK(i);
 }
 static U inputBytes98(E type){
-    return type==GL_BYTE||type==GL_UNSIGNED_BYTE?1:type==GL_SHORT||type==GL_UNSIGNED_SHORT||type==GL_HALF_FLOAT?2:4;
+    return type==GL_BYTE||type==GL_UNSIGNED_BYTE?1:type==GL_SHORT||type==GL_UNSIGNED_SHORT||type==GL_HALF_FLOAT?2:type==GL_DOUBLE?8:4;
 }
 static void pointer(U i,I n,E type,I stride,const void* offset,bool integer,bool norm){
     if(!arrayOK(i))return;
     const bool bgra=n==GL_BGRA;
-    if((bgra?(integer||type!=GL_UNSIGNED_BYTE||!norm):(n<1||n>4))||stride<0||uintptr_t(offset)>UINT_MAX){fail(GL_INVALID_VALUE);return;}
-    bool fp=type==GL_FLOAT||type==GL_HALF_FLOAT;
+    if((bgra?(integer||type!=GL_UNSIGNED_BYTE||!norm):(n<1||n>4))||stride<0){fail(GL_INVALID_VALUE);return;}
+    bool fp=type==GL_FLOAT||type==GL_HALF_FLOAT||type==GL_DOUBLE;
     if(fp?integer:type!=GL_INT&&type!=GL_UNSIGNED_INT&&type!=GL_SHORT&&type!=GL_UNSIGNED_SHORT&&type!=GL_BYTE&&type!=GL_UNSIGNED_BYTE){fail(GL_INVALID_ENUM);return;}
     U id=bound(GL_ARRAY_BUFFER);if(!id&&offset){fail();return;}
     const U step=stride?U(stride):(bgra?4u:U(n))*inputBytes98(type);
-    auto& a=c->vao->a[i];a={id,U(n),type,step,U(uintptr_t(offset)),integer,a.enabled,norm,U(stride)};c->dirty=true;
+    auto& a=c->vao->a[i];a={id,U(n),type,step,uintptr_t(offset),integer,a.enabled,norm,U(stride)};c->dirty=true;
 }
 static void APIENTRY dVertexAttribIPointer(U i,I n,E type,I stride,const void* off){pointer(i,n,type,stride,off,true,false);}
 static void APIENTRY dVertexAttribPointer(U i,I n,E type,B norm,I stride,const void* off){pointer(i,n,type,stride,off,false,norm!=0);}

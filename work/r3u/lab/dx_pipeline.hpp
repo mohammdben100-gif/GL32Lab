@@ -1,6 +1,9 @@
 #pragma once
 namespace gpu {
-static void APIENTRY dSampleCoverage(F v,B invert){c->coverageValue=std::isfinite(v)?std::clamp(v,0.f,1.f):0.f;c->invertCoverage=invert!=0;c->dirty=true;}
+static void APIENTRY dSampleCoverage(F v,B invert){
+    F value=std::isnan(v)?0.f:std::clamp(v,0.f,1.f);
+    c->coverageValue=value;c->invertCoverage=invert!=0;c->dirty=true;
+}
 static void APIENTRY dHint(E target,E mode){
     if(target!=GL_FRAGMENT_SHADER_DERIVATIVE_HINT||(mode!=GL_FASTEST&&mode!=GL_NICEST&&mode!=GL_DONT_CARE)){fail(GL_INVALID_ENUM);return;}
     c->derivative=mode;
@@ -67,7 +70,12 @@ static D3D11_BLEND_OP blendOp(E op){
     case GL_MAX:return D3D11_BLEND_OP_MAX;default:return D3D11_BLEND_OP(0);}
 }
 static void APIENTRY dBlendFuncSeparate(E s,E d,E sa,E da){
-    if(!blendFactor(s)||!blendFactor(d)||!blendFactor(sa)||!blendFactor(da)){fail(GL_INVALID_ENUM);return;}
+    // GL 3.2 section 4.1 allows saturation only for the source factors.
+    // Validate both pairs before mutating any channel or dirty flags.
+    if(d==GL_SRC_ALPHA_SATURATE||da==GL_SRC_ALPHA_SATURATE||
+       !blendFactor(s)||!blendFactor(d)||!blendFactor(sa)||!blendFactor(da)){
+        fail(GL_INVALID_ENUM);return;
+    }
     auto color=[](E x){return x==GL_CONSTANT_COLOR||x==GL_ONE_MINUS_CONSTANT_COLOR;};
     auto alpha=[](E x){return x==GL_CONSTANT_ALPHA||x==GL_ONE_MINUS_CONSTANT_ALPHA;};
     if((color(s)&&alpha(d))||(color(d)&&alpha(s))){fail();return;}
@@ -133,10 +141,11 @@ template<class T,class D,class Fn>static T* cached(std::unordered_map<string,Ptr
 }
 static bool pipeline(const FB& f){
     auto io=c->io.Get();auto dev=c->dev.Get();
-    D3D11_RASTERIZER_DESC rd={};rd.FillMode=c->poly==GL_LINE?D3D11_FILL_WIREFRAME:D3D11_FILL_SOLID;
-    rd.CullMode=!c->cull?D3D11_CULL_NONE:c->cullFace==GL_FRONT?D3D11_CULL_FRONT:D3D11_CULL_BACK;
+    bool polygons=c->polygons176;
+    D3D11_RASTERIZER_DESC rd={};rd.FillMode=polygons&&c->poly==GL_LINE?D3D11_FILL_WIREFRAME:D3D11_FILL_SOLID;
+    rd.CullMode=!polygons||!c->cull?D3D11_CULL_NONE:c->cullFace==GL_FRONT?D3D11_CULL_FRONT:D3D11_CULL_BACK;
     rd.FrontCounterClockwise=c->front==GL_CCW;rd.DepthClipEnable=!c->clampZ105;rd.ScissorEnable=c->scissor;
-    if(c->offset&&c->poly==GL_FILL){rd.DepthBias=int(std::clamp(c->bias,-16777216.f,16777216.f));rd.SlopeScaledDepthBias=c->slope;}
+    if(polygons&&c->offset&&c->poly==GL_FILL){rd.DepthBias=int(std::clamp(c->bias,-16777216.f,16777216.f));rd.SlopeScaledDepthBias=c->slope;}
     auto rs=cached(c->rs,rd,[&](ID3D11RasterizerState** s){return dev->CreateRasterizerState(&rd,s);});
     if(!rs)return false;io->RSSetState(rs);
     if(c->scissor){
@@ -149,13 +158,17 @@ static bool pipeline(const FB& f){
     }
     D3D11_DEPTH_STENCIL_DESC ds={};ds.DepthEnable=c->depth;ds.DepthWriteMask=c->writeDepth?D3D11_DEPTH_WRITE_MASK_ALL:D3D11_DEPTH_WRITE_MASK_ZERO;
     ds.DepthFunc=D3D11_COMPARISON_FUNC(1+c->cmp-GL_NEVER);ds.StencilEnable=c->stencil;
-    auto& a=c->st[0];auto& b=c->st[1];
-    if(c->stencil&&(a.ref!=b.ref||a.read!=b.read||a.write!=b.write)){fail();return false;}
-    ds.StencilReadMask=a.read;ds.StencilWriteMask=a.write;
+    auto& a=c->st[0];auto& b=c->st[polygons?1:0];
+    auto& selected=rd.CullMode==D3D11_CULL_FRONT?b:a;
+    if(c->stencil&&polygons&&!c->cull&&(a.ref!=b.ref||a.read!=b.read||a.write!=b.write)){
+        bool keep=a.a==GL_KEEP&&a.b==GL_KEEP&&a.d==GL_KEEP&&b.a==GL_KEEP&&b.b==GL_KEEP&&b.d==GL_KEEP;
+        if(a.ref!=b.ref||a.read!=b.read||!keep){fail();return false;}
+    }
+    ds.StencilReadMask=selected.read;ds.StencilWriteMask=selected.write;
     auto ops=[](Stencil& z){return D3D11_DEPTH_STENCILOP_DESC{stencilOp(z.a),stencilOp(z.b),stencilOp(z.d),D3D11_COMPARISON_FUNC(1+z.func-GL_NEVER)};};
     ds.FrontFace=ops(a);ds.BackFace=ops(b);
     auto depth=cached(c->ds,ds,[&](ID3D11DepthStencilState** s){return dev->CreateDepthStencilState(&ds,s);});
-    if(!depth)return false;io->OMSetDepthStencilState(depth,a.ref);
+    if(!depth)return false;io->OMSetDepthStencilState(depth,selected.ref);
     D3D11_BLEND_DESC bd={};auto& blend=bd.RenderTarget[0];auto& k=c->factors;
     auto allowsBlend=[&](int i){
         auto target=f.routes[i]==0?&f:f.routes[i]>0?f.extra[f.routes[i]-1].get():nullptr;

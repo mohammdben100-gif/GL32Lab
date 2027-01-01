@@ -149,6 +149,7 @@ static void APIENTRY dEnd(){
         else for(size_t i=1;i+1<k.list.size();i++)tris.insert(tris.end(),{k.list[0],k.list[i],k.list[i+1]});
         k.list.swap(tris);break;}
     }
+    c->polygons176=k.primitive>=GL_TRIANGLES;
     c->dirty=true;if(k.list.empty()||!fixedProgram(k)||!pipeline(f))return;
     auto io=c->io.Get();U size=U(k.list.size()*sizeof(LegacyVertex));
     if(!k.vbo||k.capacity<size){

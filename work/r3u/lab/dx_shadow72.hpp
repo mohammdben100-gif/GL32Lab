@@ -9,7 +9,8 @@ static string shadowArray72(const string& n,int index,bool rows,bool fragment){
         "int span=op==2u?2*w:w;int m=x%span;if(m<0)m+=span;return m<w?m:span-1-m;}\n";
     s+="float "+tap+"(int2 q,int2 wh,int layer,float r,uint cfg){"
        "int x="+wrap+"(q.x,wh.x,cfg&3u);int y="+wrap+"(q.y,wh.y,(cfg>>2)&3u);"
-       "float z=lab_tex_"+n+".Load(int4(x,wh.y-y-1,layer,0));uint op=(cfg>>6)&7u;"
+       "bool outside=((cfg&3u)==3u&&uint(q.x)>=uint(wh.x))||((cfg&12u)==12u&&uint(q.y)>=uint(wh.y));"
+       "float z=outside?asfloat(lab_state173_"+n+".edge.x):lab_tex_"+n+".Load(int4(x,wh.y-y-1,layer,0));uint op=(cfg>>6)&7u;"
        "bool ok=op==7u||(op==1u&&r<z)||(op==2u&&r==z)||(op==3u&&r<=z)||"
        "(op==4u&&r>z)||(op==5u&&r!=z)||(op==6u&&r>=z);return ok?1.0:0.0;}\n";
     string pv=rows?"float3":"float4",g=rows?"float":"float2";

@@ -36,12 +36,15 @@ static string floatSampling74(E shape,const string& n,bool fragment,int unit){
     string tex="lab_tex_"+n,smp="lab_s_"+n,sz="lab_size_"+n,mask="lab_image_flag_"+n;
     string load="lab_load_"+n;
     string src=tex+".Load("+(line?"int2(p,l)":rows?"int4(p.x,0,p.y,l)":"int4(p,l)")+")";
-    string s=dim+" "+sz+"(int l){uint w,h,d,m;"+tex+".GetDimensions(l,w,"+(line?"":"h,d,")+"m);return "+(line?"int(w)":rows?"int2(w,d)":"int3(w,h,d)")+";}\n";
+    string s=dim+" "+sz+"(int l){uint w,h,d,m;"+tex+".GetDimensions("+(array?"0":"l")+",w,"+(line?"":"h,d,")+"m);";
+    if(array||rows)s+="uint cfg=lab_mip["+std::to_string(unit/4)+"]["+std::to_string(unit%4)+"];d=(cfg>>18)&1023u;";
+    if(array)s+="w=max(1u,(w-((cfg>>28)&3u))>>l);h=max(1u,(h-((cfg>>30)&3u))>>l);";
+    s+=string("return ")+(line?"int(w)":rows?"int2(w,d)":"int3(w,h,d)")+";}\n";
     s+="float4 "+load+"("+dim+" p,int l){";
     if(!line&&!rows)s+="if((uint(lab_screen.z)&"+mask+")==0u)p.y="+sz+"(l).y-1-p.y;";
     s+="return "+src+";}\n";
     s+="float4 lab_fetch_offset_"+n+"("+dim+" p,int l,"+o+" d){return "+load+"(p+"+(rows?"int2(d,0)":array?"int3(d,0)":"d")+",l);}\n";
-    s+=filterFloat76(shape,n,unit);
+    s+=filterFloat76(shape,n,unit,n);
     string dim0=sz+"(0)"+(rows?".x":array?".xy":""),uv=rows?"p.x":array?"p.xy":"p";
     string lambda="lab_lambda_"+n,impl=fragment?lambda+"(lab_dx("+uv+"),lab_dy("+uv+"))":"0.0";
     s+="float "+lambda+"("+g+" dx,"+g+" dy){"+g+" d="+g+"("+dim0+");dx*=d;dy*=d;return 0.5*log2(max(1e-30,max(dot(dx,dx),dot(dy,dy))));}\n";

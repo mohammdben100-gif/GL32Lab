@@ -236,6 +236,17 @@ static void releaseSpare65(){
 static BOOL WINAPI invokeMakeCurrent127(HDC d,HGLRC c);
 extern "C" BOOL WINAPI hook_wglMakeCurrent(HDC d,HGLRC c){
     auto value=invokeMakeCurrent127(d,c);
+    if(!value&&c){
+        // Win32 releases the thread's binding on failed wglMakeCurrent.
+        // Local validation may have rejected before the ICD ran; surface
+        // selection may instead fail after the ICD bound the new context.
+        DWORD error=GetLastError();
+        if(current||dxAttached82()){
+            const BOOL released=invokeMakeCurrent127(nullptr,nullptr);
+            if(traceOn65)trace65("wgl-cleanup","failed-bind",int(released),int(error),released?0:int(GetLastError()));
+        }
+        SetLastError(error);
+    }
     if(traceOn65)trace65("wgl-result","wglMakeCurrent",int(value),value?0:int(GetLastError()));
     return value;
 }
@@ -268,7 +279,11 @@ static BOOL WINAPI invokeMakeCurrent127(HDC d,HGLRC c){
         }
     }
     if(current&&current->rc!=c)releaseSpare65();
-    if(!REAL(wglMakeCurrent)(physical,c)){if(!REAL(wglGetCurrentContext)())current=nullptr;return FALSE;}
+    if(!REAL(wglMakeCurrent)(physical,c)){
+        DWORD error=GetLastError();
+        if(!REAL(wglGetCurrentContext)())current=nullptr;
+        SetLastError(error);return FALSE;
+    }
     if(activate(physical,c)){
         if(current&&current->surface68.enabled){
             if(!select68(current->surface68,d))return FALSE;

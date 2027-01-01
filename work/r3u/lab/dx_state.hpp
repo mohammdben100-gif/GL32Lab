@@ -183,6 +183,7 @@ static unsigned rawState96(E p,GLdouble* out){
     case GL_MAX_RECTANGLE_TEXTURE_SIZE:*out=4096;return 1;
     case GL_TEXTURE_BINDING_CUBE_MAP:*out=c->texture[GL_TEXTURE_CUBE_MAP];return 1;
     case GL_MAX_CUBE_MAP_TEXTURE_SIZE:case GL_MAX_TEXTURE_SIZE:*out=4096;return 1;
+    case GL_MAX_TEXTURE_LOD_BIAS:*out=15;return 1;
     case GL_MAX_ARRAY_TEXTURE_LAYERS:*out=512;return 1;
     case GL_MAX_3D_TEXTURE_SIZE:*out=maxVolume66;return 1;
     case GL_MAX_TEXTURE_BUFFER_SIZE:*out=maxBytes66/4;return 1;
@@ -243,6 +244,7 @@ static unsigned rawState96(E p,GLdouble* out){
     case GL_COPY_READ_BUFFER:case GL_COPY_WRITE_BUFFER:*out=bound(p);return 1;
     case GL_UNIFORM_BUFFER_BINDING:*out=bound(GL_UNIFORM_BUFFER);return 1;
     case GL_TRANSFORM_FEEDBACK_BUFFER_BINDING:*out=bound(GL_TRANSFORM_FEEDBACK_BUFFER);return 1;
+    case GL_TEXTURE_BINDING_BUFFER:*out=c->texture[GL_TEXTURE_BUFFER];return 1;
     case GL_TEXTURE_BUFFER_BINDING:*out=bound(GL_TEXTURE_BUFFER);return 1;
     case GL_ELEMENT_ARRAY_BUFFER_BINDING:*out=c->vao->element;return 1;
     case GL_DRAW_FRAMEBUFFER_BINDING:*out=c->draw;return 1;

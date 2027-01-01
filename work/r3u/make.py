@@ -203,6 +203,18 @@ for arch in ['x86','x64']:
  if 'matrix144' in sys.argv:
     run('../matrix144.cpp','-lopengl32','-lgdi32','-luser32','-o',b/'matrix144.exe')
     install(b/'matrix144.exe',['local','samples'])
+ if 'buffer146' in sys.argv:
+    run('../buffer146.cpp','-lopengl32','-lgdi32','-luser32','-o',b/'buffer146.exe')
+    install(b/'buffer146.exe',['local','samples'])
+ if 'bind150' in sys.argv:
+    run('../bind150.cpp','-lopengl32','-lgdi32','-luser32','-o',b/'bind150.exe')
+    install(b/'bind150.exe',['local','samples'])
+ if 'handoff148' in sys.argv:
+    run('../handoff148.cpp','-lopengl32','-lgdi32','-luser32','-o',b/'handoff148.exe')
+    install(b/'handoff148.exe',['local','samples'])
+ if 'views147' in sys.argv:
+    run('../views147.cpp','-lopengl32','-lgdi32','-luser32','-o',b/'views147.exe')
+    install(b/'views147.exe',['local','samples'])
  if 'point89' in sys.argv:
     run('../point89.cpp','-lopengl32','-lgdi32','-luser32','-o',b/'point89.exe')
     install(b/'point89.exe',['local','samples'])
@@ -218,6 +230,93 @@ for arch in ['x86','x64']:
  if 'wgl83' in sys.argv:
     run('../wgl83.cpp','-lopengl32','-lgdi32','-luser32','-o',b/'wgl83.exe')
     install(b/'wgl83.exe',['local','samples'])
+ if 'map163' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../map163.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'map163.exe')
+    install(b/'map163.exe',['local','samples'])
+ if 'coverage177' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../coverage177.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'coverage177.exe')
+    install(b/'coverage177.exe',['local','samples'])
+ if 'raster176' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../raster176.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'raster176.exe')
+    install(b/'raster176.exe',['local','samples'])
+ if 'query175' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../query175.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'query175.exe')
+    install(b/'query175.exe',['local','samples'])
+ if 'edge174' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../edge174.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'edge174.exe')
+    install(b/'edge174.exe',['local','samples'])
+ if 'params173' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../params173.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'params173.exe')
+    install(b/'params173.exe',['local','samples'])
+ if 'measure172' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../measure172.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'measure172.exe')
+    install(b/'measure172.exe',['local','samples'])
+ if 'targets171' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../targets171.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'targets171.exe')
+    install(b/'targets171.exe',['local','samples'])
+ if 'objects170' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../objects170.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'objects170.exe')
+    install(b/'objects170.exe',['local','samples'])
+ if 'uniforms169' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../uniforms169.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'uniforms169.exe')
+    install(b/'uniforms169.exe',['local','samples'])
+ if 'packed168' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../packed168.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'packed168.exe')
+    install(b/'packed168.exe',['local','samples'])
+ if 'fetch167' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../fetch167.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'fetch167.exe')
+    install(b/'fetch167.exe',['local','samples'])
+ if 'diag167' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../diag167.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'diag167.exe')
+    install(b/'diag167.exe',['local','samples'])
+ if 'slots167' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../slots167.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'slots167.exe')
+    install(b/'slots167.exe',['local','samples'])
+ if 'value166' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../value166.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'value166.exe')
+    install(b/'value166.exe',['local','samples'])
+ if 'attrib165' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../attrib165.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'attrib165.exe')
+    install(b/'attrib165.exe',['local','samples'])
+ if 'topology164' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../topology164.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'topology164.exe')
+    install(b/'topology164.exe',['local','samples'])
+ if 'indices163' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../indices163.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'indices163.exe')
+    install(b/'indices163.exe',['local','samples'])
+ if 'depth162' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../depth162.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'depth162.exe')
+    install(b/'depth162.exe',['local','samples'])
+ if 'cube161' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../cube161.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'cube161.exe')
+    install(b/'cube161.exe',['local','samples'])
+ if 'mip160' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../mip160.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'mip160.exe')
+    install(b/'mip160.exe',['local','samples'])
+ if 'read159' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../read159.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'read159.exe')
+    install(b/'read159.exe',['local','samples'])
+ if 'rgtc158' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../rgtc158.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'rgtc158.exe')
+    install(b/'rgtc158.exe',['local','samples'])
+ if 'blend157' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../blend157.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'blend157.exe')
+    install(b/'blend157.exe',['local','samples'])
+ if 'column156' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../column156.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'column156.exe')
+    install(b/'column156.exe',['local','samples'])
+ if 'param155' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../param155.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'param155.exe')
+    install(b/'param155.exe',['local','samples'])
+ if 'proxy153' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../proxy153.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'proxy153.exe')
+    install(b/'proxy153.exe',['local','samples'])
+ if 'mscolor152' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../mscolor152.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'mscolor152.exe')
+    install(b/'mscolor152.exe',['local','samples'])
+ if 'present151' in sys.argv:
+    run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../present151.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'present151.exe')
+    install(b/'present151.exe',['local','samples'])
  if 'glfw84' in sys.argv:
     run('-I'+str(root.parent/'testglfw6/glfw-3.4/include'),'../glfw84.cpp',root.parent/'lab6/build'/arch/'win32lib/win32glfw.a','-lshell32','-lopengl32','-lgdi32','-luser32','-o',b/'glfw84.exe')
     install(b/'glfw84.exe',['local','samples'])
